@@ -12,6 +12,14 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+### Added
+
+- Meetings: the minutes can be uploaded as a file (Word .docx or .doc,
+  OpenDocument, RTF, PDF or text), as well as or instead of being written
+  under each agenda item. The text of Word, OpenDocument, RTF and text files
+  is shown on the meeting's page and in the minutes PDF, and members get a
+  link to the file with the approved minutes.
+
 ## [0.9.0] - 2026-11-25
 
 ### Changed

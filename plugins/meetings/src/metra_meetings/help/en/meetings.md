@@ -86,6 +86,20 @@ The page shows the number present and the total of votes.
 Afterwards, click **Write the minutes** and write what was discussed and
 decided under each item. Then click **Mark as held**.
 
+### Upload the minutes
+
+If the minutes were written elsewhere, for example in Word, click **Upload
+the minutes** on the meeting's page and choose the file. Word (.docx and
+.doc), OpenDocument (.odt), RTF, PDF and text files (.txt, .md) work, up to
+25 MB. The text of .docx, .odt, .rtf and text files is shown on the
+meeting's page and in the minutes PDF; a PDF or an old .doc file is opened
+from the link on the meeting's page. You can both upload a file and write
+under the items.
+
+A new file replaces the old one, and **Remove the file** removes it.
+Replacing or removing the file changes the minutes: approvals given so far
+are removed. Once the minutes are approved, the file can no longer change.
+
 ## Approve the minutes
 
 When the meeting is marked as held, each minute checker sees
@@ -102,5 +116,6 @@ meeting.
 ## What members see
 
 Approved minutes of meetings marked **Show the approved minutes to members**
-are listed on each member's personal page, newest first, and open as a PDF.
+are listed on each member's personal page, newest first, and open as a PDF. If the minutes have an uploaded file, there
+is a link to it too.
 Minutes that are not approved are never shown to members.

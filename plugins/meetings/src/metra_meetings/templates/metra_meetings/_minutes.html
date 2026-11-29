@@ -8,6 +8,23 @@
   <dd>{% blocktranslate count count=attendances|length %}{{ count }} person{% plural %}{{ count }} people{% endblocktranslate %}, {% blocktranslate count count=total_votes %}{{ count }} vote{% plural %}{{ count }} votes{% endblocktranslate %}{% if meeting.votes_by_unit %} ({% translate "one vote per unit" %}){% endif %}</dd>
   {% if meeting.notes %}<dt>{% translate "Other information" %}</dt><dd>{{ meeting.notes|linebreaksbr }}</dd>{% endif %}
 </dl>
+{% if meeting.minutes_file %}
+  <div class="minutes-file">
+    <h3>{% translate "Uploaded minutes" %}</h3>
+    <p><a href="{% url 'metra_meetings:minutes_file' meeting.pk %}">{{ meeting.minutes_file_name }}</a>{% if meeting.minutes_file_size %} ({{ meeting.minutes_file_size|filesizeformat }}){% endif %}</p>
+    {% if editable and not meeting.is_approved and perms.metra_meetings.change_meeting %}
+      <form method="post" action="{% url 'metra_meetings:minutes_upload' meeting.pk %}" class="inline-form">
+        {% csrf_token %}
+        <button type="submit" name="remove" value="1" class="button button--small button--danger">{% translate "Remove the file" %}</button>
+      </form>
+    {% endif %}
+    {% if meeting.minutes_text %}
+      <div class="minutes-text">{{ meeting.minutes_text|linebreaks }}</div>
+    {% elif not meeting.minutes_file_is_pdf %}
+      <p class="help">{% translate "The text of this file cannot be shown here. Open the file to read it." %}</p>
+    {% endif %}
+  </div>
+{% endif %}
 {% if items %}
   <ol class="plain-list meeting-items">
     {% for number, item in items %}
@@ -19,6 +36,6 @@
       </li>
     {% endfor %}
   </ol>
-{% else %}
+{% elif not meeting.minutes_file %}
   <p class="empty">{% translate "No agenda items yet." %}</p>
 {% endif %}

@@ -7,11 +7,15 @@ so checkers always approve what the minutes now say.
 """
 
 import datetime
+import secrets
+from pathlib import Path
 
 from auditlog.registry import auditlog
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -26,6 +30,11 @@ class MinutesLocked(ValidationError):
 
     def __init__(self):
         super().__init__(_("The minutes are approved and can no longer be changed."))
+
+
+def minutes_file_path(meeting, filename):
+    # A random folder per file keeps the name readable without clashes or guessing.
+    return f"meetings/minutes/{secrets.token_hex(8)}/{filename}"
 
 
 def user_name(user):
@@ -113,6 +122,17 @@ class Meeting(models.Model):
     details_changed_at = models.DateTimeField(null=True, blank=True, editable=False)
     calendar_sequence = models.PositiveIntegerField(default=0, editable=False)
     approved_at = models.DateTimeField(_("minutes approved"), null=True, blank=True)
+    # Minutes uploaded as a file (see uploads.py), with the text read out of it.
+    minutes_file = models.FileField(
+        _("minutes file"), upload_to=minutes_file_path, max_length=300, blank=True, editable=False
+    )
+    minutes_file_name = models.CharField(
+        _("minutes file name"), max_length=200, blank=True, editable=False
+    )
+    minutes_file_size = models.PositiveIntegerField(
+        _("minutes file size"), null=True, blank=True, editable=False
+    )
+    minutes_text = models.TextField(_("minutes text"), blank=True, editable=False)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("created by"),
@@ -159,6 +179,37 @@ class Meeting(models.Model):
         """Raise MinutesLocked when the minutes are approved."""
         if Meeting.objects.filter(pk=self.pk, status=self.Status.APPROVED).exists():
             raise MinutesLocked()
+
+    # Minutes uploaded as a file.
+
+    def set_minutes_file(self, upload):
+        """Keep ``upload`` as the minutes file, replacing any earlier one."""
+        from . import uploads
+
+        self.check_open()
+        old = self.minutes_file.name
+        self.minutes_text = uploads.extract_text(upload)
+        self.minutes_file_name = Path(upload.name).name[:200]
+        self.minutes_file_size = upload.size
+        self.minutes_file.save(self.minutes_file_name, upload, save=False)
+        self.save()
+        if old:
+            self.minutes_file.storage.delete(old)
+
+    def remove_minutes_file(self):
+        self.check_open()
+        old = self.minutes_file.name
+        self.minutes_file = ""
+        self.minutes_file_name = ""
+        self.minutes_file_size = None
+        self.minutes_text = ""
+        self.save()
+        if old:
+            self.minutes_file.storage.delete(old)
+
+    @property
+    def minutes_file_is_pdf(self):
+        return self.minutes_file_name.lower().endswith(".pdf")
 
     # Invitations and reminders: send-outs made with Metra's messaging, found
     # by their source.
@@ -433,7 +484,15 @@ class AgendaTemplate(models.Model):
             AgendaItem.objects.create(meeting=meeting, order=order, title=title[:200])
 
 
-auditlog.register(Meeting, m2m_fields={"checkers"})
+@receiver(post_delete, sender=Meeting)
+def _delete_minutes_file(sender, instance, **kwargs):
+    if instance.minutes_file:
+        instance.minutes_file.delete(save=False)
+
+
+# The text read out of an uploaded file is in the file itself; the log notes
+# that the file changed, not its whole text again.
+auditlog.register(Meeting, m2m_fields={"checkers"}, exclude_fields=["minutes_text"])
 auditlog.register(AgendaItem)
 auditlog.register(Attendance)
 auditlog.register(Approval)

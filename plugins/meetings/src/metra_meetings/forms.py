@@ -200,3 +200,25 @@ class AttendanceForm(forms.ModelForm):
             votes = 1
         cleaned["votes"] = votes
         return cleaned
+
+
+class MinutesFileForm(forms.Form):
+    file = forms.FileField(label=_("File"))
+
+    def __init__(self, *args, **kwargs):
+        from . import uploads
+
+        super().__init__(*args, **kwargs)
+        self.fields["file"].widget.attrs["accept"] = uploads.ACCEPT
+        self.fields["file"].help_text = _(
+            "Word (.docx, .doc), OpenDocument (.odt), RTF, PDF or a text file (.txt, .md), "
+            "at most %(size)s MB. The text of .docx, .odt, .rtf and text files is shown "
+            "on the meeting's page and in the minutes PDF."
+        ) % {"size": uploads.MAX_BYTES // 2**20}
+
+    def clean_file(self):
+        from . import uploads
+
+        upload = self.cleaned_data["file"]
+        uploads.validate(upload)
+        return upload
