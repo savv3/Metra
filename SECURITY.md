@@ -30,3 +30,18 @@ Docker, Caddy and deploy files in this repository.
 
 Out of scope: problems that need an admin account or access to the server
 or its `.env` file, and third-party add-ons not kept in this repository.
+
+## Dependencies
+
+Known vulnerabilities in the packages Metra depends on are watched in three
+ways:
+
+- **Dependabot** opens a pull request when a package in `uv.lock` has a
+  published security advisory (`.github/dependabot.yml`).
+- **pip-audit** checks the runtime packages in `uv.lock` whenever it changes
+  and every Monday (`.github/workflows/audit.yml`); the run fails when a
+  package has a known vulnerability.
+- A weekly review reads these results and the
+  [Django security releases](https://www.djangoproject.com/weblog/), judges
+  whether Metra is affected and bumps the package when it is. The changelog's
+  **Security** section says what was fixed and whether Metra was affected.

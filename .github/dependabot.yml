@@ -1,0 +1,29 @@
+# Dependabot (see SECURITY.md, "Dependencies").
+#
+# Python packages: security updates only. GitHub opens a pull request when a
+# package in uv.lock has a published advisory; routine version bumps are left
+# out (open-pull-requests-limit: 0) and done by hand. Actions and Docker base
+# images get one grouped pull request a month.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      docker:
+        patterns: ["*"]

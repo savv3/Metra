@@ -1,0 +1,29 @@
+name: Audit
+
+# Checks the packages in uv.lock that go into the image against the Python
+# vulnerability databases (PyPI advisories and OSV) with pip-audit. Runs when
+# the lock file changes, and every Monday so that new advisories for
+# unchanged packages are found too. See SECURITY.md, "Dependencies".
+
+on:
+  push:
+    paths: [uv.lock, pyproject.toml, "plugins/*/pyproject.toml", .github/workflows/audit.yml]
+  pull_request:
+    paths: [uv.lock, pyproject.toml, "plugins/*/pyproject.toml", .github/workflows/audit.yml]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Runtime packages only, as in the Docker image; the workspace's own
+      # packages (Metra and its plugins) are not on PyPI.
+      - run: uv export --frozen --no-dev --no-emit-workspace --format requirements-txt -o requirements.txt
+      - run: uvx pip-audit==2.10.1 -r requirements.txt --disable-pip --progress-spinner off --desc on
