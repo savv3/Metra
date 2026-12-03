@@ -26,6 +26,12 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   2026-12-02. Metra uses none of the high-severity features (GIS rasters,
   `__in` with bilateral transforms); the fixes for the admin changelist,
   `Truncator` and multipart uploads apply.
+- Brotli 1.2.1 (from 1.2.0), for CVE-2026-111497, a buffer overflow in the
+  Brotli decoder. WeasyPrint uses it only to read WOFF2 fonts, and Metra's
+  invoice and minutes PDFs use no web fonts, so Metra was not exposed.
+- Known vulnerabilities in dependencies are checked automatically: Dependabot
+  security updates, and pip-audit on every lock file change and every Monday
+  (see `SECURITY.md`).
 
 ## [0.9.0] - 2026-11-25
 
