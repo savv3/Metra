@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.http import HttpResponse, HttpResponseBadRequest
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -12,12 +12,13 @@ from django.views.decorators.http import require_POST
 
 from apps.plugins import api
 
-from . import documents, invitations
+from . import documents, invitations, uploads
 from .forms import (
     AgendaItemForm,
     AgendaTemplateForm,
     AttendanceForm,
     MeetingForm,
+    MinutesFileForm,
     MinutesFormSet,
 )
 from .models import AgendaItem, AgendaTemplate, Attendance, Meeting
@@ -258,6 +259,59 @@ def minutes_edit(request, meeting):
         "metra_meetings/minutes_form.html",
         {"formset": formset, "numbered_forms": forms, "meeting": meeting},
     )
+
+
+@login_required
+@permission_required(f"{PREFIX}.change_meeting", raise_exception=True)
+@open_meeting
+def minutes_upload(request, meeting):
+    """Upload the minutes as a file, for example from Word, or remove it."""
+    if request.method == "POST" and "remove" in request.POST:
+        if meeting.minutes_file:
+            with transaction.atomic():
+                meeting.remove_minutes_file()
+                _changed(request, meeting)
+            messages.success(request, _("The minutes file was removed."))
+        return redirect(meeting)
+    form = MinutesFileForm(request.POST or None, request.FILES or None)
+    if request.method == "POST" and form.is_valid():
+        upload = form.cleaned_data["file"]
+        with transaction.atomic():
+            meeting.set_minutes_file(upload)
+            _changed(request, meeting)
+        if meeting.minutes_text or meeting.minutes_file_is_pdf:
+            messages.success(request, _("The minutes file was uploaded."))
+        else:
+            messages.warning(
+                request,
+                _(
+                    "The minutes file was uploaded, but its text could not be read. "
+                    "It can be opened from the meeting's page."
+                ),
+            )
+        return redirect(meeting)
+    return render(request, "metra_meetings/minutes_upload.html", {"form": form, "meeting": meeting})
+
+
+def minutes_file_response(meeting):
+    """The uploaded minutes file, as it was uploaded."""
+    if not meeting.minutes_file:
+        raise Http404
+    name = meeting.minutes_file_name
+    response = FileResponse(
+        meeting.minutes_file.open("rb"),
+        as_attachment=uploads.extension(name) not in uploads.INLINE,
+        filename=name,
+        content_type=uploads.content_type(name),
+    )
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@login_required
+@permission_required(f"{PREFIX}.view_meeting", raise_exception=True)
+def minutes_file(request, pk):
+    return minutes_file_response(get_object_or_404(Meeting, pk=pk))
 
 
 # Attendance.

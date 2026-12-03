@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Upload the minutes" %} – {{ meeting.title }}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>{% translate "Upload the minutes" %}</h1>
+  </div>
+  <p class="subtitle"><a href="{{ meeting.get_absolute_url }}">{{ meeting.title }}</a>, {{ meeting.starts_at|date:"DATE_FORMAT" }}</p>
+  <p>{% translate "If the minutes were written elsewhere, for example in Word, upload the file here. The checkers approve it together with anything written in Metra." %}</p>
+  {% if meeting.minutes_file %}
+    <p>{% blocktranslate with name=meeting.minutes_file_name %}A new file replaces {{ name }}.{% endblocktranslate %}</p>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" class="form" novalidate>
+    {% csrf_token %}
+    {% include "register/_field.html" with field=form.file %}
+    <div class="actions">
+      <button type="submit" class="button button--primary">{% translate "Upload" %}</button>
+      <a class="button button--link" href="{{ meeting.get_absolute_url }}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+{% endblock %}

@@ -15,6 +15,8 @@ urlpatterns = [
     path("<int:pk>/items/<int:item_pk>/", views.item_edit, name="item_edit"),
     path("<int:pk>/items/<int:item_pk>/delete/", views.item_delete, name="item_delete"),
     path("<int:pk>/minutes/", views.minutes_edit, name="minutes_edit"),
+    path("<int:pk>/minutes/upload/", views.minutes_upload, name="minutes_upload"),
+    path("<int:pk>/minutes/file/", views.minutes_file, name="minutes_file"),
     path("<int:pk>/attendance/", views.attendance, name="attendance"),
     path("<int:pk>/attendance/add/", views.attendance_add, name="attendance_add"),
     path("<int:pk>/attendance/<int:attendance_pk>/", views.attendance_edit, name="attendance_edit"),
@@ -35,4 +37,5 @@ urlpatterns = [
     path("templates/<int:pk>/delete/", views.template_delete, name="template_delete"),
     # For members, through their personal link (no login).
     path("m/<str:token>/<int:pk>/minutes.pdf", member.minutes_pdf, name="member_minutes"),
+    path("m/<str:token>/<int:pk>/minutes/file/", member.minutes_file, name="member_minutes_file"),
 ]

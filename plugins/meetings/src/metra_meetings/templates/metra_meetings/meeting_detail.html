@@ -34,6 +34,9 @@
       {% if not meeting.is_approved and perms.metra_meetings.change_agendaitem and items %}
         <a class="button" href="{% url 'metra_meetings:minutes_edit' meeting.pk %}">{% translate "Write the minutes" %}</a>
       {% endif %}
+      {% if not meeting.is_approved and perms.metra_meetings.change_meeting %}
+        <a class="button" href="{% url 'metra_meetings:minutes_upload' meeting.pk %}">{% if meeting.minutes_file %}{% translate "Replace the minutes file" %}{% else %}{% translate "Upload the minutes" %}{% endif %}</a>
+      {% endif %}
     </div>
     {% if not meeting.is_approved and perms.metra_meetings.change_meeting %}
       <div class="actions">

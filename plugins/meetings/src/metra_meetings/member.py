@@ -39,3 +39,18 @@ def minutes_pdf(request, token, pk):
     response = HttpResponse(pdf, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="{documents.minutes_filename(meeting)}"'
     return api.member_response(response)
+
+
+@never_cache
+def minutes_file(request, token, pk):
+    """The approved minutes' uploaded file, for the member behind the link."""
+    from .views import minutes_file_response
+
+    link = api.member_link(request, token)
+    if link is None:
+        return api.member_unavailable(request)
+    meeting = published().filter(pk=pk).exclude(minutes_file="").first()
+    if meeting is None:
+        return api.member_unavailable(request)
+    link.log_access(request, meeting)
+    return api.member_response(minutes_file_response(meeting))

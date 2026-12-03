@@ -44,6 +44,17 @@
     </div>
   {% endfor %}
 
+  {% if meeting.minutes_file %}
+    <div class="item">
+      {% if meeting.minutes_text %}
+        <p class="description">{% blocktranslate with name=meeting.minutes_file_name %}From the uploaded file {{ name }}:{% endblocktranslate %}</p>
+        <div class="uploaded">{{ meeting.minutes_text|linebreaks }}</div>
+      {% else %}
+        <p>{% blocktranslate with name=meeting.minutes_file_name %}The minutes are in the uploaded file {{ name }}.{% endblocktranslate %}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
   {% if meeting.is_approved %}
     <div class="approved">
       <strong>{% translate "The minutes are approved" %}</strong>

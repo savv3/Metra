@@ -87,6 +87,20 @@ visar antalet närvarande och det sammanlagda antalet röster.
 Efteråt, klicka på **Skriv protokollet** och skriv vad som diskuterades och
 beslutades under varje ärende. Klicka sedan på **Markera som hållet**.
 
+### Ladda upp ett protokoll
+
+Om protokollet skrevs någon annanstans, till exempel i Word, klickar du på
+**Ladda upp protokollet** på mötets sida och väljer filen. Word (.docx och
+.doc), OpenDocument (.odt), RTF, pdf och textfiler (.txt, .md) går bra, högst
+25 MB. Texten i .docx-, .odt-, .rtf- och textfiler visas på mötets sida och
+i protokollets pdf; en pdf eller en gammal .doc-fil öppnas från länken på
+mötets sida. Du kan både ladda upp en fil och skriva under ärendena.
+
+En ny fil ersätter den förra, och **Ta bort filen** tar bort den. Att byta
+eller ta bort filen räknas som en ändring av protokollet: justeringar som
+redan gjorts tas bort. När protokollet är justerat kan filen inte längre
+ändras.
+
 ## Justera protokollet
 
 När mötet är markerat som hållet ser varje protokolljusterare
@@ -103,5 +117,6 @@ ett senare möte.
 
 Justerade protokoll från möten där **Visa det justerade protokollet för
 medlemmarna** är ikryssat listas på varje medlems personliga sida, det
-senaste först, och öppnas som pdf. Protokoll som inte är justerade visas
+senaste först, och öppnas som pdf. Har protokollet en uppladdad fil
+finns också en länk till den. Protokoll som inte är justerade visas
 aldrig för medlemmarna.

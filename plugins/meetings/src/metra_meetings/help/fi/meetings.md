@@ -93,6 +93,21 @@ Sivu näyttää läsnäolijoiden määrän ja äänten yhteismäärän.
 Napsauta jälkeenpäin **Kirjoita pöytäkirja** ja kirjoita, mitä kunkin asian
 kohdalla käsiteltiin ja päätettiin. Napsauta sitten **Merkitse pidetyksi**.
 
+### Lataa pöytäkirja
+
+Jos pöytäkirja kirjoitettiin muualla, esimerkiksi Wordissa, napsauta
+kokouksen sivulla **Lataa pöytäkirja** ja valitse tiedosto. Word (.docx ja
+.doc), OpenDocument (.odt), RTF, PDF ja tekstitiedostot (.txt, .md) käyvät,
+enintään 25 Mt. Tiedostojen .docx, .odt, .rtf ja tekstitiedostojen teksti
+näytetään kokouksen sivulla ja pöytäkirjan PDF:ssä; PDF tai vanha
+.doc-tiedosto avataan kokouksen sivulla olevasta linkistä. Voit sekä ladata
+tiedoston että kirjoittaa asioiden alle.
+
+Uusi tiedosto korvaa edellisen, ja **Poista tiedosto** poistaa sen.
+Tiedoston vaihtaminen tai poistaminen muuttaa pöytäkirjaa: jo tehdyt
+tarkastukset poistetaan. Kun pöytäkirja on tarkastettu, tiedostoa ei voi
+enää muuttaa.
+
 ## Tarkasta pöytäkirja
 
 Kun kokous on merkitty pidetyksi, jokainen pöytäkirjantarkastaja näkee
@@ -110,5 +125,6 @@ korjataan myöhemmän kokouksen pöytäkirjassa.
 
 Tarkastetut pöytäkirjat kokouksista, joissa **Näytä tarkastettu pöytäkirja
 jäsenille** on valittuna, näkyvät jokaisen jäsenen henkilökohtaisella
-sivulla uusin ensin, ja ne avautuvat PDF-tiedostoina. Tarkastamattomia
+sivulla uusin ensin, ja ne avautuvat PDF-tiedostoina. Jos pöytäkirjalla on
+ladattu tiedosto, myös siihen on linkki. Tarkastamattomia
 pöytäkirjoja ei koskaan näytetä jäsenille.
