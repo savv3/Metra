@@ -20,6 +20,13 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   is shown on the meeting's page and in the minutes PDF, and members get a
   link to the file with the approved minutes.
 
+### Security
+
+- Django 5.2.20 (from 5.2.18), with the security fixes of 2026-11-03 and
+  2026-12-02. Metra uses none of the high-severity features (GIS rasters,
+  `__in` with bilateral transforms); the fixes for the admin changelist,
+  `Truncator` and multipart uploads apply.
+
 ## [0.9.0] - 2026-11-25
 
 ### Changed
