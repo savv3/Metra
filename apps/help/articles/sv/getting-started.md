@@ -35,7 +35,7 @@ en sida i taget:
 2. **Språk**: ditt eget språk. Var och en väljer sitt eget.
 3. **Logotyp**: visas på den offentliga sidan, medlemmarnas sidor, i brev och på fakturor.
 4. **Enheter och fält**: enhetstyper och deras fält. **Lägg till exemplet vattenandelslag** ger hushåll med fastighetsbeteckning, mätarnummer och andra fält, och en vattenmätare som läses av varje år.
-5. **E-post och sms**: visar vad som är inställt och skickar ett test till dig.
+5. **E-post och sms**: hur e-post skickas (finns också under **Inställningar > E-post**), vad som är inställt för sms, och ett testmeddelande till dig.
 6. **Fakturor**: bankkonto, betalningsvillkor, moms och numrering.
 7. **Bjud in styrelsen**: var och en får ett e-postmeddelande med en länk för att välja lösenord.
 
@@ -52,7 +52,7 @@ ordnat efter uppgift:
 - **Register**: enhetstyper och deras fält, fält för personer och taggar.
 - **Avläsningar**: avläsningstyper.
 - **Fakturering**: faktureringsinställningar och avgiftsplaner. Avgiftsraderna ändras i själva avgiftsplanen.
-- **Meddelanden**: meddelandemallar, anslag på den offentliga sidan och samtycken till nyhetsbrev.
+- **Meddelanden**: hur e-post skickas, meddelandemallar, anslag på den offentliga sidan och samtycken till nyhetsbrev.
 - **Användare och roller**: vem som kan logga in och vad varje roll får göra.
 - **Integrationer**: API-klienter, webhooks och andra kopplingar, när de är påslagna.
 - **Säkerhetskopior** och **Installationsguide**.

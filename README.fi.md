@@ -72,8 +72,9 @@ tavoittaa kaikki nopeasti. Se tehtiin ensin vesiosuuskunnalle, jossa on noin
   (suomenkielinen käännös on konekäännös, jota ei ole tarkistettu, ja
   sovellus kertoo sen)
 
-**Tila:** varhainen kehitysvaihe. Rekisteri, lukemat, itsepalvelu,
-viestit, uutiskirjeet ja laskutus ovat valmiina; suunnitelma ja tulevat
+**Tila:** ennen versiota 1.0, käytössä vesiosuuskunnalla ja ylläpitämillämme
+asennuksilla. Rekisteri, lukemat, itsepalvelu, viestit, uutiskirjeet,
+laskutus, varmuuskopiot, kokoukset ja kirjanpito ovat valmiina; suunnitelma ja tulevat
 vaiheet ovat tiedostossa [docs/architecture.md](docs/architecture.md)
 (englanniksi).
 

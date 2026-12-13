@@ -48,7 +48,7 @@ hands outgoing messages and encrypted backups to outside services.
 
 | Part | Choice | Why |
 | --- | --- | --- |
-| Language and framework | Python 3.13, Django 5.2 LTS | Login, roles, admin, migrations and translations built in |
+| Language and framework | Python 3.13 or newer (the Docker image runs 3.15), Django 5.2 LTS | Login, roles, admin, migrations and translations built in |
 | User interface | Server-rendered pages with HTMX | Fast to build, no separate frontend project, works on phones |
 | Database | SQLite in WAL mode | No database server to run, JSON fields for custom data, one file to back up |
 | Background jobs | Huey with SQLite storage | Sends SMS, email and backups, and runs scheduled jobs, without Redis |
@@ -131,7 +131,7 @@ checked before the first real installation.
 | GDPR legal basis | Each data field has a documented purpose. Membership data rests on the membership agreement; marketing needs consent. |
 | Data subject rights | One-click export of a person's data, correction through self-service, erasure or anonymisation when no other law requires keeping it. |
 | Accountability | Audit log of changes and data views, a processing record template, role-based access so only the treasurer sees invoices. |
-| Security | HTTPS only, two-factor login for admins, encrypted backups, hashed passwords, no data to third parties without a configured processor. |
+| Security | HTTPS only, two-factor login for every user, encrypted backups, hashed passwords, no data to third parties without a configured processor. |
 | Data location | Self-hosted by default. Recommended SMS, email and backup providers are EU-based. |
 | Bookkeeping retention | Sent invoices and payments are locked and kept for the country's period, approximately: Finland 6 years for vouchers and 10 for books, Sweden 7, Norway 5, Denmark 5. Other personal data is deleted earlier. |
 | Invoice content | Sequential numbering, seller business ID and VAT number, VAT per rate, due date, national reference number (Finnish reference, Swedish OCR, Norwegian KID, Danish FIK). Optional SEPA payment QR code. |
@@ -180,9 +180,10 @@ permissions; phase 6 opens it to outside systems.
 | 6 | Done: plugin groundwork, 46elks SMS, REST API and webhooks as plugins (release 0.2.0) |
 | 7 | Done: snapshots, restore in the app, help pages, meeting protocols plugin, notifications |
 | 8 | Done: plugin chooser and plugin settings, email settings in the app, the Mailgun add-on and 46elks settings in the app (releases 0.3.0 to 0.5.0). Since then also a left sidebar menu |
+| After 8 | Invitations by email instead of passwords (0.8.0), two-factor login for every user (0.9.0), email settings saved in the database by hosting tools (0.10.0), setup templates for new installs (0.11.0) |
 | 9 | Done: ledger, postings from Metra, financial statements, budget and VAT summary, locking and year-end, and exports and retention. See the [phase 9 build plan](history/build-plans.md#phase-9-build-plan) |
 | 10 | Parked: country rules for Sweden moved to [might-do-later.md](might-do-later.md#sweden) |
-| 11 | In use: the orchestrator is its own repository, `metra-admin` (Metra plus its `hosting` add-on), with its own roadmap. Version 0.2.5 runs on the server and manages the installs there, including the water association and the public demo. Its bookkeeping phase can start now that phase 9 is done |
+| 11 | In use: the orchestrator is its own repository, `metra-admin` (Metra plus its `hosting` add-on), with its own roadmap. Version 0.6.0 runs on the server and manages the installs there, including the water association and the public demo, with bookkeeping for installs and its own books, offsite backups, email alerts and security updates |
 | 12 | Postponed, not a priority: to be planned later |
 
 Ideas taken off the plan for now are in [might-do-later.md](might-do-later.md).

@@ -34,7 +34,7 @@ toiminnon** sivu kerrallaan:
 2. **Kieli**: oma kielesi. Jokainen valitsee omansa.
 3. **Logo**: näkyy julkisella sivulla, jäsenten sivuilla, kirjeissä ja laskuissa.
 4. **Yksiköt ja kentät**: yksikkötyypit ja niiden kentät. **Lisää vesiosuuskunnan esimerkki** luo taloudet, joilla on kiinteistötunnus, mittarin numero ja muita kenttiä, sekä vuosittaisen vesimittarin.
-5. **Sähköposti ja tekstiviesti**: näyttää, mitä on otettu käyttöön, ja lähettää sinulle testiviestin.
+5. **Sähköposti ja tekstiviesti**: miten sähköposti lähetetään (löytyy myös kohdasta **Asetukset > Sähköposti**), mitä tekstiviestille on asetettu, ja testiviesti sinulle.
 6. **Laskut**: pankkitili, maksuehdot, ALV ja numerointi.
 7. **Kutsu hallitus**: jokainen saa sähköpostiviestin, jossa on linkki salasanan valitsemiseen.
 
@@ -51,7 +51,7 @@ mukaan ryhmiteltynä:
 - **Rekisteri**: yksikkötyypit ja niiden kentät, henkilöiden kentät ja tunnisteet.
 - **Lukemat**: lukematyypit.
 - **Laskutus**: laskutusasetukset ja maksusuunnitelmat. Maksusuunnitelman maksurivejä muokataan itse suunnitelmassa.
-- **Viestit**: viestipohjat, ilmoitukset julkisella sivulla ja uutiskirjeen suostumukset.
+- **Viestit**: miten sähköposti lähetetään, viestipohjat, ilmoitukset julkisella sivulla ja uutiskirjeen suostumukset.
 - **Käyttäjät ja roolit**: kuka voi kirjautua sisään ja mitä kukin rooli saa tehdä.
 - **Integraatiot**: API-asiakkaat, webhookit ja muut yhteydet, kun ne ovat käytössä.
 - **Varmuuskopiot** ja **Käyttöönotto**.

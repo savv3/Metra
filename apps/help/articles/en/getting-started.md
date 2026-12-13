@@ -35,7 +35,7 @@ a time:
 2. **Language**: your own language. Everyone picks their own.
 3. **Logo**: shown on the public page, members' pages, letters and invoices.
 4. **Units and fields**: unit types and their fields. **Add the water association example** gives you households with property ID, meter number and other fields, and a yearly water meter.
-5. **Email and SMS**: shows what is set up and sends you a test.
+5. **Email and SMS**: how email is sent (also under **Settings > Email**), what is set up for SMS, and a test message to you.
 6. **Invoices**: bank account, payment terms, VAT and numbering.
 7. **Invite the board**: each person gets an email with a link to choose a password.
 
@@ -51,7 +51,7 @@ task:
 - **Register**: unit types and their fields, fields for people, and tags.
 - **Readings**: reading types.
 - **Invoicing**: invoice settings and fee plans. A fee plan's fee lines are edited in the plan itself.
-- **Messages**: message templates, notices on the public page, and newsletter consents.
+- **Messages**: how email is sent, message templates, notices on the public page, and newsletter consents.
 - **Users and roles**: who can log in, and what each role may do.
 - **Integrations**: API clients, webhooks and other connections, when they are turned on.
 - **Backups** and the **Setup wizard**.

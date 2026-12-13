@@ -56,8 +56,9 @@ first for a water association with about 50 households. Other good fits:
 - Plugins, and Swedish, English and Finnish in the app (the Finnish is
   machine translated and unreviewed, and the app says so)
 
-**Status:** early development. The register, readings, self-service,
-messaging, newsletters and invoicing are in place; see
+**Status:** before 1.0, in use by a water association and on hosted
+installs. The register, readings, self-service, messaging, newsletters,
+invoicing, backups, meetings and bookkeeping are in place; see
 [docs/architecture.md](docs/architecture.md) for the plan and what comes next.
 
 ## Get started

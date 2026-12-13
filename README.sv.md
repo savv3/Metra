@@ -59,8 +59,9 @@ först för ett vattenandelslag med ungefär 50 hushåll. Andra som passar bra:
 - Tillägg (plugins), och svenska, engelska och finska i appen (den finska
   är maskinöversatt och ogranskad, och appen säger det)
 
-**Status:** tidig utveckling. Registret, avläsningar, självbetjäning,
-meddelanden, nyhetsbrev och fakturering finns; se
+**Status:** före 1.0, i bruk hos ett vattenandelslag och på installationer
+som vi driftar. Registret, avläsningar, självbetjäning, meddelanden,
+nyhetsbrev, fakturering, säkerhetskopior, möten och bokföring finns; se
 [docs/architecture.md](docs/architecture.md) (på engelska) för planen och
 vad som kommer härnäst.
 
