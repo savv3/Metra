@@ -16,7 +16,9 @@ roller > Användare > Lägg till användare**, eller med installationsguidens st
 **Bjud in styrelsen**. Du anger namn, e-post och roll, inget lösenord: den nya
 användaren får ett e-postmeddelande med en länk där hen väljer sitt eget
 lösenord, och en administratör slår sedan på tvåfaktorsinloggning. Länken
-fungerar i några dagar och bara en gång.
+fungerar i några dagar och bara en gång. Vill du skicka länken själv tar du
+bort bocken i **Skicka inbjudan till hen per e-post**; länken visas då en gång
+på sidan.
 
 Om länken har slutat fungera markerar du användaren i listan, väljer åtgärden
 **Skicka en ny inbjudningslänk** och trycker **Kör**. Är e-posten inte

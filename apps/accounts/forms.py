@@ -29,6 +29,15 @@ class InviteUserForm(forms.ModelForm):
 
     email = forms.EmailField(label=_("Email"), help_text=_("Also their username."))
     role = forms.ModelChoiceField(label=_("Role"), queryset=Group.objects.order_by("name"))
+    send_email = forms.BooleanField(
+        label=_("Email them the invitation"),
+        required=False,
+        initial=True,
+        help_text=_(
+            "A link where they choose their own password. Untick to get the link "
+            "on the next page and send it yourself."
+        ),
+    )
 
     class Meta:
         model = get_user_model()

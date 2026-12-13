@@ -16,7 +16,9 @@ Käyttäjät > Lisää käyttäjä** tai käyttöönoton ohjatun toiminnon **Kut
 hallitus** -vaiheessa. Annat nimen, sähköpostin ja roolin, et salasanaa: uusi
 käyttäjä saa sähköpostin, jossa on linkki oman salasanan valitsemiseen, ja
 ylläpitäjä ottaa sen jälkeen käyttöön kaksivaiheisen tunnistautumisen. Linkki
-toimii muutaman päivän ja vain kerran.
+toimii muutaman päivän ja vain kerran. Jos haluat lähettää linkin itse, poista
+valinta kohdasta **Lähetä kutsu sähköpostilla**; linkki näytetään silloin
+sivulla kerran.
 
 Jos linkki on lakannut toimimasta, valitse käyttäjä luettelosta, valitse
 toiminto **Lähetä uusi kutsulinkki** ja paina **Suorita**. Jos sähköpostia ei

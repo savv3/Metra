@@ -36,6 +36,7 @@ def add_user(client, role="Admin", **data):
         "last_name": "Berg",
         "email": "Bo@Example.org",
         "role": Group.objects.get(name=role).pk,
+        "send_email": "on",
         **data,
     }
     return client.post(
@@ -72,6 +73,32 @@ def test_adding_a_user_emails_an_invitation(admin_client, client):
     client.logout()
     page = client.get(link.split("testserver")[1], follow=True)
     assert b"password1" in page.content
+
+
+def test_the_email_box_is_ticked_and_adding_returns_to_the_list(admin_client):
+    page = admin_client.get(reverse("admin:auth_user_add")).content.decode()
+    assert re.search(r'<input[^>]*name="send_email"[^>]*checked', page)
+
+    response = add_user(admin_client)
+
+    assert response.redirect_chain[-1][0] == reverse("admin:auth_user_changelist")
+
+
+def test_unticking_the_email_box_shows_the_link_instead(admin_client):
+    data = {
+        "first_name": "Bo",
+        "email": "bo@example.org",
+        "role": Group.objects.get(name="Board").pk,
+    }
+    response = admin_client.post(
+        reverse("admin:auth_user_add"), data, follow=True, HTTP_ACCEPT_LANGUAGE="en"
+    )
+
+    user = User.objects.get(username="bo@example.org")
+    assert not user.has_usable_password()
+    assert not mail.outbox
+    [warning] = [text for text in texts(response) if "No email was sent" in text]
+    assert LINK.search(warning)
 
 
 def test_a_board_member_is_not_staff_but_told_about_two_factor(admin_client):
