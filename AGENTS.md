@@ -22,7 +22,7 @@ Do not revisit these without the maintainer asking.
 
 | Topic | Decision |
 | --- | --- |
-| Stack | Python 3.13, Django 5.2 LTS, server-rendered templates with HTMX |
+| Stack | Python 3.13 or newer (the Docker image runs 3.15), Django 5.2 LTS, server-rendered templates with HTMX |
 | Database | SQLite only (WAL mode), no PostgreSQL or Redis |
 | Background jobs | Huey with SQLite storage, run as `manage.py run_huey` |
 | Deployment | Docker Compose: `web`, `worker`, `caddy` sharing one data volume |
@@ -101,9 +101,10 @@ The gettext commands need GNU gettext and always `--ignore=.venv`.
 - **Access:** every view uses `permission_required(..., raise_exception=True)`
   and templates hide buttons with `perms`. Roles are the groups from
   `apps/accounts/migrations/0001_roles.py`; a new permission needs a
-  migration adding it to the right roles. Staff need two-factor login
-  (`apps/accounts/middleware.py`) unless `METRA_REQUIRE_MFA` is off (default
-  only with `METRA_DEBUG=true`); tests run with it on. All logins go through
+  migration adding it to the right roles. Every user needs two-factor login
+  (`apps/accounts/middleware.py`; `METRA_REQUIRE_MFA_FOR=staff` limits it to
+  staff) unless `METRA_REQUIRE_MFA` is off (default only with
+  `METRA_DEBUG=true` or `METRA_DEMO`); tests run with it on. All logins go through
   django-allauth; non-page requests (icons, robots.txt) stay out of the
   middleware's redirect.
 - **Audit log:** register models holding personal or business data with

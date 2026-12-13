@@ -20,7 +20,7 @@ publishes its web container on its own port on `127.0.0.1`, and the tunnel
 
 ## Add an organisation
 
-This assumes the setup in the offline Fedora server guide: Podman,
+This assumes the setup in the [offline server guide](deploying.md): Podman,
 podman-compose, the image loaded with `podman load`, and a Cloudflare
 Tunnel in front. Copy `docker/new-instance.sh` to the server once, next to
 `compose.yaml` and `.env.example` (for example in `~/metra/`), then for each
@@ -54,7 +54,10 @@ podman-compose exec web python manage.py create_organisation \
 ```
 
 `create_organisation` prints a link where the admin chooses a password (it
-works for a few days, once), so you never need to know their password.
+works for a few days, once) and then sets up two-factor login, so you never
+need to know their password. With `--send`, and email set up, the install
+also emails the link to the admin itself; `invite_user --email ... --send`
+makes a new link when the first one expired.
 `createsuperuser` also works. On a demo install, run
 `python manage.py load_demo_data` instead to fill it with a made-up
 association, or set `METRA_DEMO=true` in its `.env` for a public demo with a
@@ -91,16 +94,6 @@ echo '{"version": 1, "unit_types": [{"name": "Fastighet", "name_plural": "Fastig
     podman-compose exec -T web python manage.py apply_setup_template
 ```
 
-## Checking installs from a tool
-
-`/healthz` answers `{"status": "ok", "version": "..."}` to anyone. For more,
-set `METRA_STATUS_TOKEN` in an install's `.env` and send it as
-`Authorization: Bearer <token>` to `/status`, which reports the version, the
-organisation's name, whether setup is finished, the add-ons and whether they
-are on, the last backup and offsite copy, the number of active units and
-staff users, and the last staff login. It holds no personal data. Without
-the setting `/status` answers 404. metra-admin uses this.
-
 In Cloudflare, add the public hostname `register.example.org` with service
 `http://localhost:8001`. Use a separate host name (a subdomain is fine) for
 each organisation; installs cannot share one host name under different paths.
@@ -122,13 +115,23 @@ golf.example.com {
 }
 ```
 
+## Checking installs from a tool
+
+`/healthz` answers `{"status": "ok", "version": "..."}` to anyone. For more,
+set `METRA_STATUS_TOKEN` in an install's `.env` and send it as
+`Authorization: Bearer <token>` to `/status`, which reports the version, the
+organisation's name, whether setup is finished, the add-ons and whether they
+are on, the last backup and offsite copy, the number of active units and
+staff users, and the last staff login. It holds no personal data. Without
+the setting `/status` answers 404. metra-admin uses this.
+
 ## Things that must differ per install
 
 - **Offsite backups.** Give each install its own `METRA_BACKUP_REMOTE_PATH`
-  (and its own `METRA_BACKUP_ENCRYPTION_PASSWORD`). The backup keeps only the
-  newest `METRA_BACKUP_KEEP` archives in that folder, so two installs sharing
-  one would delete each other's backups.
-- **Email and SMS senders.** `METRA_EMAIL_FROM` and `METRA_SMS_SENDER` should be
+  (and its own `METRA_BACKUP_ENCRYPTION_PASSWORD`). Old snapshots are pruned
+  in that folder (`METRA_BACKUP_KEEP_DAYS`, `_WEEKS`, `_MONTHS`), so two
+  installs sharing one would delete each other's backups.
+- **Email and SMS senders.** The from address and the SMS sender should be
   the organisation's own, and each organisation should normally use its own
   46elks and mail accounts, so costs and bounces stay with it.
 - **Backup times.** Spread `METRA_BACKUP_TIME` (for example 02:30, 02:45) so
@@ -136,27 +139,21 @@ golf.example.com {
 
 ## Upgrades
 
-All installs run `metra:latest` unless told otherwise. After
-`podman load` of a new image, upgrade each install with
-`podman-compose up -d web worker` in its folder (migrations run on start).
-Upgrade them all at once:
-
-```sh
-for d in ~/metra/*/; do (cd "$d" && podman-compose up -d web worker); done
-```
-
-To upgrade one organisation first, tag the new image with its release
-version (see [releasing.md](releasing.md)) and set `METRA_IMAGE` in that
-install's `.env`:
-
-```sh
-podman tag metra:latest metra:0.2.0
-# in ~/metra/vatten/.env: METRA_IMAGE=metra:0.2.0
-```
+Upgrade each install on its own with `docker/upgrade.sh`, which takes a
+snapshot, loads the new image as `metra:VERSION`, sets `METRA_IMAGE` in the
+install's `.env` and goes back to the old image if the app does not answer.
+From a laptop, `scripts/deploy.sh -d metra/vatten 0.11.0` builds the release
+and runs it for one install ([deploying.md](deploying.md)). Without
+`METRA_IMAGE` an install runs `metra:latest`, so set it in every install to
+the release it should run.
 
 When the shared `compose.yaml` changes, copy it into each install folder
 again; the install's settings live in `.env` and `compose.override.yaml`,
 which the copy does not touch.
+
+metra-admin, the hosting tool built on Metra, does all of this from a
+web page for many installs: deploy, upgrade, email, offsite backups,
+templates and demos.
 
 ## Remove an organisation
 

@@ -20,9 +20,10 @@ It goes through, one page each:
    person. **Add the water association example** creates a Household type
    with property ID, meter number, year connected, connection and number of
    residents, and a yearly water meter; change or remove any of it later.
-5. **Email and SMS**: shows what the server is set up with (these are set in
-   `.env`, see [INSTALL.md](../INSTALL.md#email-and-sms)) and sends you a
-   test email or SMS.
+5. **Email and SMS**: how email is sent (also under **Settings > Email**;
+   values set in `.env` win and show as locked, see
+   [INSTALL.md](../INSTALL.md#email-and-sms)), what is set up for SMS, and a
+   test email or SMS to you.
 6. **Invoices**: bank account, payment terms, VAT and numbering.
 7. **Invite the board**: each person gets an email with a link to choose a
    password, and the role you pick.
@@ -316,14 +317,18 @@ In development (`METRA_DEBUG=true`) two-factor is not required, so you can
 log in with just a password; staff see a warning banner saying so.
 `METRA_REQUIRE_MFA` sets it either way (it is on by default in production).
 
-Further users are added under **Settings > Users and roles > Users**. Give each one a role by
-adding them to one group:
+Further users are added under **Settings > Users and roles > Users > Add
+user**: enter a name, email and role, and no password. The new user gets an
+emailed one-time invitation link to choose their own password (untick
+**Email them the invitation** to get the link shown once and send it
+yourself). If a link has stopped working, tick the user in the list and
+choose **Send a new invitation link**. Each user has one role, a group:
 
 | Role | Can |
 | --- | --- |
-| Admin | Everything; also tick "Staff status" so they can open Settings |
+| Admin | Everything, including Settings |
 | Board (Styrelse) | View, add and edit units, people, contacts and tags; archive; see history |
-| Treasurer (Kassör) | View the register (invoicing comes later) |
+| Treasurer (Kassör) | View the register, and run invoicing and payments |
 | Read-only (Läsbehörighet) | View the register |
 
 The roles are shown in the user's language; groups you create yourself keep

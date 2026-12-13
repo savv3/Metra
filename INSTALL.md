@@ -26,7 +26,9 @@ example), build the image elsewhere and deploy it over SSH with
 ### First login
 
 Create the first account with
-`docker compose exec web python manage.py createsuperuser` and log in. Every
+`docker compose exec web python manage.py createsuperuser` and log in, or
+run `manage.py create_organisation --name ... --admin-email ...` for a
+one-time link where the first admin chooses their own password. Every
 user must set up two-factor login with an authenticator app on their first login;
 see [Users, roles and two-factor login](docs/user-guide.md#users-roles-and-two-factor-login).
 After that, the [setup wizard](docs/user-guide.md#setup-wizard) takes you
@@ -157,7 +159,10 @@ as locked. When `METRA_EMAIL_HOST` or `METRA_EMAIL_BACKEND` is set, the
 environment also decides how email is sent, so an existing install keeps
 working unchanged. `METRA_EMAIL_BACKEND=mailgun` chooses Mailgun this way,
 which a hosting provider can set together with the `METRA_MAILGUN_*`
-variables below so a new install sends email from the start.
+variables below so a new install sends email from the start. A hosting
+tool can instead save Mailgun settings in the database with
+`manage.py configure_email`, so the install's admin sees and can adjust them
+([multiple-organisations.md](docs/multiple-organisations.md)).
 
 **Mailgun** is an add-on for sending through [Mailgun](https://www.mailgun.com)
 instead of SMTP, with delivery and bounce reports. It comes with Metra and is
@@ -224,7 +229,7 @@ and the [example plugin](plugins/example).
 
 ## Develop locally
 
-Needs Python 3.13, [uv](https://docs.astral.sh/uv/) and GNU gettext, and
+Needs Python 3.13 or newer (the Docker image runs 3.15), [uv](https://docs.astral.sh/uv/) and GNU gettext, and
 Pango for invoice PDFs (see [PDF library](#pdf-library)).
 
 ```sh
@@ -238,8 +243,8 @@ uv run python manage.py runserver
 ```
 
 Log in at http://localhost:8000. Record types and their custom fields are set
-up under **Settings** (the Django admin); units and people are managed on the
-main pages.
+up under **Settings > Unit types and their fields**; units and people are
+managed on the main pages.
 
 ### PDF library
 
