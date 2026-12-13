@@ -12,15 +12,7 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
-## [0.11.0] - 2026-12-13
-
-### Added
-
-- `manage.py apply_setup_template` adds a ready-made register setup (unit
-  types, custom fields, reading types, tags and fee plans) from JSON on
-  standard input, for hosting tools such as metra-admin that start a new
-  install from a template. Plugins check a template with
-  `api.clean_setup_template` (see docs/multiple-organisations.md).
+## [0.11.1] - 2026-12-13
 
 ### Security
 
@@ -30,6 +22,20 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   WeasyPrint open a file on the server or fetch an address.
 - Meeting minutes uploaded as OpenDocument: a crafted file can no longer use
   up the server's memory when its text is read out.
+- brotlicffi 1.2.1.0 (CVE-2026-111497, out-of-bounds write in the Brotli
+  decoder). Metra was not affected: the image runs CPython, which uses
+  `brotli` (already 1.2.1); `brotlicffi` is only installed on PyPy. Bumped so
+  scanners reading `uv.lock` see no known vulnerability.
+
+## [0.11.0] - 2026-12-13
+
+### Added
+
+- `manage.py apply_setup_template` adds a ready-made register setup (unit
+  types, custom fields, reading types, tags and fee plans) from JSON on
+  standard input, for hosting tools such as metra-admin that start a new
+  install from a template. Plugins check a template with
+  `api.clean_setup_template` (see docs/multiple-organisations.md).
 
 ## [0.10.0] - 2026-12-13
 
