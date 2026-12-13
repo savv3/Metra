@@ -12,6 +12,14 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+### Added
+
+- `manage.py apply_setup_template` adds a ready-made register setup (unit
+  types, custom fields, reading types, tags and fee plans) from JSON on
+  standard input, for hosting tools such as metra-admin that start a new
+  install from a template. Plugins check a template with
+  `api.clean_setup_template` (see docs/multiple-organisations.md).
+
 ## [0.10.0] - 2026-12-13
 
 ### Added

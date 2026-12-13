@@ -6527,3 +6527,51 @@ msgstr "Linkki, jossa käyttäjä valitsee oman salasanansa. Poista valinta, nii
 #, python-format
 msgid "No email was sent. Send %(email)s this link yourself; it works for a few days and only once: %(link)s"
 msgstr "Sähköpostia ei lähetetty. Lähetä tämä linkki itse osoitteeseen %(email)s; se toimii muutaman päivän ja vain kerran: %(link)s"
+
+msgid "%(key)s must be a list."
+msgstr "%(key)s on oltava luettelo."
+
+msgid "A setup template is a JSON object."
+msgstr "Pohja on JSON-objekti."
+
+msgid "This Metra reads setup templates of version %(version)s."
+msgstr "Tämä Metra lukee version %(version)s pohjia."
+
+msgid "Every unit type needs a name."
+msgstr "Jokainen yksikkötyyppi tarvitsee nimen."
+
+msgid "The unit type %(name)s is there twice."
+msgstr "Yksikkötyyppi %(name)s on kahdesti."
+
+msgid "%(what)s: there is no unit type %(name)s in the template."
+msgstr "%(what)s: pohjassa ei ole yksikkötyyppiä %(name)s."
+
+msgid "Every field needs a label."
+msgstr "Jokainen kenttä tarvitsee otsikon."
+
+msgid "%(label)s: unknown field type."
+msgstr "%(label)s: tuntematon kenttätyyppi."
+
+msgid "%(label)s: a choice field needs options."
+msgstr "%(label)s: valintakenttä tarvitsee vaihtoehtoja."
+
+msgid "%(label)s: two fields have the key %(key)s."
+msgstr "%(label)s: kahdella kentällä on avain %(key)s."
+
+msgid "Every reading type needs a name."
+msgstr "Jokainen lukematyyppi tarvitsee nimen."
+
+msgid "%(name)s: decimals must be 0 to 3."
+msgstr "%(name)s: desimaaleja on oltava 0–3."
+
+msgid "Every fee plan needs a name."
+msgstr "Jokainen maksusuunnitelma tarvitsee nimen."
+
+msgid "%(name)s: every line needs a text and a kind."
+msgstr "%(name)s: jokainen rivi tarvitsee tekstin ja lajin."
+
+msgid "%(name)s: %(line)s has no valid price."
+msgstr "%(name)s: rivillä %(line)s ei ole kelvollista hintaa."
+
+msgid "%(name)s: %(line)s needs one of the template's reading types."
+msgstr "%(name)s: %(line)s tarvitsee jonkin pohjan lukematyypeistä."

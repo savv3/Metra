@@ -6517,3 +6517,51 @@ msgstr "En länk där hen väljer sitt eget lösenord. Ta bort bocken för att f
 #, python-format
 msgid "No email was sent. Send %(email)s this link yourself; it works for a few days and only once: %(link)s"
 msgstr "Inget e-postmeddelande skickades. Skicka själv den här länken till %(email)s; den fungerar i några dagar och bara en gång: %(link)s"
+
+msgid "%(key)s must be a list."
+msgstr "%(key)s måste vara en lista."
+
+msgid "A setup template is a JSON object."
+msgstr "En mall är ett JSON-objekt."
+
+msgid "This Metra reads setup templates of version %(version)s."
+msgstr "Den här Metra läser mallar av version %(version)s."
+
+msgid "Every unit type needs a name."
+msgstr "Varje enhetstyp behöver ett namn."
+
+msgid "The unit type %(name)s is there twice."
+msgstr "Enhetstypen %(name)s finns två gånger."
+
+msgid "%(what)s: there is no unit type %(name)s in the template."
+msgstr "%(what)s: mallen har ingen enhetstyp %(name)s."
+
+msgid "Every field needs a label."
+msgstr "Varje fält behöver en rubrik."
+
+msgid "%(label)s: unknown field type."
+msgstr "%(label)s: okänd fälttyp."
+
+msgid "%(label)s: a choice field needs options."
+msgstr "%(label)s: ett valfält behöver alternativ."
+
+msgid "%(label)s: two fields have the key %(key)s."
+msgstr "%(label)s: två fält har nyckeln %(key)s."
+
+msgid "Every reading type needs a name."
+msgstr "Varje avläsningstyp behöver ett namn."
+
+msgid "%(name)s: decimals must be 0 to 3."
+msgstr "%(name)s: decimalerna måste vara 0–3."
+
+msgid "Every fee plan needs a name."
+msgstr "Varje avgiftsplan behöver ett namn."
+
+msgid "%(name)s: every line needs a text and a kind."
+msgstr "%(name)s: varje rad behöver en text och ett slag."
+
+msgid "%(name)s: %(line)s has no valid price."
+msgstr "%(name)s: %(line)s har inget giltigt pris."
+
+msgid "%(name)s: %(line)s needs one of the template's reading types."
+msgstr "%(name)s: %(line)s behöver en av mallens avläsningstyper."

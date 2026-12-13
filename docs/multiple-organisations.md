@@ -77,6 +77,20 @@ install whose admin chose their own SMTP server keeps that. It prints JSON,
 with any `METRA_EMAIL_*` or `METRA_MAILGUN_*` variables still set in the
 environment, which would win over it.
 
+To start a new install with the register set up for a kind of organisation
+(a road association's properties and shares, a harbour's berths), send a
+setup template as JSON. It adds the unit types, custom fields, reading
+types, tags and fee plans the install does not have yet, matched by name;
+fee plans stay off until the admin has checked their prices unless the
+template says `"active": true`. The format is described at the top of
+`apps/setup/setup_template.py`.
+
+```sh
+echo '{"version": 1, "unit_types": [{"name": "Fastighet", "name_plural": "Fastigheter"}],
+       "fields": [{"unit_type": "Fastighet", "label": "Fastighetsbeteckning"}]}' |
+    podman-compose exec -T web python manage.py apply_setup_template
+```
+
 ## Checking installs from a tool
 
 `/healthz` answers `{"status": "ok", "version": "..."}` to anyone. For more,
