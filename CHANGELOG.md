@@ -12,6 +12,8 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-13
+
 ### Added
 
 - `manage.py configure_email` sets up email through Mailgun from JSON on
@@ -26,6 +28,10 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   under each agenda item. The text of Word, OpenDocument, RTF and text files
   is shown on the meeting's page and in the minutes PDF, and members get a
   link to the file with the approved minutes.
+
+### Changed
+
+- The Docker image runs on Python 3.15 (from 3.13).
 
 ### Security
 
