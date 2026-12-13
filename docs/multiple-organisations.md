@@ -60,6 +60,23 @@ works for a few days, once), so you never need to know their password.
 association, or set `METRA_DEMO=true` in its `.env` for a public demo with a
 demo/demo login that resets every night (see INSTALL.md, "Demo data").
 
+To send every install's email through one shared Mailgun domain, set it in
+each install's database rather than its `.env`, so the install's admin sees
+it under Settings > Email and nothing goes stale in an old `.env`:
+
+```sh
+echo '{"domain": "mg.example.org", "api_key": "...", "region": "eu",
+       "from_email": "Vattenandelslaget <vatten@mg.example.org>",
+       "reply_to": "styrelsen@example.org"}' |
+    podman-compose exec -T web python manage.py configure_email
+```
+
+Run it again after a restore or with a new key. It keeps a from address and
+Reply-To the install's admin changed (while Mailgun can send it), and an
+install whose admin chose their own SMTP server keeps that. It prints JSON,
+with any `METRA_EMAIL_*` or `METRA_MAILGUN_*` variables still set in the
+environment, which would win over it.
+
 ## Checking installs from a tool
 
 `/healthz` answers `{"status": "ok", "version": "..."}` to anyone. For more,

@@ -14,6 +14,9 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ### Added
 
+- `manage.py configure_email` sets up email through Mailgun from JSON on
+  standard input, saved in the database as if on the settings pages, for
+  hosting tools such as metra-admin (see docs/multiple-organisations.md).
 - Settings > Users > Add user has a ticked box, **Email them the invitation**.
   Untick it to get the link on the page and send it yourself. After adding,
   you return to the list of users instead of a page with a **Set password**
