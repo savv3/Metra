@@ -6514,3 +6514,16 @@ msgstr ""
 #, fuzzy, python-format
 #~ msgid "Add: %(type)s"
 #~ msgstr "Kaikki tyypit"
+
+#: apps/accounts/admin.py apps/accounts/forms.py
+msgid "Email them the invitation"
+msgstr "Lähetä kutsu sähköpostilla"
+
+#: apps/accounts/admin.py apps/accounts/forms.py
+msgid "A link where they choose their own password. Untick to get the link on the next page and send it yourself."
+msgstr "Linkki, jossa käyttäjä valitsee oman salasanansa. Poista valinta, niin saat linkin seuraavalle sivulle ja voit lähettää sen itse."
+
+#: apps/accounts/admin.py apps/accounts/forms.py
+#, python-format
+msgid "No email was sent. Send %(email)s this link yourself; it works for a few days and only once: %(link)s"
+msgstr "Sähköpostia ei lähetetty. Lähetä tämä linkki itse osoitteeseen %(email)s; se toimii muutaman päivän ja vain kerran: %(link)s"

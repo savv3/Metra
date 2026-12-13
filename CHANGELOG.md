@@ -14,6 +14,10 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ### Added
 
+- Settings > Users > Add user has a ticked box, **Email them the invitation**.
+  Untick it to get the link on the page and send it yourself. After adding,
+  you return to the list of users instead of a page with a **Set password**
+  button.
 - Meetings: the minutes can be uploaded as a file (Word .docx or .doc,
   OpenDocument, RTF, PDF or text), as well as or instead of being written
   under each agenda item. The text of Word, OpenDocument, RTF and text files
