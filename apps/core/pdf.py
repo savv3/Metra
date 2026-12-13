@@ -14,8 +14,11 @@ def html_to_pdf(html):
     """PDF bytes for an HTML document. Images must be inline (data: URIs)."""
     try:
         from weasyprint import HTML
+        from weasyprint.urls import URLFetcher
     except (ImportError, OSError) as error:
         raise PDFUnavailable(
             "Making PDFs needs WeasyPrint and the Pango library (see README)."
         ) from error
-    return HTML(string=html).write_pdf()
+    # Only inline data: URLs, so a mistake in a template can never make the
+    # PDF read a file on the server (file://) or fetch an address (http://).
+    return HTML(string=html, url_fetcher=URLFetcher(allowed_protocols={"data"})).write_pdf()

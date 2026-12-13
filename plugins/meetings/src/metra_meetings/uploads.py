@@ -134,7 +134,8 @@ def _odt_text(node):
         elif child.tag == f"{TEXT}line-break":
             parts.append("\n")
         elif child.tag == f"{TEXT}s":
-            parts.append(" " * int(child.get(f"{TEXT}c", "1")))
+            # A crafted count must not fill the memory.
+            parts.append(" " * min(int(child.get(f"{TEXT}c", "1")), 100))
         else:
             parts.append(_odt_text(child))
         parts.append(child.tail or "")

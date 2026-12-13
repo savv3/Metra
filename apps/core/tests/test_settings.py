@@ -107,3 +107,7 @@ def test_http_is_sent_to_https_in_production_except_the_health_checks(client, se
     assert page.url.startswith("https://")
     assert health.status_code == 200
     assert client.get("/", headers={"X-Forwarded-Proto": "https"}).status_code != 301
+
+
+def test_a_login_lasts_twelve_hours_by_default(settings):
+    assert settings.SESSION_COOKIE_AGE == 12 * 3600
