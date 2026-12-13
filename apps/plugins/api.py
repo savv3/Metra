@@ -173,6 +173,7 @@ __all__ = [
     "member_response",
     "member_unavailable",
     "message_draft",
+    "clean_setup_template",
     "plugin_enabled",
     "send_message",
     "normalise_phone",
@@ -496,6 +497,15 @@ def send_message(
         transaction.on_commit(lambda: send_batch_task(batch.pk))
         events.send_on_commit(events.message_sent, MessageBatch, batch=batch)
     return batch
+
+
+def clean_setup_template(data):
+    """Check a setup template (apps/setup/setup_template.py) and return it
+    tidied, or raise ValidationError listing what is wrong. A hosting tool
+    applies one to an install with ``manage.py apply_setup_template``."""
+    from apps.setup import setup_template
+
+    return setup_template.clean(data)
 
 
 def plugin_enabled(name):

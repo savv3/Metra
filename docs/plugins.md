@@ -256,6 +256,7 @@ helpers in `api.RECORDS`, never `apps.*` modules:
 | `api.BillingSettings`, `api.FeePlan`, `api.FeeLine` | What units are invoiced for: `BillingSettings.current()`, fee plans per unit type (and tag) and their lines |
 | `api.UnitForm`, `api.PersonForm`, `api.UnitContactForm`, `api.ReadingForm` | The forms staff use. Check data from outside with them, so a plugin never stores what the web pages would refuse (custom fields included) |
 | `api.log_view(obj)` | Record in the audit log that the current user opened a unit or person, as its page does |
+| `api.clean_setup_template(data)` | Check a setup template's JSON (unit types, fields, reading types, tags, fee plans) and return it tidied, or raise `ValidationError`; an install applies one with `manage.py apply_setup_template` |
 
 They load on first use, so `from apps.plugins import api` stays safe at
 import time; use them in `ready()`, views and serializers, not at the top of a
