@@ -77,6 +77,12 @@ def test_text_is_read_from_common_formats(name, content, text):
     assert uploads.extract_text(upload(name, content)) == text
 
 
+def test_a_crafted_space_count_cannot_fill_the_memory():
+    content = odt('A<text:s text:c="1000000000"/>B')
+
+    assert uploads.extract_text(upload("minutes.odt", content)) == "A" + " " * 100 + "B"
+
+
 def test_only_documents_can_be_uploaded(admin, meeting):
     response = admin.post(url("minutes_upload", meeting.pk), {"file": upload("run.exe", b"MZ")})
     assert response.status_code == 200

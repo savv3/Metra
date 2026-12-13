@@ -20,6 +20,15 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   install from a template. Plugins check a template with
   `api.clean_setup_template` (see docs/multiple-organisations.md).
 
+### Security
+
+- A login lasts 12 hours instead of two weeks (`METRA_SESSION_HOURS`), so
+  a computer left logged in does not keep members' details open.
+- PDFs only read inline `data:` images; a template can no longer make
+  WeasyPrint open a file on the server or fetch an address.
+- Meeting minutes uploaded as OpenDocument: a crafted file can no longer use
+  up the server's memory when its text is read out.
+
 ## [0.10.0] - 2026-12-13
 
 ### Added

@@ -158,6 +158,9 @@ REQUIRE_MFA_FOR = (os.environ.get("METRA_REQUIRE_MFA_FOR") or "all").strip().low
 if REQUIRE_MFA_FOR not in {"all", "staff"}:
     raise ImproperlyConfigured("METRA_REQUIRE_MFA_FOR must be all or staff.")
 MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
+# A login lasts this many hours (Django's default is two weeks), so a
+# computer left logged in does not keep members' details open for long.
+SESSION_COOKIE_AGE = int(os.environ.get("METRA_SESSION_HOURS") or 12) * 3600
 MFA_TOTP_ISSUER = "Metra"
 
 # The audit log records who changed or viewed register data. Changes are
