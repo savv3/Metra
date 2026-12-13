@@ -41,7 +41,7 @@ class RoleUserAdmin(UserAdmin):
     list_filter = ["is_staff", "is_superuser", "is_active", RoleFilter]
     add_form = InviteUserForm
     add_form_template = "admin/accounts/invite_user_form.html"
-    add_fieldsets = [(None, {"fields": ["first_name", "last_name", "email", "role"]})]
+    add_fieldsets = [(None, {"fields": ["first_name", "last_name", "email", "role", "send_email"]})]
     actions = ["send_invitation"]
 
     @admin.display(description=_("waiting for invitation"), boolean=True)
@@ -49,8 +49,13 @@ class RoleUserAdmin(UserAdmin):
         return invites.is_pending(user)
 
     def response_add(self, request, obj, post_url_continue=None):
-        self._invite(request, obj)
-        return super().response_add(request, obj, post_url_continue)
+        if request.POST.get("send_email"):
+            self._invite(request, obj)
+        else:
+            self._show_link(request, obj)
+        # Back to the list, not Django's change page: its "Set password"
+        # button suggests the admin still has to choose one.
+        return admin.ModelAdmin.response_add(self, request, obj, post_url_continue)
 
     @admin.action(
         description=_("Send a new invitation link to the selected users"),
@@ -96,6 +101,17 @@ class RoleUserAdmin(UserAdmin):
                 )
                 % values,
             )
+
+    def _show_link(self, request, user):
+        link = invites.make_link(user, request)
+        messages.warning(
+            request,
+            _(
+                "No email was sent. Send %(email)s this link yourself; it works for a few "
+                "days and only once: %(link)s"
+            )
+            % {"email": user.email, "link": link},
+        )
 
     def formfield_for_manytomany(self, db_field, request, **kwargs):
         field = super().formfield_for_manytomany(db_field, request, **kwargs)

@@ -15,7 +15,8 @@ An admin invites users under **Settings > Users and roles > Users > Add
 user**, or with the setup wizard's **Invite the board** step. You enter a name,
 email and role, no password: the new user gets an email with a link where they
 choose their own password, and an admin then sets up two-factor login. The
-link works for a few days and only once.
+link works for a few days and only once. To send the link yourself instead, untick
+**Email them the invitation**; the link is then shown once on the page.
 
 If the link has stopped working, tick the user in the list, choose the action
 **Send a new invitation link** and press **Go**. When email is not set up, the
