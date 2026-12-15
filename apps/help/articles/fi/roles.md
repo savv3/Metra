@@ -7,7 +7,7 @@ Jokaisella Metrassa työskentelevällä on tili ja yksi rooli:
 | Rooli | Voi |
 | --- | --- |
 | Ylläpitäjä | Kaikki, myös Asetukset |
-| Hallitus | Nähdä ja muokata yksiköitä, henkilöitä, yhteyshenkilöitä ja tunnisteita, syöttää lukemia, kirjoittaa yhdelle taloudelle, nähdä historian |
+| Hallitus | Nähdä ja muokata yksiköitä, henkilöitä, yhteyshenkilöitä ja tunnisteita, syöttää, korjata ja poistaa lukemia, kirjoittaa yhdelle taloudelle, nähdä historian |
 | Rahastonhoitaja | Nähdä rekisterin sekä ajaa laskutusta ja maksuja |
 | Vain luku | Nähdä rekisterin |
 

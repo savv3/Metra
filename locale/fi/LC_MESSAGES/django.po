@@ -4606,6 +4606,15 @@ msgstr "Varoitukset"
 msgid "Saved the reading for %(name)s."
 msgstr "Lukema tallennettu: %(name)s."
 
+#: apps/readings/views.py
+#, python-format
+msgid "Removed the reading for %(name)s."
+msgstr "Lukema poistettu: %(name)s."
+
+#: apps/readings/templates/readings/reading_form.html
+msgid "Remove reading"
+msgstr "Poista lukema"
+
 #: apps/register/admin.py:46
 msgid "Public page and contact details"
 msgstr "Julkinen sivu ja yhteystiedot"

@@ -2,7 +2,23 @@
 {% load i18n readings %}
 {% block title %}{% blocktranslate with name=unit.name %}Reading for {{ name }}{% endblocktranslate %}{% endblock %}
 {% block content %}
-  <h1>{% blocktranslate with name=unit.name %}Reading for {{ name }}{% endblocktranslate %}</h1>
+  <div class="page-head">
+    <h1>{% blocktranslate with name=unit.name %}Reading for {{ name }}{% endblocktranslate %}</h1>
+    {% if reading and perms.readings.delete_reading %}
+      <div class="actions">
+        <details class="more-menu">
+          <summary class="button">{% translate "More" %}</summary>
+          <div class="more-menu__panel">
+            <form method="post" action="{% url 'readings:reading_delete' round.pk unit.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ next }}">
+              <button type="submit">{% translate "Remove reading" %}</button>
+            </form>
+          </div>
+        </details>
+      </div>
+    {% endif %}
+  </div>
   <p class="subtitle"><a href="{{ round.get_absolute_url }}">{{ round }}</a> &middot; <a href="{{ unit.get_absolute_url }}">{{ unit.name }}</a></p>
 
   <dl class="details-list">

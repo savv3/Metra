@@ -28,6 +28,9 @@ föregående avläsning. Ett värde som är lägre än förra gången, eller lå
 över enhetens vanliga förbrukning, sparas men markeras **Kontrollera**.
 När en omgång är stängd visar raderna värdena med **Korrigera** i stället
 för inmatningsfält, och knapparna för att skicka länkar försvinner.
+Har en avläsning matats in av misstag, öppna den med **Korrigera** och välj
+**Mer > Ta bort avläsning**. Enheten räknas då som att den saknar avläsning
+i omgången. Det borttagna värdet syns kvar under **Historik** på samma sida.
 **Exportera som CSV**, uppe på omgångens sida, laddar ner omgången.
 
 ## Medlemmarna rapporterar själva

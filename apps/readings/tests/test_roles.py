@@ -60,3 +60,20 @@ def test_read_only_sees_values_but_no_entry_forms(role_client, round_, unit):
         reverse("readings:round_create")
         not in client.get(reverse("readings:round_list")).content.decode()
     )
+
+
+@pytest.mark.parametrize("role", ["Treasurer", "Read-only"])
+def test_viewing_roles_cannot_remove_readings(role_client, round_, unit, role):
+    Reading.objects.create(round=round_, unit=unit, value=42)
+    client = role_client(role)
+
+    url = reverse("readings:reading_delete", args=[round_.pk, unit.pk])
+
+    assert client.post(url).status_code == 403
+    assert Reading.objects.exists()
+
+
+def test_board_has_the_remove_permission(role_client):
+    user = role_client("Board").get("/").wsgi_request.user
+
+    assert user.has_perm("readings.delete_reading")

@@ -241,3 +241,35 @@ def test_open_round_names_the_sms_service_in_words(board_client, round_, unit):
     assert "Send links to all units" in page
     assert "Way of sending SMS:" in page
     assert "through console" not in page
+
+
+def delete_url(round_, unit):
+    return reverse("readings:reading_delete", args=[round_.pk, unit.pk])
+
+
+def test_board_removes_a_reading_and_its_history_stays(board_client, round_, unit):
+    Reading.objects.create(round=round_, unit=unit, value=42)
+    page = board_client.get(entry_url(round_, unit)).content.decode()
+    assert delete_url(round_, unit) in page
+
+    response = board_client.post(delete_url(round_, unit), {"next": "unit"})
+
+    assert response.url == unit.get_absolute_url()
+    assert not Reading.objects.exists()
+    page = board_client.get(entry_url(round_, unit), HTTP_ACCEPT_LANGUAGE="en").content.decode()
+    assert "Deleted" in page
+    assert delete_url(round_, unit) not in page
+
+
+def test_removing_goes_back_to_the_round_by_default(board_client, round_, unit):
+    Reading.objects.create(round=round_, unit=unit, value=42)
+
+    response = board_client.post(delete_url(round_, unit))
+
+    assert response.url == f"{round_.get_absolute_url()}#unit-{unit.pk}"
+
+
+def test_remove_needs_post_and_an_existing_reading(board_client, round_, unit):
+    assert board_client.post(delete_url(round_, unit)).status_code == 404
+    Reading.objects.create(round=round_, unit=unit, value=42)
+    assert board_client.get(delete_url(round_, unit)).status_code == 405
