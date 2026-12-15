@@ -34,6 +34,25 @@ tapahtuu ja mitkä riskit ovat, esimerkiksi kierroksen laskuille. Yksiköltä pu
 poistettu arvo näkyy edelleen samalla sivulla kohdassa **Historia**.
 **Vie CSV-tiedostona** kierroksen sivun yläosassa lataa kierroksen tiedot.
 
+## Alkulukema ja mittarinvaihto
+
+Koskee lukematyyppejä, joissa on valittu **Kumulatiivinen mittari**. Käytä
+yksikön sivulla Lukemat-kohdan painiketta **Mittarinvaihto**.
+
+- **Kun otatte Metran käyttöön** ja mittarit ovat jo käytössä: jätä
+  **Vanhan mittarin loppulukema** tyhjäksi ja syötä mittarin nykyinen lukema
+  kohtaan **Uuden mittarin alkulukema**. Ensimmäinen kierros laskee kulutuksen
+  siitä arvosta.
+- **Kun mittari vaihdetaan**: syötä päivämäärä, vanhan mittarin loppulukema ja
+  uuden mittarin alkulukema, yleensä 0. Seuraava kulutus on se, minkä vanha
+  mittari laski edellisen lukeman jälkeen, lisättynä uuden mittarin
+  laskemalla.
+
+Vaihto lasketaan ennen sen kierroksen lukemaa, joka sulkeutuu vaihtopäivänä
+tai myöhemmin. Rivillä näkyy **Sisältää mittarinvaihdon**, ja vaihdot
+luetellaan yksikön sivulla kohdassa **Mittarinvaihdot**. Ylläpitäjä voi
+poistaa vahingossa syötetyn vaihdon.
+
 ## Jäsenet ilmoittavat lukemansa itse
 
 Jäsenet eivät koskaan saa salasanaa. Jokaisen talouden yhteyshenkilö saa

@@ -10,13 +10,13 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.register import csv_io
-from apps.register.history import CHANGES_SHOWN, VIEWS_SHOWN, describe, log_view
+from apps.register.history import CHANGES_SHOWN, VIEWS_SHOWN, describe, log_view, object_history
 from apps.register.models import Unit
 
-from .forms import ReadingForm, RoundForm
-from .models import Reading, ReadingRound
+from .forms import MeterChangeForm, ReadingForm, RoundForm
+from .models import MeterChange, Reading, ReadingRound
 from .templatetags.readings import reading_value
-from .usage import assess, earlier_values
+from .usage import assess, earlier_values, meter_changes
 
 SHOW_CHOICES = ["all", "missing", "submitted"]
 
@@ -73,6 +73,7 @@ def _round_rows(round_, units):
         for reading in round_.readings.filter(unit_id__in=unit_ids).select_related("submitted_by")
     }
     earlier = earlier_values(round_, unit_ids)
+    changes = meter_changes(round_, unit_ids)
     rows = []
     for unit in units:
         reading = readings.get(unit.pk)
@@ -84,6 +85,7 @@ def _round_rows(round_, units):
                     round_.reading_type,
                     reading.value if reading else None,
                     earlier.get(unit.pk, []),
+                    changes.get(unit.pk, []),
                 ),
             }
         )
@@ -218,7 +220,10 @@ def reading_entry(request, pk, unit_pk):
             reading.submitted_at = timezone.now()
         reading.save()
         assessment = assess(
-            round_.reading_type, reading.value, earlier_values(round_, [unit.pk]).get(unit.pk, [])
+            round_.reading_type,
+            reading.value,
+            earlier_values(round_, [unit.pk]).get(unit.pk, []),
+            meter_changes(round_, [unit.pk]).get(unit.pk, []),
         )
         if inline:
             row = {"unit": unit, "reading": reading, "assessment": assessment, "saved": True}
@@ -244,6 +249,7 @@ def reading_entry(request, pk, unit_pk):
         round_.reading_type,
         reading.value if reading else None,
         earlier_values(round_, [unit.pk]).get(unit.pk, []),
+        meter_changes(round_, [unit.pk]).get(unit.pk, []),
     )
     context = {
         "round": round_,
@@ -307,3 +313,56 @@ def reading_delete(request, pk, unit_pk):
     if next_ == "unit":
         return redirect(unit)
     return redirect(f"{round_.get_absolute_url()}#unit-{unit.pk}")
+
+
+# Meter changes
+
+
+@login_required
+@permission_required(
+    ["readings.add_meterchange", "readings.change_meterchange"], raise_exception=True
+)
+def meter_change_create(request, unit_pk):
+    unit = get_object_or_404(Unit, pk=unit_pk)
+    return _meter_change_form(request, unit, MeterChange())
+
+
+@login_required
+@permission_required(
+    ["readings.add_meterchange", "readings.change_meterchange"], raise_exception=True
+)
+def meter_change_edit(request, pk):
+    change = get_object_or_404(MeterChange.objects.select_related("unit"), pk=pk)
+    return _meter_change_form(request, change.unit, change)
+
+
+def _meter_change_form(request, unit, change):
+    form = MeterChangeForm(request.POST or None, instance=change, unit=unit)
+    if request.method == "POST" and form.is_valid():
+        change = form.save(commit=False)
+        if change.pk is None:
+            change.created_by = request.user
+        change.save()
+        messages.success(request, _("Saved the meter change for %(name)s.") % {"name": unit})
+        return redirect(f"{unit.get_absolute_url()}#meter-changes")
+    context = {"form": form, "unit": unit, "change": change if change.pk else None}
+    if change.pk:
+        log_view(change)
+        if request.user.has_perm("auditlog.view_logentry"):
+            context["history"] = object_history(change)
+    return render(request, "readings/meter_change_form.html", context)
+
+
+@login_required
+@permission_required("readings.delete_meterchange", raise_exception=True)
+def meter_change_delete(request, pk):
+    """Remove a meter change entered by mistake. A GET shows what happens first."""
+    change = get_object_or_404(MeterChange.objects.select_related("unit", "reading_type"), pk=pk)
+    unit = change.unit
+    if request.method != "POST":
+        return render(
+            request, "readings/meter_change_delete.html", {"change": change, "unit": unit}
+        )
+    change.delete()
+    messages.success(request, _("Removed the meter change for %(name)s.") % {"name": unit})
+    return redirect(unit)

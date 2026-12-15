@@ -31,6 +31,24 @@ the risks, for example for invoices from the round. The unit then counts as miss
 round. The removed value still shows under **History** on the same page.
 **Export as CSV**, at the top of the round page, downloads the round.
 
+## Start reading and meter change
+
+For reading types with **Cumulative meter**. Use the **Meter change** button
+under Readings on the unit's page.
+
+- **When you start using Metra** and the meters are already running: leave
+  **Old meter's final reading** empty and enter what the meter shows today as
+  **New meter's start reading**. The first round then counts usage from that
+  value.
+- **When a meter is replaced**: enter the date, the old meter's final reading
+  and the new meter's start reading, usually 0. The next usage is what the old
+  meter counted since the last reading plus what the new one has counted.
+
+A change counts before the reading of the round that closes on or after its
+date. The row shows **Includes a meter change**, and the changes are listed
+under **Meter changes** on the unit's page. An admin can remove a change
+entered by mistake.
+
 ## Members report their own readings
 
 Members never get a password. Each household's contact gets a personal link

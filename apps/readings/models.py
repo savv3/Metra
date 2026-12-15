@@ -239,6 +239,69 @@ class Reading(models.Model):
         return {"unit_id": self.unit_id, "round_id": self.round_id}
 
 
+class MeterChange(models.Model):
+    """A unit's meter was replaced, or its meter position was noted when the unit
+    was set up. Usage over the change is the old meter's final reading minus the
+    previous reading, plus the next reading minus the new meter's start reading."""
+
+    unit = models.ForeignKey(
+        Unit, verbose_name=_("unit"), on_delete=models.PROTECT, related_name="meter_changes"
+    )
+    reading_type = models.ForeignKey(
+        ReadingType,
+        verbose_name=_("reading type"),
+        on_delete=models.PROTECT,
+        related_name="meter_changes",
+    )
+    changed_on = models.DateField(
+        _("date"),
+        help_text=_("Counts before the reading of the round that closes on or after this date."),
+    )
+    old_final = models.DecimalField(
+        _("final reading of the old meter"),
+        max_digits=15,
+        decimal_places=3,
+        null=True,
+        blank=True,
+        help_text=_("Leave empty when the unit has no earlier reading, such as when setting up."),
+    )
+    new_start = models.DecimalField(
+        _("start reading of the new meter"),
+        max_digits=15,
+        decimal_places=3,
+        default=0,
+        help_text=_("Usually 0 for a new meter, or what the meter shows today when setting up."),
+    )
+    note = models.TextField(_("note"), blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("entered by"),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    created_at = models.DateTimeField(_("created"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["changed_on", "pk"]
+        verbose_name = _("meter change")
+        verbose_name_plural = _("meter changes")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["unit", "reading_type", "changed_on"], name="unique_meter_change_per_day"
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.unit} – {self.reading_type} {self.changed_on}"
+
+    def get_additional_data(self):
+        """Stored with each audit entry, so a unit's history can be found."""
+        return {"unit_id": self.unit_id}
+
+
 auditlog.register(ReadingType, exclude_fields=["created_at", "updated_at"])
 auditlog.register(ReadingRound, exclude_fields=["created_at", "updated_at"])
 auditlog.register(Reading)
+auditlog.register(MeterChange, exclude_fields=["created_at"])

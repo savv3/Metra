@@ -16,4 +16,15 @@ urlpatterns = [
         views.reading_delete,
         name="reading_delete",
     ),
+    path(
+        "readings/units/<int:unit_pk>/meter-change/",
+        views.meter_change_create,
+        name="meter_change_create",
+    ),
+    path("readings/meter-changes/<int:pk>/", views.meter_change_edit, name="meter_change_edit"),
+    path(
+        "readings/meter-changes/<int:pk>/delete/",
+        views.meter_change_delete,
+        name="meter_change_delete",
+    ),
 ]

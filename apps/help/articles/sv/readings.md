@@ -34,6 +34,25 @@ som händer och riskerna, till exempel för fakturor från omgången. Enheten r�
 i omgången. Det borttagna värdet syns kvar under **Historik** på samma sida.
 **Exportera som CSV**, uppe på omgångens sida, laddar ner omgången.
 
+## Startställning och mätarbyte
+
+Gäller avläsningstyper med **Ackumulerande mätare**. Använd knappen
+**Mätarbyte** under Avläsningar på enhetens sida.
+
+- **När ni börjar använda Metra** och mätarna redan är igång: lämna
+  **Gamla mätarens slutställning** tom och ange det mätaren visar i dag som
+  **Nya mätarens startställning**. Den första omgången räknar då förbrukningen
+  från det värdet.
+- **När en mätare byts ut**: ange bytesdatum, den gamla mätarens
+  slutställning och den nya mätarens startställning, oftast 0. Nästa
+  förbrukning blir det som den gamla mätaren räknade sedan förra avläsningen
+  plus det som den nya har räknat.
+
+Ett byte räknas före avläsningen i den omgång som stänger samma dag eller
+senare. Raden visar **Inkluderar ett mätarbyte**, och bytena listas under
+**Mätarbyten** på enhetens sida. En administratör kan ta bort ett byte som
+matats in av misstag.
+
 ## Medlemmarna rapporterar själva
 
 Medlemmar får aldrig något lösenord. Varje hushålls kontakt får en personlig
