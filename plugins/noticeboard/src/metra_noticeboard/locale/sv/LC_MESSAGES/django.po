@@ -1,0 +1,410 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 19:44+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py:10 apps.py:31 templates/metra_noticeboard/post_detail.html:5
+#: templates/metra_noticeboard/post_form.html:5
+#: templates/metra_noticeboard/post_list.html:3
+#: templates/metra_noticeboard/post_list.html:6
+#: templates/metra_noticeboard/reply_form.html:5
+#: templates/metra_noticeboard/subscription.html:5
+msgid "Notice board"
+msgstr "Anslagstavla"
+
+#: apps.py:12
+msgid ""
+"A notice board where users, such as the board, share posts and replies, and "
+"can get new posts by email."
+msgstr ""
+"En anslagstavla där användare, till exempel styrelsen, delar inlägg och svar "
+"och kan få nya inlägg som e-post."
+
+#: apps.py:41
+msgid "New posts on the notice board"
+msgstr "Nya inlägg på anslagstavlan"
+
+#: apps.py:43
+#, python-format
+msgid "%(count)s new post on the notice board"
+msgid_plural "%(count)s new posts on the notice board"
+msgstr[0] "%(count)s nytt inlägg på anslagstavlan"
+msgstr[1] "%(count)s nya inlägg på anslagstavlan"
+
+#: emails.py:27
+msgid "Metra"
+msgstr "Metra"
+
+#: emails.py:63
+#, python-format
+msgid ""
+"You get this email because you subscribe to the notice board. Change or stop "
+"it here:\n"
+"%(link)s"
+msgstr ""
+"Du får det här e-postmeddelandet för att du prenumererar på anslagstavlan. "
+"Ändra eller avsluta här:\n"
+"%(link)s"
+
+#: emails.py:76
+#, python-format
+msgid "Notice board: %(title)s"
+msgstr "Anslagstavlan: %(title)s"
+
+#: emails.py:79
+#, python-format
+msgid "%(author)s posted on the notice board of %(organisation)s:"
+msgstr "%(author)s skrev på anslagstavlan hos %(organisation)s:"
+
+#: emails.py:82
+#, python-format
+msgid ""
+"Read and reply:\n"
+"%(link)s"
+msgstr ""
+"Läs och svara:\n"
+"%(link)s"
+
+#: emails.py:96
+#, python-format
+msgid "Notice board: reply to %(title)s"
+msgstr "Anslagstavlan: svar på %(title)s"
+
+#: emails.py:99
+#, python-format
+msgid "%(author)s replied to %(title)s:"
+msgstr "%(author)s svarade på %(title)s:"
+
+#: emails.py:101
+#, python-format
+msgid ""
+"Read the whole conversation and reply:\n"
+"%(link)s"
+msgstr ""
+"Läs hela diskussionen och svara:\n"
+"%(link)s"
+
+#: forms.py:13
+msgid "Plain text. Web addresses become links."
+msgstr "Vanlig text. Webbadresser blir länkar."
+
+#: forms.py:27
+msgid "Your reply"
+msgstr "Ditt svar"
+
+#: models.py:18
+msgid "A removed user"
+msgstr "En borttagen användare"
+
+#: models.py:23
+msgid "title"
+msgstr "rubrik"
+
+#: models.py:24
+msgid "text"
+msgstr "text"
+
+#: models.py:27 models.py:74
+msgid "author"
+msgstr "skribent"
+
+#: models.py:33
+msgid "pinned"
+msgstr "fäst"
+
+#: models.py:33
+msgid "Pinned posts stay at the top of the board."
+msgstr "Fästa inlägg ligger kvar överst på tavlan."
+
+#: models.py:35 models.py:79
+msgid "posted"
+msgstr "skrivet"
+
+#: models.py:36 models.py:80
+msgid "edited"
+msgstr "redigerat"
+
+#: models.py:38
+msgid "latest activity"
+msgstr "senaste aktivitet"
+
+#: models.py:41 models.py:69
+msgid "post"
+msgstr "inlägg"
+
+#: models.py:42
+msgid "posts"
+msgstr "inlägg"
+
+#: models.py:71 models.py:83
+msgid "reply"
+msgstr "svar"
+
+#: models.py:84
+msgid "replies"
+msgstr "svar"
+
+#: models.py:112
+msgid "No email"
+msgstr "Ingen e-post"
+
+#: models.py:113
+msgid "New posts"
+msgstr "Nya inlägg"
+
+#: models.py:114
+msgid "New posts and replies"
+msgstr "Nya inlägg och svar"
+
+#: models.py:118
+msgid "user"
+msgstr "användare"
+
+#: models.py:123
+msgid "email me"
+msgstr "skicka e-post till mig"
+
+#: models.py:125
+msgid "language"
+msgstr "språk"
+
+#: models.py:126
+msgid "changed"
+msgstr "ändrad"
+
+#: models.py:129
+msgid "email subscription"
+msgstr "e-postprenumeration"
+
+#: models.py:130
+msgid "email subscriptions"
+msgstr "e-postprenumerationer"
+
+#: templates/metra_noticeboard/_byline.html:1
+#, python-format
+msgid "edited %(when)s"
+msgstr "redigerat %(when)s"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:3
+#: templates/metra_noticeboard/post_confirm_delete.html:5
+msgid "Delete post"
+msgstr "Ta bort inlägg"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:6
+#, python-format
+msgid "Delete %(title)s with all its replies?"
+msgstr "Ta bort %(title)s med alla svar?"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:9
+#: templates/metra_noticeboard/post_detail.html:27
+#: templates/metra_noticeboard/post_detail.html:49
+#: templates/metra_noticeboard/reply_confirm_delete.html:10
+msgid "Delete"
+msgstr "Ta bort"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:10
+#: templates/metra_noticeboard/post_form.html:16
+#: templates/metra_noticeboard/reply_confirm_delete.html:11
+#: templates/metra_noticeboard/reply_form.html:15
+#: templates/metra_noticeboard/subscription.html:21
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: templates/metra_noticeboard/post_detail.html:7
+#: templates/metra_noticeboard/post_list.html:31
+msgid "Pinned"
+msgstr "Fäst"
+
+#: templates/metra_noticeboard/post_detail.html:10
+#: templates/metra_noticeboard/post_detail.html:48
+msgid "Edit"
+msgstr "Redigera"
+
+#: templates/metra_noticeboard/post_detail.html:14
+msgid "More"
+msgstr "Mer"
+
+#: templates/metra_noticeboard/post_detail.html:20
+msgid "Unpin"
+msgstr "Lossa"
+
+#: templates/metra_noticeboard/post_detail.html:22
+msgid "Pin to the top"
+msgstr "Fäst överst"
+
+#: templates/metra_noticeboard/post_detail.html:41
+#, python-format
+msgid "%(count)s reply"
+msgid_plural "%(count)s replies"
+msgstr[0] "%(count)s svar"
+msgstr[1] "%(count)s svar"
+
+#: templates/metra_noticeboard/post_detail.html:63
+msgid "Reply"
+msgstr "Svara"
+
+#: templates/metra_noticeboard/post_form.html:3
+#: templates/metra_noticeboard/post_form.html:7
+msgid "Edit post"
+msgstr "Redigera inlägg"
+
+#: templates/metra_noticeboard/post_form.html:3
+#: templates/metra_noticeboard/post_form.html:7
+#: templates/metra_noticeboard/post_list.html:10
+msgid "New post"
+msgstr "Nytt inlägg"
+
+#: templates/metra_noticeboard/post_form.html:13
+msgid ""
+"Everyone who can read the notice board sees the post. Those who subscribe "
+"also get it by email."
+msgstr ""
+"Alla som kan läsa anslagstavlan ser inlägget. De som prenumererar får det "
+"också som e-post."
+
+#: templates/metra_noticeboard/post_form.html:15
+#: templates/metra_noticeboard/reply_form.html:14
+#: templates/metra_noticeboard/subscription.html:20
+msgid "Save"
+msgstr "Spara"
+
+#: templates/metra_noticeboard/post_form.html:15
+msgid "Post"
+msgstr "Publicera"
+
+#: templates/metra_noticeboard/post_list.html:8
+msgid "Get posts by email"
+msgstr "Få inlägg som e-post"
+
+#: templates/metra_noticeboard/post_list.html:8
+msgid "Email settings"
+msgstr "E-postinställningar"
+
+#: templates/metra_noticeboard/post_list.html:16
+msgid "Posts"
+msgstr "Inlägg"
+
+#: templates/metra_noticeboard/post_list.html:20
+msgid "Title"
+msgstr "Rubrik"
+
+#: templates/metra_noticeboard/post_list.html:21
+msgid "Author"
+msgstr "Skribent"
+
+#: templates/metra_noticeboard/post_list.html:22
+msgid "Replies"
+msgstr "Svar"
+
+#: templates/metra_noticeboard/post_list.html:23
+msgid "Latest activity"
+msgstr "Senaste aktivitet"
+
+#: templates/metra_noticeboard/post_list.html:43
+msgid "Nothing has been posted yet."
+msgstr "Inget har skrivits ännu."
+
+#: templates/metra_noticeboard/reply_confirm_delete.html:3
+#: templates/metra_noticeboard/reply_confirm_delete.html:5
+msgid "Delete reply"
+msgstr "Ta bort svar"
+
+#: templates/metra_noticeboard/reply_confirm_delete.html:6
+#, python-format
+msgid "Delete the reply by %(author)s to %(title)s?"
+msgstr "Ta bort svaret från %(author)s på %(title)s?"
+
+#: templates/metra_noticeboard/reply_form.html:3
+#: templates/metra_noticeboard/reply_form.html:7
+msgid "Edit reply"
+msgstr "Redigera svar"
+
+#: templates/metra_noticeboard/subscription.html:3
+#: templates/metra_noticeboard/subscription.html:7
+msgid "Notice board by email"
+msgstr "Anslagstavlan som e-post"
+
+#: templates/metra_noticeboard/subscription.html:10
+#, python-format
+msgid ""
+"Choose what you get by email. It goes to %(email)s, in the language you use "
+"now."
+msgstr ""
+"Välj vad du får som e-post. Det skickas till %(email)s, på det språk du "
+"använder nu."
+
+#: templates/metra_noticeboard/subscription.html:12
+msgid ""
+"Your account has no email address. Ask an admin to add one before you "
+"subscribe."
+msgstr ""
+"Ditt konto har ingen e-postadress. Be en admin lägga till en innan du "
+"prenumererar."
+
+#: templates/metra_noticeboard/subscription.html:18
+msgid ""
+"You never get email about your own posts and replies. New posts also show "
+"under the bell unless you turn that off in your notification settings."
+msgstr ""
+"Du får aldrig e-post om dina egna inlägg och svar. Nya inlägg visas också "
+"under klockan om du inte stänger av det i inställningarna för aviseringar."
+
+#: views.py:46
+msgid "The post is on the notice board."
+msgstr "Inlägget finns på anslagstavlan."
+
+#: views.py:72
+msgid "Your reply was added."
+msgstr "Ditt svar lades till."
+
+#: views.py:101
+msgid "The post was saved."
+msgstr "Inlägget sparades."
+
+#: views.py:114
+msgid "The post was deleted."
+msgstr "Inlägget togs bort."
+
+#: views.py:127
+msgid "The post is pinned to the top of the board."
+msgstr "Inlägget är fäst överst på tavlan."
+
+#: views.py:129
+msgid "The post is no longer pinned."
+msgstr "Inlägget är inte längre fäst."
+
+#: views.py:145
+msgid "The reply was saved."
+msgstr "Svaret sparades."
+
+#: views.py:160
+msgid "The reply was deleted."
+msgstr "Svaret togs bort."
+
+#: views.py:180
+msgid "You no longer get notice board email."
+msgstr "Du får inte längre e-post från anslagstavlan."
+
+#: views.py:184
+msgid "Saved, but your account has no email address, so no email can be sent."
+msgstr ""
+"Sparat, men ditt konto har ingen e-postadress, så ingen e-post kan skickas."
+
+#: views.py:189
+#, python-format
+msgid "Saved. Notice board email goes to %(email)s."
+msgstr "Sparat. E-post från anslagstavlan skickas till %(email)s."

@@ -12,6 +12,15 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+### Added
+
+- The notice board add-on (`METRA_PLUGINS=noticeboard`, off by default):
+  users such as the board share posts and replies under Communication >
+  Notice board. Each user can get new posts, or new posts and replies, by
+  email, and new posts show under the bell. Authors edit and delete their
+  own posts; admins can also pin and remove any. Read-only users read but
+  do not write.
+
 ## [0.11.1] - 2026-12-13
 
 ### Security

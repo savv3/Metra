@@ -20,6 +20,7 @@ dependencies = [
     "metra-bookkeeping",
     "metra-email-mailgun",
     "metra-meetings",
+    "metra-noticeboard",
     "metra-sms-46elks",
     "metra-webhooks",
 ]
@@ -44,6 +45,7 @@ metra-api = { workspace = true }
 metra-bookkeeping = { workspace = true }
 metra-email-mailgun = { workspace = true }
 metra-meetings = { workspace = true }
+metra-noticeboard = { workspace = true }
 metra-sms-46elks = { workspace = true }
 metra-webhooks = { workspace = true }
 

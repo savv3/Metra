@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n nav %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  {% url 'metra_noticeboard:post_list' as c1 %}{% crumbs c1 _('Notice board') %}
+  <div class="page-head">
+    <h1>{{ post.title }}{% if post.pinned %} <span class="badge">{% translate "Pinned" %}</span>{% endif %}</h1>
+    <div class="actions">
+      {% if can_edit %}
+        <a class="button" href="{% url 'metra_noticeboard:post_edit' post.pk %}">{% translate "Edit" %}</a>
+      {% endif %}
+      {% if can_pin or can_delete %}
+        <details class="more-menu">
+          <summary class="button">{% translate "More" %}</summary>
+          <div class="more-menu__panel">
+            {% if can_pin %}
+              <form method="post" action="{% url 'metra_noticeboard:post_pin' post.pk %}">
+                {% csrf_token %}
+                {% if post.pinned %}
+                  <button type="submit" name="pinned" value="0">{% translate "Unpin" %}</button>
+                {% else %}
+                  <button type="submit" name="pinned" value="1">{% translate "Pin to the top" %}</button>
+                {% endif %}
+              </form>
+            {% endif %}
+            {% if can_delete %}
+              <a href="{% url 'metra_noticeboard:post_delete' post.pk %}">{% translate "Delete" %}</a>
+            {% endif %}
+          </div>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+  {% include "metra_noticeboard/_byline.html" with item=post %}
+
+  <section class="card">
+    <div class="post-body">{{ post.body|urlize|linebreaks }}</div>
+  </section>
+
+  <section aria-labelledby="replies">
+    <h2 id="replies">{% blocktranslate count count=replies|length %}{{ count }} reply{% plural %}{{ count }} replies{% endblocktranslate %}</h2>
+    {% for reply in replies %}
+      <article class="card" id="reply-{{ reply.pk }}">
+        <div class="section-head">
+          {% include "metra_noticeboard/_byline.html" with item=reply %}
+          {% if reply.editable or reply.deletable %}
+            <div class="actions">
+              {% if reply.editable %}<a class="button" href="{% url 'metra_noticeboard:reply_edit' post.pk reply.pk %}">{% translate "Edit" %}</a>{% endif %}
+              {% if reply.deletable %}<a class="button" href="{% url 'metra_noticeboard:reply_delete' post.pk reply.pk %}">{% translate "Delete" %}</a>{% endif %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="post-body">{{ reply.body|urlize|linebreaks }}</div>
+      </article>
+    {% endfor %}
+
+    {% if form %}
+      <form method="post" class="form" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}{% include "register/_field.html" %}{% endfor %}
+        <div class="actions">
+          <button type="submit" class="button button--primary">{% translate "Reply" %}</button>
+        </div>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

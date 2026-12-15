@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n nav %}
+{% block title %}{% translate "Edit reply" %}{% endblock %}
+{% block content %}
+  {% url 'metra_noticeboard:post_list' as c1 %}{% crumbs c1 _('Notice board') post.get_absolute_url post.title %}
+  <div class="page-head">
+    <h1>{% translate "Edit reply" %}</h1>
+  </div>
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "register/_field.html" %}{% endfor %}
+    <div class="actions">
+      <button type="submit" class="button button--primary">{% translate "Save" %}</button>
+      <a class="button button--link" href="{{ reply.get_absolute_url }}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+{% endblock %}

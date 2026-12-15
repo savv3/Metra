@@ -120,7 +120,9 @@ def test_roles_have_the_agreed_permissions():
         for action in ("add", "change", "delete")
         for model in ("posting", "chartentry")
     }
-    assert codenames("Treasurer") == codenames("Read-only") | invoicing | books
+    # With the notice board add-on, the treasurer also writes posts and replies.
+    board_posts = {"add_post", "add_reply"}
+    assert codenames("Treasurer") == codenames("Read-only") | invoicing | books | board_posts
     assert not codenames("Read-only") & invoicing
     assert {name for name in invoicing if name.startswith("view_")} <= codenames("Board")
     assert not {name for name in invoicing if not name.startswith("view_")} & codenames("Board")

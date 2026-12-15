@@ -1,0 +1,413 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 19:44+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps.py:10 apps.py:31 templates/metra_noticeboard/post_detail.html:5
+#: templates/metra_noticeboard/post_form.html:5
+#: templates/metra_noticeboard/post_list.html:3
+#: templates/metra_noticeboard/post_list.html:6
+#: templates/metra_noticeboard/reply_form.html:5
+#: templates/metra_noticeboard/subscription.html:5
+msgid "Notice board"
+msgstr "Ilmoitustaulu"
+
+#: apps.py:12
+msgid ""
+"A notice board where users, such as the board, share posts and replies, and "
+"can get new posts by email."
+msgstr ""
+"Ilmoitustaulu, jolla käyttäjät, esimerkiksi hallitus, jakavat viestejä ja "
+"vastauksia ja voivat saada uudet viestit sähköpostina."
+
+#: apps.py:41
+msgid "New posts on the notice board"
+msgstr "Uudet viestit ilmoitustaululla"
+
+#: apps.py:43
+#, python-format
+msgid "%(count)s new post on the notice board"
+msgid_plural "%(count)s new posts on the notice board"
+msgstr[0] "%(count)s uusi viesti ilmoitustaululla"
+msgstr[1] "%(count)s uutta viestiä ilmoitustaululla"
+
+#: emails.py:27
+msgid "Metra"
+msgstr "Metra"
+
+#: emails.py:63
+#, python-format
+msgid ""
+"You get this email because you subscribe to the notice board. Change or stop "
+"it here:\n"
+"%(link)s"
+msgstr ""
+"Saat tämän sähköpostin, koska olet tilannut ilmoitustaulun. Muuta tai lopeta "
+"tilaus täällä:\n"
+"%(link)s"
+
+#: emails.py:76
+#, python-format
+msgid "Notice board: %(title)s"
+msgstr "Ilmoitustaulu: %(title)s"
+
+#: emails.py:79
+#, python-format
+msgid "%(author)s posted on the notice board of %(organisation)s:"
+msgstr "%(author)s kirjoitti organisaation %(organisation)s ilmoitustaululle:"
+
+#: emails.py:82
+#, python-format
+msgid ""
+"Read and reply:\n"
+"%(link)s"
+msgstr ""
+"Lue ja vastaa:\n"
+"%(link)s"
+
+#: emails.py:96
+#, python-format
+msgid "Notice board: reply to %(title)s"
+msgstr "Ilmoitustaulu: vastaus viestiin %(title)s"
+
+#: emails.py:99
+#, python-format
+msgid "%(author)s replied to %(title)s:"
+msgstr "%(author)s vastasi viestiin %(title)s:"
+
+#: emails.py:101
+#, python-format
+msgid ""
+"Read the whole conversation and reply:\n"
+"%(link)s"
+msgstr ""
+"Lue koko keskustelu ja vastaa:\n"
+"%(link)s"
+
+#: forms.py:13
+msgid "Plain text. Web addresses become links."
+msgstr "Pelkkää tekstiä. Verkko-osoitteet muuttuvat linkeiksi."
+
+#: forms.py:27
+msgid "Your reply"
+msgstr "Vastauksesi"
+
+#: models.py:18
+msgid "A removed user"
+msgstr "Poistettu käyttäjä"
+
+#: models.py:23
+msgid "title"
+msgstr "otsikko"
+
+#: models.py:24
+msgid "text"
+msgstr "teksti"
+
+#: models.py:27 models.py:74
+msgid "author"
+msgstr "kirjoittaja"
+
+#: models.py:33
+msgid "pinned"
+msgstr "kiinnitetty"
+
+#: models.py:33
+msgid "Pinned posts stay at the top of the board."
+msgstr "Kiinnitetyt viestit pysyvät taulun ylimpänä."
+
+#: models.py:35 models.py:79
+msgid "posted"
+msgstr "kirjoitettu"
+
+#: models.py:36 models.py:80
+msgid "edited"
+msgstr "muokattu"
+
+#: models.py:38
+msgid "latest activity"
+msgstr "viimeisin toiminta"
+
+#: models.py:41 models.py:69
+msgid "post"
+msgstr "viesti"
+
+#: models.py:42
+msgid "posts"
+msgstr "viestit"
+
+#: models.py:71 models.py:83
+msgid "reply"
+msgstr "vastaus"
+
+#: models.py:84
+msgid "replies"
+msgstr "vastaukset"
+
+#: models.py:112
+msgid "No email"
+msgstr "Ei sähköpostia"
+
+#: models.py:113
+msgid "New posts"
+msgstr "Uudet viestit"
+
+#: models.py:114
+msgid "New posts and replies"
+msgstr "Uudet viestit ja vastaukset"
+
+#: models.py:118
+msgid "user"
+msgstr "käyttäjä"
+
+#: models.py:123
+msgid "email me"
+msgstr "lähetä minulle sähköpostia"
+
+#: models.py:125
+msgid "language"
+msgstr "kieli"
+
+#: models.py:126
+msgid "changed"
+msgstr "muutettu"
+
+#: models.py:129
+msgid "email subscription"
+msgstr "sähköpostitilaus"
+
+#: models.py:130
+msgid "email subscriptions"
+msgstr "sähköpostitilaukset"
+
+#: templates/metra_noticeboard/_byline.html:1
+#, python-format
+msgid "edited %(when)s"
+msgstr "muokattu %(when)s"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:3
+#: templates/metra_noticeboard/post_confirm_delete.html:5
+msgid "Delete post"
+msgstr "Poista viesti"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:6
+#, python-format
+msgid "Delete %(title)s with all its replies?"
+msgstr "Poistetaanko %(title)s kaikkine vastauksineen?"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:9
+#: templates/metra_noticeboard/post_detail.html:27
+#: templates/metra_noticeboard/post_detail.html:49
+#: templates/metra_noticeboard/reply_confirm_delete.html:10
+msgid "Delete"
+msgstr "Poista"
+
+#: templates/metra_noticeboard/post_confirm_delete.html:10
+#: templates/metra_noticeboard/post_form.html:16
+#: templates/metra_noticeboard/reply_confirm_delete.html:11
+#: templates/metra_noticeboard/reply_form.html:15
+#: templates/metra_noticeboard/subscription.html:21
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: templates/metra_noticeboard/post_detail.html:7
+#: templates/metra_noticeboard/post_list.html:31
+msgid "Pinned"
+msgstr "Kiinnitetty"
+
+#: templates/metra_noticeboard/post_detail.html:10
+#: templates/metra_noticeboard/post_detail.html:48
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: templates/metra_noticeboard/post_detail.html:14
+msgid "More"
+msgstr "Lisää"
+
+#: templates/metra_noticeboard/post_detail.html:20
+msgid "Unpin"
+msgstr "Poista kiinnitys"
+
+#: templates/metra_noticeboard/post_detail.html:22
+msgid "Pin to the top"
+msgstr "Kiinnitä ylimmäksi"
+
+#: templates/metra_noticeboard/post_detail.html:41
+#, python-format
+msgid "%(count)s reply"
+msgid_plural "%(count)s replies"
+msgstr[0] "%(count)s vastaus"
+msgstr[1] "%(count)s vastausta"
+
+#: templates/metra_noticeboard/post_detail.html:63
+msgid "Reply"
+msgstr "Vastaa"
+
+#: templates/metra_noticeboard/post_form.html:3
+#: templates/metra_noticeboard/post_form.html:7
+msgid "Edit post"
+msgstr "Muokkaa viestiä"
+
+#: templates/metra_noticeboard/post_form.html:3
+#: templates/metra_noticeboard/post_form.html:7
+#: templates/metra_noticeboard/post_list.html:10
+msgid "New post"
+msgstr "Uusi viesti"
+
+#: templates/metra_noticeboard/post_form.html:13
+msgid ""
+"Everyone who can read the notice board sees the post. Those who subscribe "
+"also get it by email."
+msgstr ""
+"Kaikki, jotka voivat lukea ilmoitustaulua, näkevät viestin. Tilaajat saavat "
+"sen myös sähköpostina."
+
+#: templates/metra_noticeboard/post_form.html:15
+#: templates/metra_noticeboard/reply_form.html:14
+#: templates/metra_noticeboard/subscription.html:20
+msgid "Save"
+msgstr "Tallenna"
+
+#: templates/metra_noticeboard/post_form.html:15
+msgid "Post"
+msgstr "Julkaise"
+
+#: templates/metra_noticeboard/post_list.html:8
+msgid "Get posts by email"
+msgstr "Tilaa viestit sähköpostiin"
+
+#: templates/metra_noticeboard/post_list.html:8
+msgid "Email settings"
+msgstr "Sähköpostiasetukset"
+
+#: templates/metra_noticeboard/post_list.html:16
+msgid "Posts"
+msgstr "Viestit"
+
+#: templates/metra_noticeboard/post_list.html:20
+msgid "Title"
+msgstr "Otsikko"
+
+#: templates/metra_noticeboard/post_list.html:21
+msgid "Author"
+msgstr "Kirjoittaja"
+
+#: templates/metra_noticeboard/post_list.html:22
+msgid "Replies"
+msgstr "Vastaukset"
+
+#: templates/metra_noticeboard/post_list.html:23
+msgid "Latest activity"
+msgstr "Viimeisin toiminta"
+
+#: templates/metra_noticeboard/post_list.html:43
+msgid "Nothing has been posted yet."
+msgstr "Mitään ei ole vielä kirjoitettu."
+
+#: templates/metra_noticeboard/reply_confirm_delete.html:3
+#: templates/metra_noticeboard/reply_confirm_delete.html:5
+msgid "Delete reply"
+msgstr "Poista vastaus"
+
+#: templates/metra_noticeboard/reply_confirm_delete.html:6
+#, python-format
+msgid "Delete the reply by %(author)s to %(title)s?"
+msgstr "Poistetaanko käyttäjän %(author)s vastaus viestiin %(title)s?"
+
+#: templates/metra_noticeboard/reply_form.html:3
+#: templates/metra_noticeboard/reply_form.html:7
+msgid "Edit reply"
+msgstr "Muokkaa vastausta"
+
+#: templates/metra_noticeboard/subscription.html:3
+#: templates/metra_noticeboard/subscription.html:7
+msgid "Notice board by email"
+msgstr "Ilmoitustaulu sähköpostina"
+
+#: templates/metra_noticeboard/subscription.html:10
+#, python-format
+msgid ""
+"Choose what you get by email. It goes to %(email)s, in the language you use "
+"now."
+msgstr ""
+"Valitse, mitä saat sähköpostina. Se lähetetään osoitteeseen %(email)s "
+"käyttämälläsi kielellä."
+
+#: templates/metra_noticeboard/subscription.html:12
+msgid ""
+"Your account has no email address. Ask an admin to add one before you "
+"subscribe."
+msgstr ""
+"Tililläsi ei ole sähköpostiosoitetta. Pyydä ylläpitäjää lisäämään sellainen "
+"ennen tilaamista."
+
+#: templates/metra_noticeboard/subscription.html:18
+msgid ""
+"You never get email about your own posts and replies. New posts also show "
+"under the bell unless you turn that off in your notification settings."
+msgstr ""
+"Et koskaan saa sähköpostia omista viesteistäsi ja vastauksistasi. Uudet "
+"viestit näkyvät myös kellon alla, ellet poista sitä käytöstä "
+"ilmoitusasetuksissa."
+
+#: views.py:46
+msgid "The post is on the notice board."
+msgstr "Viesti on ilmoitustaululla."
+
+#: views.py:72
+msgid "Your reply was added."
+msgstr "Vastauksesi lisättiin."
+
+#: views.py:101
+msgid "The post was saved."
+msgstr "Viesti tallennettiin."
+
+#: views.py:114
+msgid "The post was deleted."
+msgstr "Viesti poistettiin."
+
+#: views.py:127
+msgid "The post is pinned to the top of the board."
+msgstr "Viesti on kiinnitetty taulun ylimmäksi."
+
+#: views.py:129
+msgid "The post is no longer pinned."
+msgstr "Viestin kiinnitys on poistettu."
+
+#: views.py:145
+msgid "The reply was saved."
+msgstr "Vastaus tallennettiin."
+
+#: views.py:160
+msgid "The reply was deleted."
+msgstr "Vastaus poistettiin."
+
+#: views.py:180
+msgid "You no longer get notice board email."
+msgstr "Et enää saa ilmoitustaulun sähköpostia."
+
+#: views.py:184
+msgid "Saved, but your account has no email address, so no email can be sent."
+msgstr ""
+"Tallennettu, mutta tililläsi ei ole sähköpostiosoitetta, joten sähköpostia "
+"ei voi lähettää."
+
+#: views.py:189
+#, python-format
+msgid "Saved. Notice board email goes to %(email)s."
+msgstr ""
+"Tallennettu. Ilmoitustaulun sähköposti lähetetään osoitteeseen %(email)s."
