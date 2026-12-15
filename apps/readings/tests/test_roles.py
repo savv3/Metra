@@ -62,8 +62,8 @@ def test_read_only_sees_values_but_no_entry_forms(role_client, round_, unit):
     )
 
 
-@pytest.mark.parametrize("role", ["Treasurer", "Read-only"])
-def test_viewing_roles_cannot_remove_readings(role_client, round_, unit, role):
+@pytest.mark.parametrize("role", ["Board", "Treasurer", "Read-only"])
+def test_only_admin_removes_readings(role_client, round_, unit, role):
     Reading.objects.create(round=round_, unit=unit, value=42)
     client = role_client(role)
 
@@ -73,7 +73,7 @@ def test_viewing_roles_cannot_remove_readings(role_client, round_, unit, role):
     assert Reading.objects.exists()
 
 
-def test_board_has_the_remove_permission(role_client):
+def test_board_does_not_have_the_remove_permission(role_client):
     user = role_client("Board").get("/").wsgi_request.user
 
-    assert user.has_perm("readings.delete_reading")
+    assert not user.has_perm("readings.delete_reading")

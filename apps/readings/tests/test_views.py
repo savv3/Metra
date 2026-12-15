@@ -2,6 +2,7 @@ import csv
 import io
 from decimal import Decimal as D
 
+import pytest
 from auditlog.models import LogEntry
 from django.core.management import call_command
 from django.urls import reverse
@@ -247,29 +248,37 @@ def delete_url(round_, unit):
     return reverse("readings:reading_delete", args=[round_.pk, unit.pk])
 
 
-def test_board_removes_a_reading_and_its_history_stays(board_client, round_, unit):
+@pytest.fixture
+def admin_client(role_client):
+    return role_client("Admin")
+
+
+def test_admin_removes_a_reading_and_its_history_stays(admin_client, round_, unit):
     Reading.objects.create(round=round_, unit=unit, value=42)
-    page = board_client.get(entry_url(round_, unit)).content.decode()
+    page = admin_client.get(entry_url(round_, unit)).content.decode()
     assert delete_url(round_, unit) in page
 
-    response = board_client.post(delete_url(round_, unit), {"next": "unit"})
+    response = admin_client.post(delete_url(round_, unit), {"next": "unit"})
 
     assert response.url == unit.get_absolute_url()
     assert not Reading.objects.exists()
-    page = board_client.get(entry_url(round_, unit), HTTP_ACCEPT_LANGUAGE="en").content.decode()
+    page = admin_client.get(entry_url(round_, unit), HTTP_ACCEPT_LANGUAGE="en").content.decode()
     assert "Deleted" in page
     assert delete_url(round_, unit) not in page
 
 
-def test_removing_goes_back_to_the_round_by_default(board_client, round_, unit):
+def test_removing_goes_back_to_the_round_by_default(admin_client, round_, unit):
     Reading.objects.create(round=round_, unit=unit, value=42)
 
-    response = board_client.post(delete_url(round_, unit))
+    response = admin_client.post(delete_url(round_, unit))
 
     assert response.url == f"{round_.get_absolute_url()}#unit-{unit.pk}"
 
 
-def test_remove_needs_post_and_an_existing_reading(board_client, round_, unit):
-    assert board_client.post(delete_url(round_, unit)).status_code == 404
+def test_remove_needs_post_and_an_existing_reading(admin_client, round_, unit):
+    assert admin_client.post(delete_url(round_, unit)).status_code == 404
     Reading.objects.create(round=round_, unit=unit, value=42)
-    assert board_client.get(delete_url(round_, unit)).status_code == 405
+    page = admin_client.get(delete_url(round_, unit), HTTP_ACCEPT_LANGUAGE="en")
+    assert page.status_code == 200
+    assert "Risks" in page.content.decode()
+    assert Reading.objects.exists()

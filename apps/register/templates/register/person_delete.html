@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n nav %}
+{% block title %}{% blocktranslate with name=person.full_name %}Delete {{ name }}?{% endblocktranslate %}{% endblock %}
+{% block content %}
+  {% url 'register:person_list' as c1 %}{% crumbs c1 _('People') person.get_absolute_url person.full_name %}
+  {% if blockers %}
+    <h1>{% blocktranslate with name=person.full_name %}{{ name }} cannot be deleted{% endblocktranslate %}</h1>
+    <p>{% translate "Only someone entered by mistake can be deleted. This person already has history in Metra:" %}</p>
+    <ul>
+      {% for name, count in blockers %}<li>{{ name|capfirst }}: {{ count }}</li>{% endfor %}
+    </ul>
+    <p>{% translate "Archive the person instead: they leave the lists and mailings, and invoices and other records keep their name." %}</p>
+    <div class="actions">
+      {% if perms.register.change_person and not person.is_archived %}
+        <form method="post" action="{% url 'register:person_archive' person.pk %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="button button--primary">{% translate "Archive" %}</button>
+        </form>
+      {% endif %}
+      <a class="button button--link" href="{{ person.get_absolute_url }}">{% translate "Cancel" %}</a>
+    </div>
+  {% else %}
+    <h1>{% blocktranslate with name=person.full_name %}Delete {{ name }}?{% endblocktranslate %}</h1>
+    <ul>
+      <li>{% translate "The person and their details are removed from the register. This cannot be undone." %}</li>
+      {% if unit_contacts %}
+        <li>{% translate "They are removed as a contact of:" %}
+          {% for c in unit_contacts %}{{ c.unit.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</li>
+      {% endif %}
+      <li>{% translate "The history keeps a record that the person was deleted." %}</li>
+    </ul>
+    <form method="post" class="actions">
+      {% csrf_token %}
+      <button type="submit" class="button button--danger">{% blocktranslate with name=person.full_name %}Delete {{ name }}{% endblocktranslate %}</button>
+      <a class="button button--link" href="{{ person.get_absolute_url }}">{% translate "Cancel" %}</a>
+    </form>
+  {% endif %}
+{% endblock %}

@@ -7,9 +7,11 @@ Jokaisella Metrassa työskentelevällä on tili ja yksi rooli:
 | Rooli | Voi |
 | --- | --- |
 | Ylläpitäjä | Kaikki, myös Asetukset |
-| Hallitus | Nähdä ja muokata yksiköitä, henkilöitä, yhteyshenkilöitä ja tunnisteita, syöttää, korjata ja poistaa lukemia, kirjoittaa yhdelle taloudelle, nähdä historian |
+| Hallitus | Nähdä ja muokata yksiköitä, henkilöitä, yhteyshenkilöitä ja tunnisteita, syöttää ja korjata lukemia, kirjoittaa yhdelle taloudelle, nähdä historian |
 | Rahastonhoitaja | Nähdä rekisterin sekä ajaa laskutusta ja maksuja |
 | Vain luku | Nähdä rekisterin |
+
+Vain ylläpitäjä voi poistaa henkilöitä ja lukemia.
 
 Ylläpitäjä kutsuu käyttäjät kohdassa **Asetukset > Käyttäjät ja roolit >
 Käyttäjät > Lisää käyttäjä** tai käyttöönoton ohjatun toiminnon **Kutsu

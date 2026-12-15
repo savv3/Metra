@@ -320,3 +320,25 @@ def person_archive(request, pk):
         person.archive()
         messages.success(request, _("Archived %(name)s.") % {"name": person})
     return redirect(person)
+
+
+@login_required
+@permission_required("register.delete_person", raise_exception=True)
+def person_delete(request, pk):
+    """Delete someone entered by mistake. Anyone with history is archived instead."""
+    person = get_object_or_404(Person, pk=pk)
+    blockers = person.deletion_blockers()
+    if request.method == "POST" and not blockers:
+        name = str(person)
+        person.delete()
+        messages.success(request, _("Deleted %(name)s.") % {"name": name})
+        return redirect("register:person_list")
+    return render(
+        request,
+        "register/person_delete.html",
+        {
+            "person": person,
+            "blockers": blockers,
+            "unit_contacts": person.unit_contacts.select_related("unit"),
+        },
+    )

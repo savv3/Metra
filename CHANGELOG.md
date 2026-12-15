@@ -22,9 +22,18 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   own posts; admins can also pin and remove any. Read-only users read but
   do not write.
 - A reading entered by mistake can be removed from its page (More > Remove
-  reading), so the unit counts as missing in the round again. The Board role
-  gets the new permission, and the reading's History still shows the
-  removed value.
+  reading), so the unit counts as missing in the round again. A page first
+  shows what happens and the risks (such as invoices made from the round),
+  and the reading's History still shows the removed value. Only Admin has
+  this permission.
+- A person entered by mistake can be deleted from their page (More >
+  Delete), Admin only. A page first shows what happens; anyone with history
+  (invoices, messages, readings, consents, add-on data) cannot be deleted
+  and is archived instead.
+
+### Changed
+
+- The person page's Archive button moved into its More menu, next to Delete.
 
 ## [0.11.1] - 2026-12-13
 

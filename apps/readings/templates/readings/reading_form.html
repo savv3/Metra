@@ -9,11 +9,7 @@
         <details class="more-menu">
           <summary class="button">{% translate "More" %}</summary>
           <div class="more-menu__panel">
-            <form method="post" action="{% url 'readings:reading_delete' round.pk unit.pk %}">
-              {% csrf_token %}
-              <input type="hidden" name="next" value="{{ next }}">
-              <button type="submit">{% translate "Remove reading" %}</button>
-            </form>
+            <a href="{% url 'readings:reading_delete' round.pk unit.pk %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Remove reading" %}</a>
           </div>
         </details>
       </div>

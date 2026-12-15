@@ -25,8 +25,9 @@ meter, the usage is the value minus the previous reading. A value lower than
 last time, or far above the unit's usual usage, is saved but marked
 **Check**. Once a round is closed, its rows show the values with
 **Correct** instead of input fields, and the send buttons are gone.
-If a reading was entered by mistake, open it with **Correct** and choose
-**More > Remove reading**. The unit then counts as missing a reading in the
+If a reading was entered by mistake, an admin can open it with **Correct**
+and choose **More > Remove reading**. A page first shows what happens and
+the risks, for example for invoices from the round. The unit then counts as missing a reading in the
 round. The removed value still shows under **History** on the same page.
 **Export as CSV**, at the top of the round page, downloads the round.
 
