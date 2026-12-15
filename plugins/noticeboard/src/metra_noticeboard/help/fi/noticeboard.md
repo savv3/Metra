@@ -4,9 +4,9 @@ Ilmoitustaulu on paikka, jossa Metran käyttäjät, esimerkiksi hallitus,
 jakavat toisilleen uutisia, kysymyksiä ja muistutuksia. Jokaiseen viestiin
 voi vastata, ja halutessaan voi saada uudet viestit sähköpostina.
 
-Lisäosan kytkee päälle asennuksesta vastaava henkilö
-(`METRA_PLUGINS=noticeboard`). **Ilmoitustaulu** näkyy sen jälkeen
-päävalikossa kohdassa Viestintä.
+Lisäosa tulee Metran mukana, mutta se on aluksi pois käytöstä. Ylläpitäjä
+ottaa sen käyttöön kohdassa **Asetukset > Lisäosat**. **Ilmoitustaulu**
+näkyy sen jälkeen päävalikossa kohdassa Viestintä.
 
 Jäsenet eivät näe ilmoitustaulua. Se on tarkoitettu vain sisäänkirjautuville
 käyttäjille.

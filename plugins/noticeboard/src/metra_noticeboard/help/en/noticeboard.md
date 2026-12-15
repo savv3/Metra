@@ -4,9 +4,9 @@ The notice board is where the people who use Metra, such as the board,
 share news, questions and reminders with each other. Each post can get
 replies, and anyone who wants to can get new posts by email.
 
-The add-on is turned on by the person running the installation
-(`METRA_PLUGINS=noticeboard`). **Notice
-board** then shows under Communication in the main menu.
+The add-on comes with Metra but starts turned off. An admin turns it on
+under **Settings > Add-ons**. **Notice board** then shows under
+Communication in the main menu.
 
 Members do not see the notice board. It is only for users who log in.
 

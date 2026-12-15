@@ -10,7 +10,9 @@ A notice board for the users of a Metra installation, such as the board:
 - authors edit and delete their own posts and replies; admins can edit,
   pin and delete any.
 
-Official, but off until `METRA_PLUGINS=noticeboard`. Admin can do everything,
+Official and bundled, but it starts turned off: an admin turns it on under
+Settings > Add-ons (an installation that lists it in `METRA_PLUGINS` has it
+on from the start). Admin can do everything,
 Board and Treasurer write, Read-only reads. Members (personal links) do not
 see the board.
 

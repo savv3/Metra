@@ -157,9 +157,12 @@ development, and CI runs their tests with the app's. The official ones are
 listed in `BUNDLED` in `config/plugins.py`, installed in the Docker image and
 on by default; `METRA_PLUGINS_DISABLED` turns one off. The example plugin is
 installed only for development and tests. The [webhooks plugin](webhooks.md)
-the meetings, bookkeeping and notice board plugins are official but off by
+the meetings plugin and the bookkeeping plugin are official but off by
 default: they are installed in the Docker image, and
-`METRA_PLUGINS=webhooks,meetings,bookkeeping,noticeboard` turns them on.
+`METRA_PLUGINS=webhooks,meetings,bookkeeping` turns them on. The notice
+board plugin is bundled but starts turned off (a migration saves it as off
+unless `METRA_PLUGINS` lists it), so an admin turns it on under Settings >
+Add-ons without touching the server.
 
 | Plugin | Name | What it does |
 | --- | --- | --- |
@@ -169,7 +172,7 @@ default: they are installed in the Docker image, and
 | [metra-webhooks](../plugins/webhooks) | `webhooks` | Signed webhooks to outside systems ([docs](webhooks.md)). Off until `METRA_PLUGINS=webhooks` |
 | [metra-bookkeeping](../plugins/bookkeeping) | `bookkeeping` | Double-entry books under Finnish rules: chart of accounts, numbered vouchers with receipts, reversing corrections, journal, ledger and trial balance, dated VAT, vouchers made automatically from invoices, credit notes, payments and reminder fees, financial statements, year-end, and export of a year as CSV and SIE 4. Off until `METRA_PLUGINS=bookkeeping` |
 | [metra-meetings](../plugins/meetings) | `meetings` | Meetings: notice with the agenda, attendance and votes, minutes approved by the minute checkers and shown to members. Off until `METRA_PLUGINS=meetings` |
-| [metra-noticeboard](../plugins/noticeboard) | `noticeboard` | A notice board for users such as the board: posts and replies, pinned posts, and new posts (and replies) by email for those who subscribe. Off until `METRA_PLUGINS=noticeboard` |
+| [metra-noticeboard](../plugins/noticeboard) | `noticeboard` | A notice board for users such as the board: posts and replies, pinned posts, and new posts (and replies) by email for those who subscribe. Bundled, starts off; an admin turns it on under Settings > Add-ons |
 
 So that each can later move to its own repository, a plugin in plugins/:
 

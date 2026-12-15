@@ -14,7 +14,8 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ### Added
 
-- The notice board add-on (`METRA_PLUGINS=noticeboard`, off by default):
+- The notice board add-on, which comes with Metra but starts turned off;
+  an admin turns it on under Settings > Add-ons:
   users such as the board share posts and replies under Communication >
   Notice board. Each user can get new posts, or new posts and replies, by
   email, and new posts show under the bell. Authors edit and delete their

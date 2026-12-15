@@ -208,3 +208,20 @@ def test_body_is_escaped_and_links_work(login, make_user):
     response = login("reader", "Read-only").get(post.get_absolute_url())
     assert "<script>x</script>" not in response.text
     assert 'href="https://metra.ax"' in response.text
+
+
+def test_starts_off_unless_listed(db, monkeypatch):
+    from importlib import import_module
+
+    from django.apps import apps
+
+    from apps.plugins.models import PluginState
+
+    migration = import_module("metra_noticeboard.migrations.0003_start_off")
+    PluginState.objects.filter(name="noticeboard").delete()
+    monkeypatch.setenv("METRA_PLUGINS", "meetings, noticeboard")
+    migration.start_off(apps, None)
+    assert not PluginState.objects.filter(name="noticeboard").exists()
+    monkeypatch.setenv("METRA_PLUGINS", "meetings")
+    migration.start_off(apps, None)
+    assert PluginState.objects.get(name="noticeboard").enabled is False

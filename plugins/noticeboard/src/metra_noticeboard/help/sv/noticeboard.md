@@ -4,8 +4,8 @@ Anslagstavlan är platsen där de som använder Metra, till exempel
 styrelsen, delar nyheter, frågor och påminnelser med varandra. Varje inlägg
 kan få svar, och den som vill kan få nya inlägg som e-post.
 
-Tillägget slås på av den som driver installationen
-(`METRA_PLUGINS=noticeboard`). **Anslagstavla** visas sedan under
+Tillägget följer med Metra men är avstängt från början. En admin slår på
+det under **Inställningar > Tillägg**. **Anslagstavla** visas sedan under
 Kommunikation i huvudmenyn.
 
 Medlemmar ser inte anslagstavlan. Den är bara för användare som loggar in.
