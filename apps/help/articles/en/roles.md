@@ -7,9 +7,11 @@ Everyone who works in Metra has an account with one role:
 | Role | Can |
 | --- | --- |
 | Admin | Everything, including Settings |
-| Board | See and edit units, people, contacts and tags, enter, correct and remove readings, write to one household, see history |
+| Board | See and edit units, people, contacts and tags, enter and correct readings, write to one household, see history |
 | Treasurer | See the register, and run invoicing and payments |
 | Read-only | See the register |
+
+Only Admin can delete people and remove readings.
 
 An admin invites users under **Settings > Users and roles > Users > Add
 user**, or with the setup wizard's **Invite the board** step. You enter a name,

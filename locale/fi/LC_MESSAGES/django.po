@@ -6584,3 +6584,51 @@ msgstr "%(name)s: rivillä %(line)s ei ole kelvollista hintaa."
 
 msgid "%(name)s: %(line)s needs one of the template's reading types."
 msgstr "%(name)s: %(line)s tarvitsee jonkin pohjan lukematyypeistä."
+
+msgid "Remove the reading for %(name)s?"
+msgstr "Poistetaanko kohteen %(name)s lukema?"
+
+msgid "What happens"
+msgstr "Mitä tapahtuu"
+
+msgid "The reading is removed and the unit counts as missing a reading in this round, so it shows up in reminders and self-service again."
+msgstr "Lukema poistetaan ja yksiköltä katsotaan puuttuvan lukema tällä kierroksella, joten se tulee taas mukaan muistutuksiin ja itsepalveluun."
+
+msgid "The removed value stays visible under History on the reading's page."
+msgstr "Poistettu arvo näkyy edelleen lukeman sivulla kohdassa Historia."
+
+msgid "Risks"
+msgstr "Riskit"
+
+msgid "The unit's next reading counts its usage from the reading before this one, so its usage may look high."
+msgstr "Yksikön seuraava lukema laskee kulutuksen tätä edeltävästä lukemasta, joten kulutus voi näyttää suurelta."
+
+msgid "Invoices are made from this round. Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt, and then show the reading as missing."
+msgstr "Tältä kierrokselta tehdään laskuja. Jo lähetetyt laskut säilyttävät kulutuksen, jolla ne lähetettiin. Laskuluonnokset muuttuvat vasta, kun ne luodaan uudelleen, ja näyttävät silloin lukeman puuttuvan."
+
+msgid "This cannot be undone. To get the value back, enter it again."
+msgstr "Tätä ei voi perua. Saat arvon takaisin syöttämällä sen uudelleen."
+
+msgid "Delete %(name)s?"
+msgstr "Poistetaanko %(name)s?"
+
+msgid "%(name)s cannot be deleted"
+msgstr "Henkilöä %(name)s ei voi poistaa"
+
+msgid "Only someone entered by mistake can be deleted. This person already has history in Metra:"
+msgstr "Vain vahingossa lisätyn henkilön voi poistaa. Tällä henkilöllä on jo historiaa Metrassa:"
+
+msgid "Archive the person instead: they leave the lists and mailings, and invoices and other records keep their name."
+msgstr "Arkistoi henkilö sen sijaan: hän poistuu listoilta ja lähetyksistä, ja laskut ja muut tiedot säilyttävät hänen nimensä."
+
+msgid "The person and their details are removed from the register. This cannot be undone."
+msgstr "Henkilö ja hänen tietonsa poistetaan rekisteristä. Tätä ei voi perua."
+
+msgid "They are removed as a contact of:"
+msgstr "Hänet poistetaan yhteyshenkilönä kohteista:"
+
+msgid "The history keeps a record that the person was deleted."
+msgstr "Historiaan jää merkintä siitä, että henkilö poistettiin."
+
+msgid "Delete %(name)s"
+msgstr "Poista %(name)s"

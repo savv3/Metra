@@ -315,6 +315,25 @@ class Person(Archivable, Address):
     def get_absolute_url(self):
         return reverse("register:person_detail", args=[self.pk])
 
+    def deletion_blockers(self):
+        """What keeps this person from being deleted, as (name, count) pairs.
+
+        Only someone entered by mistake can be deleted: links to units and
+        tags go with them, but anything else that refers to the person
+        (invoices, messages, readings, consents, add-on data) means they
+        have history, and they are archived instead."""
+        blockers = []
+        for rel in self._meta.get_fields(include_hidden=True):
+            if not (rel.auto_created and not rel.concrete and rel.is_relation):
+                continue
+            model = rel.related_model
+            if UnitContact in (model, getattr(rel, "through", None)) or model._meta.auto_created:
+                continue  # unit links and the tag table go with the person
+            count = model._base_manager.filter(**{rel.field.name: self}).count()
+            if count:
+                blockers.append((model._meta.verbose_name_plural, count))
+        return blockers
+
     @property
     def full_name(self):
         return " ".join(part for part in [self.first_name, self.last_name] if part)

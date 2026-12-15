@@ -139,3 +139,60 @@ def test_person_list_search_and_detail(board_client, person, unit):
 
     assert list(found.context["page"].object_list) == [person]
     assert "Byvägen 4" in detail.content.decode()
+
+
+def test_admin_deletes_person_entered_by_mistake(role_client, unit, person):
+    UnitContact.objects.create(unit=unit, person=person, role="owner")
+    person.tags.add(Tag.objects.create(name="North"))
+    client = role_client("Admin")
+    url = reverse("register:person_delete", args=[person.pk])
+
+    page = client.get(url)
+    assert page.status_code == 200
+    assert not page.context["blockers"]
+    assert unit.name in page.content.decode()
+
+    response = client.post(url)
+
+    assert response.url == reverse("register:person_list")
+    assert not Person.objects.filter(pk=person.pk).exists()
+    assert not UnitContact.objects.filter(unit=unit).exists()
+    assert Unit.objects.filter(pk=unit.pk).exists()
+
+
+def test_person_with_history_cannot_be_deleted(role_client, person):
+    from apps.messaging.models import ConsentRecord
+
+    ConsentRecord.objects.create(person=person, subscribed=True, source="staff")
+    client = role_client("Admin")
+    url = reverse("register:person_delete", args=[person.pk])
+
+    page = client.get(url, HTTP_ACCEPT_LANGUAGE="en")
+    client.post(url)
+
+    assert page.context["blockers"]
+    assert "Archive" in page.content.decode()
+    assert Person.objects.filter(pk=person.pk).exists()
+
+
+def test_reading_reported_by_person_blocks_delete(person):
+    # The relation from readings has no reverse name; it must still count.
+    rels = [
+        rel.related_model._meta.label
+        for rel in person._meta.get_fields(include_hidden=True)
+        if rel.auto_created and not rel.concrete and rel.is_relation
+    ]
+    assert "readings.Reading" in rels
+
+
+@pytest.mark.parametrize("role", ["Board", "Treasurer", "Read-only"])
+def test_only_admins_delete_people(role_client, person, role):
+    client = role_client(role)
+    url = reverse("register:person_delete", args=[person.pk])
+
+    assert client.get(url).status_code == 403
+    assert client.post(url).status_code == 403
+    assert Person.objects.filter(pk=person.pk).exists()
+    if role == "Board":
+        detail = client.get(person.get_absolute_url()).content.decode()
+        assert url not in detail

@@ -130,12 +130,10 @@ def test_roles_have_the_agreed_permissions():
     assert {"change_unit", "add_person", "delete_unitcontact", "view_logentry"} <= codenames(
         "Board"
     )
-    # The board removes contact links and readings entered by mistake, nothing else.
+    # The board removes contact links, nothing else; deleting is for Admin.
     assert not any(
-        name.startswith("delete_")
-        for name in codenames("Board") - {"delete_unitcontact", "delete_reading"}
+        name.startswith("delete_") for name in codenames("Board") - {"delete_unitcontact"}
     )
-    assert "delete_reading" in codenames("Board")
     assert "view_logentry" not in codenames("Treasurer")
 
 

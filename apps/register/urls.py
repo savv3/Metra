@@ -26,4 +26,5 @@ urlpatterns = [
     path("people/<int:pk>/", views.person_detail, name="person_detail"),
     path("people/<int:pk>/edit/", views.person_edit, name="person_edit"),
     path("people/<int:pk>/archive/", views.person_archive, name="person_archive"),
+    path("people/<int:pk>/delete/", views.person_delete, name="person_delete"),
 ]

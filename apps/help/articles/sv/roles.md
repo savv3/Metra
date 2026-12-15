@@ -7,9 +7,11 @@ Alla som arbetar i Metra har ett konto med en roll:
 | Roll | Kan |
 | --- | --- |
 | Admin | Allt, också Inställningar |
-| Styrelse | Se och ändra enheter, personer, kontakter och taggar, mata in, korrigera och ta bort avläsningar, skriva till ett hushåll, se historiken |
+| Styrelse | Se och ändra enheter, personer, kontakter och taggar, mata in och korrigera avläsningar, skriva till ett hushåll, se historiken |
 | Kassör | Se registret och sköta fakturering och betalningar |
 | Läsbehörighet | Se registret |
+
+Bara Admin kan radera personer och ta bort avläsningar.
 
 En administratör bjuder in användare under **Inställningar > Användare och
 roller > Användare > Lägg till användare**, eller med installationsguidens steg

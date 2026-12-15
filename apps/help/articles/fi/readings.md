@@ -28,8 +28,9 @@ lukema. Arvo, joka on pienempi kuin viime kerralla tai paljon yksikön
 tavallista kulutusta suurempi, tallennetaan mutta merkitään **Tarkista**.
 Kun kierros on suljettu, rivit näyttävät arvot ja **Korjaa**-painikkeen
 syöttökenttien sijaan, eikä linkkien lähetyspainikkeita enää näytetä.
-Jos lukema on syötetty vahingossa, avaa se toiminnolla **Korjaa** ja valitse
-**Lisää > Poista lukema**. Yksiköltä puuttuu silloin lukema kierroksella, ja
+Jos lukema on syötetty vahingossa, ylläpitäjä voi avata sen toiminnolla
+**Korjaa** ja valita **Lisää > Poista lukema**. Sivu näyttää ensin, mitä
+tapahtuu ja mitkä riskit ovat, esimerkiksi kierroksen laskuille. Yksiköltä puuttuu silloin lukema kierroksella, ja
 poistettu arvo näkyy edelleen samalla sivulla kohdassa **Historia**.
 **Vie CSV-tiedostona** kierroksen sivun yläosassa lataa kierroksen tiedot.
 

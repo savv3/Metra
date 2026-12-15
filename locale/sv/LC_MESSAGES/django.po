@@ -6574,3 +6574,51 @@ msgstr "%(name)s: %(line)s har inget giltigt pris."
 
 msgid "%(name)s: %(line)s needs one of the template's reading types."
 msgstr "%(name)s: %(line)s behöver en av mallens avläsningstyper."
+
+msgid "Remove the reading for %(name)s?"
+msgstr "Ta bort avläsningen för %(name)s?"
+
+msgid "What happens"
+msgstr "Vad som händer"
+
+msgid "The reading is removed and the unit counts as missing a reading in this round, so it shows up in reminders and self-service again."
+msgstr "Avläsningen tas bort och enheten räknas som att den saknar avläsning i omgången, så den kommer med i påminnelser och självservice igen."
+
+msgid "The removed value stays visible under History on the reading's page."
+msgstr "Det borttagna värdet syns kvar under Historik på avläsningens sida."
+
+msgid "Risks"
+msgstr "Risker"
+
+msgid "The unit's next reading counts its usage from the reading before this one, so its usage may look high."
+msgstr "Enhetens nästa avläsning räknar förbrukningen från avläsningen före den här, så förbrukningen kan se hög ut."
+
+msgid "Invoices are made from this round. Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt, and then show the reading as missing."
+msgstr "Fakturor görs från den här omgången. Fakturor som redan skickats behåller förbrukningen de skickades med. Fakturautkast ändras först när de byggs om, och visar då att avläsningen saknas."
+
+msgid "This cannot be undone. To get the value back, enter it again."
+msgstr "Det går inte att ångra. Vill du ha tillbaka värdet matar du in det igen."
+
+msgid "Delete %(name)s?"
+msgstr "Radera %(name)s?"
+
+msgid "%(name)s cannot be deleted"
+msgstr "%(name)s kan inte raderas"
+
+msgid "Only someone entered by mistake can be deleted. This person already has history in Metra:"
+msgstr "Bara den som lagts in av misstag kan raderas. Den här personen har redan historik i Metra:"
+
+msgid "Archive the person instead: they leave the lists and mailings, and invoices and other records keep their name."
+msgstr "Arkivera personen i stället: hen försvinner ur listorna och utskicken, och fakturor och andra uppgifter behåller hens namn."
+
+msgid "The person and their details are removed from the register. This cannot be undone."
+msgstr "Personen och hens uppgifter tas bort ur registret. Det går inte att ångra."
+
+msgid "They are removed as a contact of:"
+msgstr "Hen tas bort som kontakt för:"
+
+msgid "The history keeps a record that the person was deleted."
+msgstr "Historiken sparar en uppgift om att personen raderades."
+
+msgid "Delete %(name)s"
+msgstr "Radera %(name)s"

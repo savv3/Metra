@@ -5,9 +5,9 @@ from django.contrib.contenttypes.models import ContentType
 from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST
 
 from apps.register import csv_io
 from apps.register.history import CHANGES_SHOWN, VIEWS_SHOWN, describe, log_view
@@ -279,16 +279,31 @@ def _reading_history(round_, unit):
 
 @login_required
 @permission_required("readings.delete_reading", raise_exception=True)
-@require_POST
 def reading_delete(request, pk, unit_pk):
     """Remove a reading entered by mistake, so the unit counts as missing in the
-    round again. The audit log keeps the removed value."""
+    round again. A GET shows what happens first; the audit log keeps the value."""
     reading = get_object_or_404(
         Reading.objects.select_related("round", "unit"), round_id=pk, unit_id=unit_pk
     )
     round_, unit = reading.round, reading.unit
+    next_ = "unit" if request.POST.get("next", request.GET.get("next")) == "unit" else ""
+    if request.method != "POST":
+        runs = getattr(round_, "invoice_runs", None)
+        return render(
+            request,
+            "readings/reading_delete.html",
+            {
+                "reading": reading,
+                "round": round_,
+                "unit": unit,
+                "next": next_,
+                "invoice_runs": list(runs.all()) if runs is not None else [],
+                "cancel_url": reverse("readings:reading_entry", args=[round_.pk, unit.pk])
+                + (f"?next={next_}" if next_ else ""),
+            },
+        )
     reading.delete()
     messages.success(request, _("Removed the reading for %(name)s.") % {"name": unit})
-    if request.POST.get("next") == "unit":
+    if next_ == "unit":
         return redirect(unit)
     return redirect(f"{round_.get_absolute_url()}#unit-{unit.pk}")

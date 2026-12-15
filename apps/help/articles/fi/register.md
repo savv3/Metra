@@ -22,6 +22,7 @@ tyyppisaraketta. Useamman tyypin kanssa yleiset sanat säilyvät.
 - **Yksiköt** ja **Henkilöt** listaavat rekisterin. Hae ja suodata listaa ja lataa sitten näkemäsi **Vie CSV-tiedostona** -toiminnolla.
 - **Lisää** yksikkö tai henkilö listan yläpuolella olevalla painikkeella. Yksikön sivulla voit lisätä olemassa olevan henkilön yhteyshenkilöksi tai luoda uuden.
 - **Arkistoi** poistamisen sijaan: arkistoitu yksikkö tai henkilö säilyy, mutta poistuu listoilta ja lähetyksistä.
+- **Poista** vahingossa lisätty henkilö kohdassa **Lisää > Poista** (vain ylläpitäjä). Se onnistuu vain, jos henkilöllä ei ole historiaa, kuten laskuja, viestejä tai lukemia; muuten arkistoi hänet. Sivu näyttää ensin, mitä tapahtuu.
 - **Tunnisteet** ryhmittelevät yksiköitä, esimerkiksi kylän tai putkiosuuden mukaan, ja viestit voi lähettää kaikille, joilla on tietty tunniste.
 
 Jokainen muutos ja jokainen kerta, kun joku avaa yksikön tai henkilön sivun,
