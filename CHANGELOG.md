@@ -12,6 +12,8 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-15
+
 ### Added
 
 - Meter changes: the Meter change button under Readings on a unit's page
