@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete reply" %}{% endblock %}
+{% block content %}
+  <h1>{% translate "Delete reply" %}</h1>
+  <p>{% blocktranslate with author=reply.author_name title=post.title %}Delete the reply by {{ author }} to {{ title }}?{% endblocktranslate %}</p>
+  <blockquote>{{ reply.body|linebreaks }}</blockquote>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button type="submit" class="button button--danger">{% translate "Delete" %}</button>
+    <a class="button button--link" href="{{ reply.get_absolute_url }}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

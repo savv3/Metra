@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n nav %}
+{% block title %}{% translate "Notice board by email" %}{% endblock %}
+{% block content %}
+  {% url 'metra_noticeboard:post_list' as c1 %}{% crumbs c1 _('Notice board') %}
+  <div class="page-head">
+    <h1>{% translate "Notice board by email" %}</h1>
+  </div>
+  {% if user.email %}
+    <p>{% blocktranslate with email=user.email %}Choose what you get by email. It goes to {{ email }}, in the language you use now.{% endblocktranslate %}</p>
+  {% else %}
+    <div class="status-panel"><p>{% translate "Your account has no email address. Ask an admin to add one before you subscribe." %}</p></div>
+  {% endif %}
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "register/_field.html" %}{% endfor %}
+    <p class="help">{% translate "You never get email about your own posts and replies. New posts also show under the bell unless you turn that off in your notification settings." %}</p>
+    <div class="actions">
+      <button type="submit" class="button button--primary">{% translate "Save" %}</button>
+      <a class="button button--link" href="{% url 'metra_noticeboard:post_list' %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+{% endblock %}

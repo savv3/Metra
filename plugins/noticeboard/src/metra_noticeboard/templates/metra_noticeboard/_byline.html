@@ -1,0 +1,1 @@
+{% load i18n %}<p class="subtitle">{{ item.author_name }} &middot; <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"SHORT_DATETIME_FORMAT" }}</time>{% if item.edited_at %} &middot; {% blocktranslate with when=item.edited_at|date:"SHORT_DATETIME_FORMAT" %}edited {{ when }}{% endblocktranslate %}{% endif %}</p>

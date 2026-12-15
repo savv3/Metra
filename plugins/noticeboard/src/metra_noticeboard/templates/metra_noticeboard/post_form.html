@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n nav %}
+{% block title %}{% if post %}{% translate "Edit post" %}{% else %}{% translate "New post" %}{% endif %}{% endblock %}
+{% block content %}
+  {% url 'metra_noticeboard:post_list' as c1 %}{% if post %}{% crumbs c1 _('Notice board') post.get_absolute_url post.title %}{% else %}{% crumbs c1 _('Notice board') %}{% endif %}
+  <div class="page-head">
+    <h1>{% if post %}{% translate "Edit post" %}{% else %}{% translate "New post" %}{% endif %}</h1>
+  </div>
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}{% include "register/_field.html" %}{% endfor %}
+    {% if not post %}<p class="help">{% translate "Everyone who can read the notice board sees the post. Those who subscribe also get it by email." %}</p>{% endif %}
+    <div class="actions">
+      <button type="submit" class="button button--primary">{% if post %}{% translate "Save" %}{% else %}{% translate "Post" %}{% endif %}</button>
+      <a class="button button--link" href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'metra_noticeboard:post_list' %}{% endif %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+{% endblock %}

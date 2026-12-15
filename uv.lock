@@ -10,6 +10,7 @@ members = [
     "metra-email-mailgun",
     "metra-example-plugin",
     "metra-meetings",
+    "metra-noticeboard",
     "metra-sms-46elks",
     "metra-webhooks",
 ]
@@ -489,6 +490,7 @@ dependencies = [
     { name = "metra-bookkeeping" },
     { name = "metra-email-mailgun" },
     { name = "metra-meetings" },
+    { name = "metra-noticeboard" },
     { name = "metra-sms-46elks" },
     { name = "metra-webhooks" },
     { name = "python-barcode" },
@@ -518,6 +520,7 @@ requires-dist = [
     { name = "metra-bookkeeping", editable = "plugins/bookkeeping" },
     { name = "metra-email-mailgun", editable = "plugins/email-mailgun" },
     { name = "metra-meetings", editable = "plugins/meetings" },
+    { name = "metra-noticeboard", editable = "plugins/noticeboard" },
     { name = "metra-sms-46elks", editable = "plugins/sms-46elks" },
     { name = "metra-webhooks", editable = "plugins/webhooks" },
     { name = "python-barcode", specifier = ">=0.16.1" },
@@ -568,6 +571,11 @@ source = { editable = "plugins/example" }
 name = "metra-meetings"
 version = "0.1.0"
 source = { editable = "plugins/meetings" }
+
+[[package]]
+name = "metra-noticeboard"
+version = "0.1.0"
+source = { editable = "plugins/noticeboard" }
 
 [[package]]
 name = "metra-sms-46elks"

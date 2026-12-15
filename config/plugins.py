@@ -18,8 +18,9 @@ from importlib.metadata import entry_points
 from django.core.exceptions import ImproperlyConfigured
 
 GROUP = "metra.plugins"
-# Official plugins that ship with Metra and are on by default, in load order.
-BUNDLED = ("46elks", "mailgun")
+# Official plugins that ship with Metra and are loaded by default, in load order.
+# The notice board starts turned off (its migration 0003): an admin turns it on.
+BUNDLED = ("46elks", "mailgun", "noticeboard")
 
 
 def available():

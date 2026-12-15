@@ -7,10 +7,10 @@ os.environ.setdefault("METRA_HUEY_IMMEDIATE", "true")
 # Tests run as production does: staff must use two-factor login.
 os.environ.setdefault("METRA_REQUIRE_MFA", "true")
 # The example plugin (plugins/example, a dev dependency) is loaded the way an
-# installation would load it, so the tests cover the real plugin path. The API
-# webhooks and meetings plugins (plugins/) are off by default, so the tests
-# enable them the same way.
-os.environ.setdefault("METRA_PLUGINS", "example,api,webhooks,meetings,bookkeeping")
+# installation would load it, so the tests cover the real plugin path. The API,
+# webhooks, meetings, bookkeeping and notice board plugins (plugins/) are off
+# by default, so the tests enable them the same way.
+os.environ.setdefault("METRA_PLUGINS", "example,api,webhooks,meetings,bookkeeping,noticeboard")
 
 from config.settings import *  # noqa: E402, F403
 

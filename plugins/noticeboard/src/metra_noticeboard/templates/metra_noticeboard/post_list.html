@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Notice board" %}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>{% translate "Notice board" %}</h1>
+    <div class="actions">
+      <a class="button" href="{% url 'metra_noticeboard:subscription' %}">{% if level == "none" %}{% translate "Get posts by email" %}{% else %}{% translate "Email settings" %}{% endif %}</a>
+      {% if perms.metra_noticeboard.add_post %}
+        <a class="button button--primary" href="{% url 'metra_noticeboard:post_create' %}">{% translate "New post" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if page.object_list %}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="{% translate 'Posts' %}">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Title" %}</th>
+            <th scope="col">{% translate "Author" %}</th>
+            <th scope="col">{% translate "Replies" %}</th>
+            <th scope="col">{% translate "Latest activity" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for post in page %}
+            <tr>
+              <th scope="row">
+                <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                {% if post.pinned %}<span class="pill">{% translate "Pinned" %}</span>{% endif %}
+              </th>
+              <td>{{ post.author_name }}</td>
+              <td>{{ post.reply_count }}</td>
+              <td>{{ post.last_activity|date:"SHORT_DATETIME_FORMAT" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "register/_pagination.html" %}
+  {% else %}
+    <p class="empty">{% translate "Nothing has been posted yet." %}</p>
+  {% endif %}
+{% endblock %}

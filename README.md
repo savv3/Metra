@@ -78,6 +78,7 @@ docker compose up -d --build
 - [Webhooks](docs/webhooks.md): tell outside systems when something changes
 - [Meetings](plugins/meetings/README.md): call, minute and approve meetings
 - [Bookkeeping](plugins/bookkeeping/README.md): the organisation's books
+- [Notice board](plugins/noticeboard/README.md): posts and replies for the board, by email too
 - [AGENTS.md](AGENTS.md): conventions for contributors
 - [SECURITY.md](SECURITY.md): reporting a security problem
 
