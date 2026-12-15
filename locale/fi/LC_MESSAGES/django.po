@@ -6632,3 +6632,129 @@ msgstr "Historiaan jää merkintä siitä, että henkilö poistettiin."
 
 msgid "Delete %(name)s"
 msgstr "Poista %(name)s"
+
+#: apps/readings
+msgid "meter change"
+msgstr "mittarinvaihto"
+
+#: apps/readings
+msgid "meter changes"
+msgstr "mittarinvaihdot"
+
+#: apps/readings
+msgid "date"
+msgstr "päivämäärä"
+
+#: apps/readings
+msgid "final reading of the old meter"
+msgstr "vanhan mittarin loppulukema"
+
+#: apps/readings
+msgid "start reading of the new meter"
+msgstr "uuden mittarin alkulukema"
+
+#: apps/readings
+msgid "Counts before the reading of the round that closes on or after this date."
+msgstr "Lasketaan ennen sen kierroksen lukemaa, joka sulkeutuu tänä päivänä tai myöhemmin."
+
+#: apps/readings
+msgid "Leave empty when the unit has no earlier reading, such as when setting up."
+msgstr "Jätä tyhjäksi, kun yksiköllä ei ole aiempaa lukemaa, esimerkiksi käyttöönoton yhteydessä."
+
+#: apps/readings
+msgid "Usually 0 for a new meter, or what the meter shows today when setting up."
+msgstr "Yleensä 0 uudelle mittarille, tai mittarin nykyinen lukema käyttöönoton yhteydessä."
+
+#: apps/readings
+msgid "There is already a meter change on this day for this unit."
+msgstr "Yksiköllä on jo mittarinvaihto tänä päivänä."
+
+#: apps/readings
+#, python-format
+msgid "The meter change on %(date)s has no final reading for the old meter."
+msgstr "Mittarinvaihdosta %(date)s puuttuu vanhan mittarin loppulukema."
+
+#: apps/readings
+msgid "Lower than the new meter's start reading or the previous reading. Check the meter change."
+msgstr "Pienempi kuin uuden mittarin alkulukema tai edellinen lukema. Tarkista mittarinvaihto."
+
+#: apps/readings
+#, python-format
+msgid "Saved the meter change for %(name)s."
+msgstr "Mittarinvaihto tallennettu: %(name)s."
+
+#: apps/readings
+#, python-format
+msgid "Removed the meter change for %(name)s."
+msgstr "Mittarinvaihto poistettu: %(name)s."
+
+#: apps/readings
+msgid "Meter change"
+msgstr "Mittarinvaihto"
+
+#: apps/readings
+msgid "Includes a meter change"
+msgstr "Sisältää mittarinvaihdon"
+
+#: apps/readings
+msgid "Meter changes"
+msgstr "Mittarinvaihdot"
+
+#: apps/readings
+msgid "Reading type"
+msgstr "Lukematyyppi"
+
+#: apps/readings
+msgid "Old meter's final reading"
+msgstr "Vanhan mittarin loppulukema"
+
+#: apps/readings
+msgid "New meter's start reading"
+msgstr "Uuden mittarin alkulukema"
+
+#: apps/readings
+#, python-format
+msgid "Meter changed on %(date)s: the old meter ended at %(old)s, the new one started at %(new)s."
+msgstr "Mittari vaihdettiin %(date)s: vanha päättyi lukemaan %(old)s ja uusi alkoi lukemasta %(new)s."
+
+#: apps/readings
+#, python-format
+msgid "Meter change for %(name)s"
+msgstr "Mittarinvaihto: %(name)s"
+
+#: apps/readings
+msgid "Remove meter change"
+msgstr "Poista mittarinvaihto"
+
+#: apps/readings
+msgid "When a meter is replaced, enter the old meter's final reading and the new meter's start reading. The next usage is then what both meters counted. When setting up a unit whose meter is already running, leave the final reading empty and enter what the meter shows as the start reading."
+msgstr "Kun mittari vaihdetaan, syötä vanhan mittarin loppulukema ja uuden mittarin alkulukema. Seuraava kulutus on silloin se, minkä molemmat mittarit laskivat. Kun lisäät yksikön, jonka mittari on jo käytössä, jätä loppulukema tyhjäksi ja syötä mittarin nykyinen lukema alkulukemaksi."
+
+#: apps/readings
+msgid "This unit's type has no meter reading type. An admin adds one under Settings > Reading types, with Cumulative meter ticked."
+msgstr "Yksikön tyypillä ei ole mittarin lukematyyppiä. Ylläpitäjä lisää sen kohdassa Asetukset > Lukematyypit, kun Kumulatiivinen mittari on valittuna."
+
+#: apps/readings
+#, python-format
+msgid "Remove the meter change for %(name)s?"
+msgstr "Poistetaanko mittarinvaihto: %(name)s?"
+
+#: apps/readings
+msgid "The meter change is removed. Usage is again counted straight from the previous reading."
+msgstr "Mittarinvaihto poistetaan. Kulutus lasketaan taas suoraan edellisestä lukemasta."
+
+#: apps/readings
+msgid "The removed values are kept in the audit log."
+msgstr "Poistetut arvot säilyvät tarkastuslokissa."
+
+#: apps/readings
+msgid "If the meter really was replaced, the next reading will look lower than the previous one and invoicing stops for the unit until it is fixed."
+msgstr "Jos mittari todella vaihdettiin, seuraava lukema näyttää edellistä pienemmältä ja laskutus pysähtyy yksikön osalta, kunnes asia korjataan."
+
+#: apps/readings
+msgid "Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt."
+msgstr "Jo lähetetyt laskut säilyttävät kulutuksen, jolla ne lähetettiin. Laskuluonnokset muuttuvat vasta, kun ne muodostetaan uudelleen."
+
+#: apps/readings
+msgid "This cannot be undone. To get the values back, enter the meter change again."
+msgstr "Tätä ei voi perua. Saat arvot takaisin syöttämällä mittarinvaihdon uudelleen."

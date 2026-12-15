@@ -18,7 +18,7 @@ from apps.core.models import Notice
 from apps.messaging.models import ConsentRecord
 from apps.notifications.service import notify
 from apps.readings.models import Reading
-from apps.readings.usage import earlier_values
+from apps.readings.usage import assess, earlier_values, meter_changes
 from apps.register.models import Organisation
 
 from . import ratelimit
@@ -152,7 +152,8 @@ def member_page(request, token):
     if round_ is not None and round_.reading_type.unit_type_id == link.unit.unit_type_id:
         reading = Reading.objects.filter(round=round_, unit=link.unit).first()
         earlier = earlier_values(round_, [link.unit_id]).get(link.unit_id, [])
-        previous = earlier[0] if earlier else None
+        changes = meter_changes(round_, [link.unit_id]).get(link.unit_id, [])
+        previous = assess(round_.reading_type, None, earlier, changes).previous
         if round_.accepts_member_readings:
             initial = {"value": reading.value} if reading else None
             reading_form = MemberReadingForm(

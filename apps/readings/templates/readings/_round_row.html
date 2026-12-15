@@ -29,6 +29,7 @@
   </td>
   <td>
     {{ assessment.usage|reading_value:reading_type|default:"–" }}
+    {% if assessment.changes %}<p class="help">{% translate "Includes a meter change" %}</p>{% endif %}
     {% for warning in assessment.warnings %}<p class="reading-warning"><span class="badge">{% translate "Check" %}</span> {{ warning }}</p>{% endfor %}
   </td>
   <td>

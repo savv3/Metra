@@ -6,7 +6,7 @@ from django.db import transaction
 from django.utils.translation import gettext as _
 
 from apps.readings.models import Reading
-from apps.readings.usage import assess, earlier_values
+from apps.readings.usage import assess, earlier_values, meter_changes
 from apps.register.models import Unit, UnitContact
 
 from .models import FeeLine, Invoice, InvoiceLine
@@ -75,8 +75,11 @@ def usage_for(run, unit, reading_type):
             "round": round_,
         }
     earlier = earlier_values(round_, [unit.pk]).get(unit.pk, [])
-    result = assess(reading_type, reading.value, earlier)
+    changes = meter_changes(round_, [unit.pk]).get(unit.pk, [])
+    result = assess(reading_type, reading.value, earlier, changes)
     if result.usage is None:
+        if result.warnings:
+            return None, result.warnings[0]
         return None, _("No earlier %(type)s reading to count usage from.") % {"type": reading_type}
     if result.usage < 0:
         return None, _("%(type)s is lower than the previous reading.") % {"type": reading_type}

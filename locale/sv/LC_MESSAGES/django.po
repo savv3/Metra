@@ -6622,3 +6622,129 @@ msgstr "Historiken sparar en uppgift om att personen raderades."
 
 msgid "Delete %(name)s"
 msgstr "Radera %(name)s"
+
+#: apps/readings
+msgid "meter change"
+msgstr "mätarbyte"
+
+#: apps/readings
+msgid "meter changes"
+msgstr "mätarbyten"
+
+#: apps/readings
+msgid "date"
+msgstr "datum"
+
+#: apps/readings
+msgid "final reading of the old meter"
+msgstr "gamla mätarens slutställning"
+
+#: apps/readings
+msgid "start reading of the new meter"
+msgstr "nya mätarens startställning"
+
+#: apps/readings
+msgid "Counts before the reading of the round that closes on or after this date."
+msgstr "Räknas före avläsningen i den omgång som stänger samma dag eller senare."
+
+#: apps/readings
+msgid "Leave empty when the unit has no earlier reading, such as when setting up."
+msgstr "Lämna tomt när enheten saknar tidigare avläsning, till exempel när ni börjar använda Metra."
+
+#: apps/readings
+msgid "Usually 0 for a new meter, or what the meter shows today when setting up."
+msgstr "Oftast 0 för en ny mätare, eller det mätaren visar i dag när ni börjar använda Metra."
+
+#: apps/readings
+msgid "There is already a meter change on this day for this unit."
+msgstr "Enheten har redan ett mätarbyte den här dagen."
+
+#: apps/readings
+#, python-format
+msgid "The meter change on %(date)s has no final reading for the old meter."
+msgstr "Mätarbytet %(date)s saknar slutställning för den gamla mätaren."
+
+#: apps/readings
+msgid "Lower than the new meter's start reading or the previous reading. Check the meter change."
+msgstr "Lägre än den nya mätarens startställning eller föregående avläsning. Kontrollera mätarbytet."
+
+#: apps/readings
+#, python-format
+msgid "Saved the meter change for %(name)s."
+msgstr "Mätarbytet för %(name)s har sparats."
+
+#: apps/readings
+#, python-format
+msgid "Removed the meter change for %(name)s."
+msgstr "Mätarbytet för %(name)s har tagits bort."
+
+#: apps/readings
+msgid "Meter change"
+msgstr "Mätarbyte"
+
+#: apps/readings
+msgid "Includes a meter change"
+msgstr "Inkluderar ett mätarbyte"
+
+#: apps/readings
+msgid "Meter changes"
+msgstr "Mätarbyten"
+
+#: apps/readings
+msgid "Reading type"
+msgstr "Avläsningstyp"
+
+#: apps/readings
+msgid "Old meter's final reading"
+msgstr "Gamla mätarens slutställning"
+
+#: apps/readings
+msgid "New meter's start reading"
+msgstr "Nya mätarens startställning"
+
+#: apps/readings
+#, python-format
+msgid "Meter changed on %(date)s: the old meter ended at %(old)s, the new one started at %(new)s."
+msgstr "Mätaren byttes %(date)s: den gamla slutade på %(old)s och den nya började på %(new)s."
+
+#: apps/readings
+#, python-format
+msgid "Meter change for %(name)s"
+msgstr "Mätarbyte för %(name)s"
+
+#: apps/readings
+msgid "Remove meter change"
+msgstr "Ta bort mätarbyte"
+
+#: apps/readings
+msgid "When a meter is replaced, enter the old meter's final reading and the new meter's start reading. The next usage is then what both meters counted. When setting up a unit whose meter is already running, leave the final reading empty and enter what the meter shows as the start reading."
+msgstr "När en mätare byts ut anger du den gamla mätarens slutställning och den nya mätarens startställning. Nästa förbrukning blir då det som båda mätarna räknat. När du lägger in en enhet vars mätare redan är igång lämnar du slutställningen tom och anger det mätaren visar som startställning."
+
+#: apps/readings
+msgid "This unit's type has no meter reading type. An admin adds one under Settings > Reading types, with Cumulative meter ticked."
+msgstr "Enhetens typ har ingen avläsningstyp för mätare. En administratör lägger till en under Inställningar > Avläsningstyper, med Ackumulerande mätare ikryssad."
+
+#: apps/readings
+#, python-format
+msgid "Remove the meter change for %(name)s?"
+msgstr "Ta bort mätarbytet för %(name)s?"
+
+#: apps/readings
+msgid "The meter change is removed. Usage is again counted straight from the previous reading."
+msgstr "Mätarbytet tas bort. Förbrukningen räknas igen direkt från föregående avläsning."
+
+#: apps/readings
+msgid "The removed values are kept in the audit log."
+msgstr "De borttagna värdena finns kvar i granskningsloggen."
+
+#: apps/readings
+msgid "If the meter really was replaced, the next reading will look lower than the previous one and invoicing stops for the unit until it is fixed."
+msgstr "Om mätaren verkligen byttes ser nästa avläsning lägre ut än den föregående, och faktureringen stoppar för enheten tills det är rättat."
+
+#: apps/readings
+msgid "Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt."
+msgstr "Fakturor som redan skickats behåller den förbrukning de skickades med. Fakturautkast ändras först när de byggs om."
+
+#: apps/readings
+msgid "This cannot be undone. To get the values back, enter the meter change again."
+msgstr "Det går inte att ångra. Ange mätarbytet igen om du vill få tillbaka värdena."

@@ -1,6 +1,10 @@
 {% load i18n readings %}
 {% if show %}
-  <h2 id="readings">{% translate "Readings" %}</h2>
+  <div class="section-head">
+    <h2 id="readings">{% translate "Readings" %}</h2>
+    {% if can_change_meter %}<a class="button" href="{% url 'readings:meter_change_create' unit.pk %}">{% translate "Meter change" %}</a>{% endif %}
+  </div>
+  {% if rows %}
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="readings">
     <table>
       <thead>
@@ -20,6 +24,7 @@
               <td>{% if reading %}{{ reading.value|reading_value:reading_type }}{% else %}<span class="status-skip">{% translate "Missing" %}</span>{% endif %}</td>
               <td>
                 {{ row.assessment.usage|reading_value:reading_type|default:"–" }}
+                {% if row.assessment.changes %}<p class="help">{% translate "Includes a meter change" %}</p>{% endif %}
                 {% for warning in row.assessment.warnings %}<p class="reading-warning"><span class="badge">{% translate "Check" %}</span> {{ warning }}</p>{% endfor %}
               </td>
               <td>{% if reading %}{{ reading.submitted_at|date:"SHORT_DATE_FORMAT" }} <span class="help">{{ reading.get_source_display }}</span>{% else %}–{% endif %}</td>
@@ -32,4 +37,36 @@
       </tbody>
     </table>
   </div>
+  {% else %}
+    <p class="help">{% translate "No reading rounds yet." %}</p>
+  {% endif %}
+  {% if changes %}
+    <h3 id="meter-changes">{% translate "Meter changes" %}</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="meter-changes">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Date" %}</th>
+            <th scope="col">{% translate "Reading type" %}</th>
+            <th scope="col">{% translate "Old meter's final reading" %}</th>
+            <th scope="col">{% translate "New meter's start reading" %}</th>
+            <th scope="col">{% translate "Note" %}</th>
+            {% if can_change_meter %}<th scope="col"><span class="visually-hidden">{% translate "Actions" %}</span></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for change in changes %}
+            <tr>
+              <th scope="row" class="nowrap">{{ change.changed_on|date:"SHORT_DATE_FORMAT" }}</th>
+              <td>{{ change.reading_type }}</td>
+              <td>{{ change.old_final|reading_value:change.reading_type|default:"–" }}</td>
+              <td>{{ change.new_start|reading_value:change.reading_type }}</td>
+              <td>{{ change.note|default:"–" }}</td>
+              {% if can_change_meter %}<td><a class="button button--small" href="{% url 'readings:meter_change_edit' change.pk %}">{% translate "Edit" %}<span class="visually-hidden"> {{ change.changed_on|date:"SHORT_DATE_FORMAT" }}</span></a></td>{% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
 {% endif %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n readings %}
+{% block title %}{% blocktranslate with name=unit.name %}Remove the meter change for {{ name }}?{% endblocktranslate %}{% endblock %}
+{% block content %}
+  <h1>{% blocktranslate with name=unit.name %}Remove the meter change for {{ name }}?{% endblocktranslate %}</h1>
+  <p class="subtitle"><a href="{{ unit.get_absolute_url }}">{{ unit.name }}</a> &middot; {{ change.reading_type }} &middot; {{ change.changed_on|date:"SHORT_DATE_FORMAT" }}</p>
+  <h2>{% translate "What happens" %}</h2>
+  <ul>
+    <li>{% translate "The meter change is removed. Usage is again counted straight from the previous reading." %}</li>
+    <li>{% translate "The removed values are kept in the audit log." %}</li>
+  </ul>
+  <h2>{% translate "Risks" %}</h2>
+  <ul>
+    <li>{% translate "If the meter really was replaced, the next reading will look lower than the previous one and invoicing stops for the unit until it is fixed." %}</li>
+    <li>{% translate "Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt." %}</li>
+    <li>{% translate "This cannot be undone. To get the values back, enter the meter change again." %}</li>
+  </ul>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button type="submit" class="button button--danger">{% translate "Remove meter change" %}</button>
+    <a class="button button--link" href="{% url 'readings:meter_change_edit' change.pk %}">{% translate "Cancel" %}</a>
+  </form>
+{% endblock %}

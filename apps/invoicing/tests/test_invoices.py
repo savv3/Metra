@@ -334,3 +334,23 @@ def test_invoices_need_the_sellers_legal_details(plan, rounds, make_household, b
     organisation.vat_number = "FI12345678"
     organisation.save()
     assert invoice.check_can_issue() == []
+
+
+def test_usage_counts_over_a_meter_change(plan, rounds, make_household, billing, meter):
+    from apps.readings.models import MeterChange
+
+    last, current = rounds
+    unit = make_household("Bystigen 4", [(last, "300"), (current, "12")], first_name="Anna")
+    MeterChange.objects.create(
+        unit=unit,
+        reading_type=meter,
+        changed_on=datetime.date(2026, 6, 1),
+        old_final=D("330"),
+        new_start=D("0"),
+    )
+
+    build_run(make_run(plan, [current]))
+
+    invoice = Invoice.objects.get()
+    assert invoice.problems == []
+    assert [line.quantity for line in invoice.lines.all()] == [D("1"), D("42")]

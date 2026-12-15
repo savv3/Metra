@@ -7,10 +7,10 @@ fill a pool. They point staff at values worth a second look.
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-from django.utils.formats import number_format
+from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
 
-from .models import Reading
+from .models import MeterChange, Reading
 
 # A usage more than this many times the unit's usual usage gets a warning.
 HIGH_USAGE_FACTOR = 3
@@ -23,6 +23,8 @@ class Assessment:
     previous: Decimal | None = None
     usage: Decimal | None = None
     warnings: list = field(default_factory=list)
+    # Meter changes since the previous reading, oldest first.
+    changes: list = field(default_factory=list)
 
 
 def earlier_values(round_, unit_ids):
@@ -38,13 +40,65 @@ def earlier_values(round_, unit_ids):
     return values
 
 
-def assess(reading_type, value, earlier):
-    """Usage of ``value`` given the unit's earlier values (newest first), with warnings."""
+def changes_between(changes, after, until):
+    """The changes dated after ``after`` (None: any time) up to ``until``, oldest first."""
+    return [
+        change
+        for change in changes
+        if change.changed_on <= until and (after is None or change.changed_on > after)
+    ]
+
+
+def meter_changes(round_, unit_ids):
+    """{unit_id: [meter changes since the unit's previous reading, oldest first]}.
+
+    A change counts before a round's reading when it is dated on or before the
+    day the round closes, and after the day the round of the previous reading closed.
+    """
+    if not round_.reading_type.cumulative:
+        return {}
+    earlier = list(round_.earlier_rounds().values_list("pk", "closes_on"))
+    order = {pk: index for index, (pk, _closes) in enumerate(earlier)}
+    closes = dict(earlier)
+    previous_round = {}
+    for unit_id, round_id in Reading.objects.filter(
+        round_id__in=closes, unit_id__in=unit_ids
+    ).values_list("unit_id", "round_id"):
+        current = previous_round.get(unit_id)
+        if current is None or order[round_id] < order[current]:
+            previous_round[unit_id] = round_id
+    by_unit = {}
+    for change in MeterChange.objects.filter(
+        reading_type_id=round_.reading_type_id,
+        unit_id__in=unit_ids,
+        changed_on__lte=round_.closes_on,
+    ).order_by("changed_on", "pk"):
+        by_unit.setdefault(change.unit_id, []).append(change)
+    return {
+        unit_id: found
+        for unit_id, changes in by_unit.items()
+        if (
+            found := changes_between(
+                changes, closes.get(previous_round.get(unit_id)), round_.closes_on
+            )
+        )
+    }
+
+
+def assess(reading_type, value, earlier, changes=()):
+    """Usage of ``value`` given the unit's earlier values (newest first) and the
+    meter changes since the previous reading (oldest first), with warnings."""
     result = Assessment()
+    changes = list(changes) if reading_type.cumulative else []
+    result.changes = changes
+    if changes:
+        result.previous = changes[-1].new_start
+    elif earlier:
+        result.previous = earlier[0]
     if value is None:
-        if earlier:
-            result.previous = earlier[0]
         return result
+    if changes:
+        return _assess_over_changes(reading_type, value, earlier, changes, result)
     if reading_type.cumulative:
         if not earlier:
             return result
@@ -68,6 +122,32 @@ def assess(reading_type, value, earlier):
                 _("Much higher than usual (about %(usual)s %(unit)s).")
                 % {"usual": _format(reading_type, average), "unit": reading_type.unit_label}
             )
+    return result
+
+
+def _assess_over_changes(reading_type, value, earlier, changes, result):
+    """Usage when the meter was changed: what each meter counted, added up."""
+    usage = value - changes[-1].new_start
+    point = earlier[0] if earlier else None
+    for change in changes:
+        if point is not None:
+            if change.old_final is None:
+                # Without it the old meter's usage is unknown: no usage, so no invoice line.
+                result.warnings.append(
+                    _("The meter change on %(date)s has no final reading for the old meter.")
+                    % {"date": date_format(change.changed_on, "SHORT_DATE_FORMAT")}
+                )
+                return result
+            usage += change.old_final - point
+        point = change.new_start
+    result.usage = usage
+    if usage < 0 or value < changes[-1].new_start:
+        result.warnings.append(
+            _(
+                "Lower than the new meter's start reading or the previous reading. "
+                "Check the meter change."
+            )
+        )
     return result
 
 

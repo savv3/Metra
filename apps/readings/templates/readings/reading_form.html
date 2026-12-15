@@ -25,6 +25,13 @@
       <dd>{{ reading.submitted_at|date:"SHORT_DATETIME_FORMAT" }} &middot; {{ reading.get_source_display }}{% if reading.submitted_by %}, {{ reading.submitted_by }}{% elif reading.submitted_by_person %}, {{ reading.submitted_by_person }}{% endif %}</dd>
     {% endif %}
   </dl>
+  {% if assessment.changes %}
+    <p class="help">
+      {% for change in assessment.changes %}
+        {% blocktranslate with date=change.changed_on|date:"SHORT_DATE_FORMAT" old=change.old_final|reading_value:round.reading_type|default:"–" new=change.new_start|reading_value:round.reading_type %}Meter changed on {{ date }}: the old meter ended at {{ old }}, the new one started at {{ new }}.{% endblocktranslate %}
+      {% endfor %}
+    </p>
+  {% endif %}
   {% for warning in assessment.warnings %}
     <p class="message warning">{{ warning }}</p>
   {% endfor %}

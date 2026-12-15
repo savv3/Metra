@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.register.forms import DATE_WIDGET
 
-from .models import Reading, ReadingRound, ReadingType
+from .models import MeterChange, Reading, ReadingRound, ReadingType
 
 
 class RoundForm(forms.ModelForm):
@@ -64,3 +64,55 @@ class ReadingForm(forms.ModelForm):
         self.instance.round = round_
         self.instance.unit = unit
         self.fields["value"] = value_field(round_.reading_type)
+
+
+def _meter_value_field(model_field, **kwargs):
+    return ReadingValueField(
+        label=model_field.verbose_name.capitalize(),
+        help_text=model_field.help_text,
+        min_value=0,
+        max_digits=15,
+        decimal_places=3,
+        localize=True,
+        widget=forms.TextInput(attrs={"inputmode": "decimal", "autocomplete": "off"}),
+        **kwargs,
+    )
+
+
+class MeterChangeForm(forms.ModelForm):
+    """Staff note a unit's meter change, or its meter position when setting up."""
+
+    class Meta:
+        model = MeterChange
+        fields = ["reading_type", "changed_on", "old_final", "new_start", "note"]
+        widgets = {"changed_on": DATE_WIDGET, "note": forms.Textarea(attrs={"rows": 2})}
+
+    def __init__(self, *args, unit, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.unit = unit
+        types = ReadingType.objects.active().filter(unit_type_id=unit.unit_type_id, cumulative=True)
+        if self.instance.pk:
+            types = ReadingType.objects.filter(pk=self.instance.reading_type_id)
+            self.fields["reading_type"].disabled = True
+        self.fields["reading_type"].queryset = types
+        if types.count() == 1:
+            self.fields["reading_type"].initial = types.first()
+        self.fields["old_final"] = _meter_value_field(
+            MeterChange._meta.get_field("old_final"), required=False
+        )
+        self.fields["new_start"] = _meter_value_field(
+            MeterChange._meta.get_field("new_start"), initial=0
+        )
+
+    def clean(self):
+        cleaned = super().clean()
+        reading_type, changed_on = cleaned.get("reading_type"), cleaned.get("changed_on")
+        if reading_type and changed_on:
+            clash = MeterChange.objects.filter(
+                unit=self.instance.unit, reading_type=reading_type, changed_on=changed_on
+            ).exclude(pk=self.instance.pk)
+            if clash.exists():
+                self.add_error(
+                    "changed_on", _("There is already a meter change on this day for this unit.")
+                )
+        return cleaned

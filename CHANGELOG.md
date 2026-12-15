@@ -12,6 +12,14 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+### Added
+
+- Meter changes: the Meter change button under Readings on a unit's page
+  records a replaced meter (the old meter's final reading and the new one's
+  start reading), or the position of a meter already running when an
+  association starts using Metra. Usage, warnings, self-service and invoicing
+  count across the change. The Board enters them; only Admin removes one.
+
 ## [0.12.0] - 2026-12-15
 
 ### Added
