@@ -21,6 +21,10 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   email, and new posts show under the bell. Authors edit and delete their
   own posts; admins can also pin and remove any. Read-only users read but
   do not write.
+- A reading entered by mistake can be removed from its page (More > Remove
+  reading), so the unit counts as missing in the round again. The Board role
+  gets the new permission, and the reading's History still shows the
+  removed value.
 
 ## [0.11.1] - 2026-12-13
 

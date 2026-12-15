@@ -7,7 +7,7 @@ Everyone who works in Metra has an account with one role:
 | Role | Can |
 | --- | --- |
 | Admin | Everything, including Settings |
-| Board | See and edit units, people, contacts and tags, enter readings, write to one household, see history |
+| Board | See and edit units, people, contacts and tags, enter, correct and remove readings, write to one household, see history |
 | Treasurer | See the register, and run invoicing and payments |
 | Read-only | See the register |
 
