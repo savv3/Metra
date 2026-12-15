@@ -12,6 +12,8 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-15
+
 ### Added
 
 - The notice board add-on, which comes with Metra but starts turned off;
