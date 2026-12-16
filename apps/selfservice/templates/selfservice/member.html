@@ -16,7 +16,8 @@
             {% if reading %}{% blocktranslate with value=reading.value|reading_value:round.reading_type %}You have reported {{ value }}. You can change it until {{ closes }}.{% endblocktranslate %}{% else %}{% blocktranslate %}Enter the number on the meter by {{ closes }}.{% endblocktranslate %}{% endif %}
           </p>
         {% endwith %}
-        <form method="post" action="{{ request.path }}#reading" class="form" novalidate>
+        {% if reading.photo %}{% translate "Your photo of the meter" as alt %}{% translate "The photo you sent" as caption %}{% include "readings/_photo.html" with src=photo_url %}{% endif %}
+        <form method="post" action="{{ request.path }}#reading" class="form" enctype="multipart/form-data" novalidate>
                     {% csrf_token %}
           <input type="hidden" name="action" value="reading">
           {% include "selfservice/_errors.html" with form=reading_form id="reading-errors" %}
@@ -26,6 +27,7 @@
       {% elif reading %}
         <p>{% blocktranslate with value=reading.value|reading_value:round.reading_type date=reading.submitted_at|date:"DATE_FORMAT" %}The reading {{ value }} was registered on {{ date }}.{% endblocktranslate %}</p>
         <p>{% translate "The reading round is closed, so it can no longer be changed here." %}</p>
+        {% if reading.photo %}{% translate "Your photo of the meter" as alt %}{% translate "The photo you sent" as caption %}{% include "readings/_photo.html" with src=photo_url %}{% endif %}
       {% else %}
         <p>{% translate "The reading round is not open, so no reading can be entered here." %}</p>
       {% endif %}

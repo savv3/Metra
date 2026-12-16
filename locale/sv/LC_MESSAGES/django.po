@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 21:15+0200\n"
+"POT-Creation-Date: 2026-12-16 11:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,14 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:17 apps/register/models.py:376
+#: apps/accounts/admin.py:17 apps/register/models.py:395
 msgid "role"
 msgstr "roll"
 
 #: apps/accounts/admin.py:32 apps/invoicing/models.py:143
-#: apps/messaging/models.py:341 apps/readings/models.py:24
+#: apps/messaging/models.py:341 apps/readings/models.py:28
 #: apps/register/models.py:57 apps/register/models.py:115
-#: apps/register/models.py:129 apps/register/models.py:333
+#: apps/register/models.py:129 apps/register/models.py:352
 msgid "name"
 msgstr "namn"
 
@@ -32,16 +32,16 @@ msgstr "namn"
 msgid "waiting for invitation"
 msgstr "väntar på inbjudan"
 
-#: apps/accounts/admin.py:56
+#: apps/accounts/admin.py:61
 msgid "Send a new invitation link to the selected users"
 msgstr "Skicka en ny inbjudningslänk till de valda användarna"
 
-#: apps/accounts/admin.py:66
+#: apps/accounts/admin.py:71
 #, python-format
 msgid "%(user)s has already chosen a password, so no invitation was sent."
 msgstr "%(user)s har redan valt ett lösenord, så ingen inbjudan skickades."
 
-#: apps/accounts/admin.py:82
+#: apps/accounts/admin.py:87
 #, python-format
 msgid ""
 "The invitation to %(email)s could not be sent (%(error)s). Send them this "
@@ -50,12 +50,12 @@ msgstr ""
 "Inbjudan till %(email)s kunde inte skickas (%(error)s). Skicka den här "
 "länken själv; den fungerar i några dagar och bara en gång: %(link)s"
 
-#: apps/accounts/admin.py:89 apps/setup/views.py:264
+#: apps/accounts/admin.py:94 apps/setup/views.py:264
 #, python-format
 msgid "Invitation sent to %(email)s."
 msgstr "Inbjudan skickad till %(email)s."
 
-#: apps/accounts/admin.py:94
+#: apps/accounts/admin.py:99
 #, python-format
 msgid ""
 "Email is not set up, so no invitation was sent. Send %(email)s this link "
@@ -63,6 +63,15 @@ msgid ""
 msgstr ""
 "E-post är inte inställd, så ingen inbjudan skickades. Skicka den här länken "
 "själv till %(email)s; den fungerar i några dagar och bara en gång: %(link)s"
+
+#: apps/accounts/admin.py:110
+#, python-format
+msgid ""
+"No email was sent. Send %(email)s this link yourself; it works for a few "
+"days and only once: %(link)s"
+msgstr ""
+"Inget e-postmeddelande skickades. Skicka själv den här länken till "
+"%(email)s; den fungerar i några dagar och bara en gång: %(link)s"
 
 #: apps/accounts/apps.py:7
 msgid "Access"
@@ -74,9 +83,9 @@ msgstr "Åtkomst"
 #: apps/messaging/templates/messaging/compose.html:21
 #: apps/register/csv_io.py:521 apps/register/models.py:274
 #: apps/register/templates/register/_person_results.html:8
-#: apps/register/templates/register/person_detail.html:20
-#: apps/register/templates/register/unit_detail.html:66
-#: apps/setup/forms.py:142 apps/setup/templates/setup/messaging.html:4
+#: apps/register/templates/register/person_detail.html:30
+#: apps/register/templates/register/unit_detail.html:66 apps/setup/forms.py:142
+#: apps/setup/templates/setup/messaging.html:4
 msgid "Email"
 msgstr "E-post"
 
@@ -86,49 +95,60 @@ msgstr "Blir också användarnamnet."
 
 #: apps/accounts/forms.py:31
 #: apps/register/templates/register/person_form.html:13
-#: apps/register/templates/register/unit_detail.html:65
-#: apps/setup/forms.py:143
+#: apps/register/templates/register/unit_detail.html:65 apps/setup/forms.py:143
 msgid "Role"
 msgstr "Roll"
 
-#: apps/accounts/forms.py:45 apps/setup/forms.py:152
+#: apps/accounts/forms.py:33
+msgid "Email them the invitation"
+msgstr "Skicka inbjudan till hen per e-post"
+
+#: apps/accounts/forms.py:37
+msgid ""
+"A link where they choose their own password. Untick to get the link on the "
+"next page and send it yourself."
+msgstr ""
+"En länk där hen väljer sitt eget lösenord. Ta bort bocken för att få länken "
+"på nästa sida och skicka den själv."
+
+#: apps/accounts/forms.py:54 apps/setup/forms.py:152
 msgid "Someone already has this email as their username."
 msgstr "Någon har redan den här e-postadressen som användarnamn."
 
-#: apps/accounts/invites.py:50
+#: apps/accounts/invites.py:52
 #: apps/selfservice/templates/selfservice/base.html:9
 #: apps/selfservice/templates/selfservice/base.html:18 templates/base.html:7
 #: templates/base.html:24
 msgid "Metra"
 msgstr "Metra"
 
-#: apps/accounts/invites.py:55
+#: apps/accounts/invites.py:57
 #, python-format
 msgid "Your account for %(organisation)s"
 msgstr "Ditt konto för %(organisation)s"
 
-#: apps/accounts/invites.py:57
+#: apps/accounts/invites.py:59
 #, python-format
 msgid "%(inviter)s has made you an account for %(organisation)s in Metra."
 msgstr "%(inviter)s har gjort ett konto åt dig för %(organisation)s i Metra."
 
-#: apps/accounts/invites.py:59
+#: apps/accounts/invites.py:61
 #, python-format
 msgid "You have an account for %(organisation)s in Metra."
 msgstr "Du har ett konto för %(organisation)s i Metra."
 
-#: apps/accounts/invites.py:61
+#: apps/accounts/invites.py:63
 #: apps/selfservice/templates/selfservice/print.html:59
 #, python-format
 msgid "Hello %(name)s,"
 msgstr "Hej %(name)s,"
 
-#: apps/accounts/invites.py:65
+#: apps/accounts/invites.py:67
 #, python-format
 msgid "Your username is %(username)s."
 msgstr "Ditt användarnamn är %(username)s."
 
-#: apps/accounts/invites.py:67
+#: apps/accounts/invites.py:69
 #, python-format
 msgid ""
 "Choose your password here:\n"
@@ -137,7 +157,7 @@ msgstr ""
 "Välj ditt lösenord här:\n"
 "%(link)s"
 
-#: apps/accounts/invites.py:70
+#: apps/accounts/invites.py:72
 msgid ""
 "The link works for a few days and only once. If it has stopped working, ask "
 "for a new one."
@@ -145,7 +165,7 @@ msgstr ""
 "Länken fungerar i några dagar och bara en gång. Om den har slutat fungera, "
 "be om en ny."
 
-#: apps/accounts/invites.py:76
+#: apps/accounts/invites.py:78
 msgid ""
 "After choosing your password you set up two-factor login with an "
 "authenticator app on your phone."
@@ -196,8 +216,7 @@ msgstr "Uppgifter"
 msgid "Username"
 msgstr "Användarnamn"
 
-#: apps/accounts/templates/accounts/profile.html:15
-#: apps/register/csv_io.py:466
+#: apps/accounts/templates/accounts/profile.html:15 apps/register/csv_io.py:466
 #: apps/register/templates/register/_person_results.html:7
 #: apps/register/templates/register/_unit_results.html:7
 #: apps/register/templates/register/import_preview.html:36
@@ -234,8 +253,7 @@ msgstr "Du loggar in med ditt lösenord och en kod från din autentiseringsapp."
 
 #: apps/accounts/templates/accounts/profile.html:34
 msgid ""
-"Required for your account. Set it up with an authenticator app on your "
-"phone."
+"Required for your account. Set it up with an authenticator app on your phone."
 msgstr ""
 "Krävs för ditt konto. Ställ in det med en autentiseringsapp i telefonen."
 
@@ -294,9 +312,9 @@ msgstr "Byt lösenord"
 
 #: apps/accounts/templates/admin/accounts/invite_user_form.html:6
 msgid ""
-"The new user gets an email with a link where they choose their own password."
-" Admins then set up two-factor login. The link works for a few days and only"
-" once; you can send a new one from the list of users."
+"The new user gets an email with a link where they choose their own password. "
+"Admins then set up two-factor login. The link works for a few days and only "
+"once; you can send a new one from the list of users."
 msgstr ""
 "Den nya användaren får ett e-postmeddelande med en länk där hen väljer sitt "
 "eget lösenord. Administratörer slår sedan på tvåfaktorsinloggning. Länken "
@@ -305,8 +323,8 @@ msgstr ""
 
 #: apps/backups/apps.py:7 apps/backups/templates/backups/backup_list.html:3
 #: apps/backups/templates/backups/backup_list.html:7
-#: apps/backups/templates/backups/restore.html:5
-#: apps/core/settings_page.py:297 apps/core/settings_page.py:300
+#: apps/backups/templates/backups/restore.html:5 apps/core/settings_page.py:297
+#: apps/core/settings_page.py:300
 msgid "Backups"
 msgstr "Säkerhetskopior"
 
@@ -444,8 +462,8 @@ msgid ""
 "Confirm that invoices and payments recorded since the snapshot will be "
 "removed."
 msgstr ""
-"Bekräfta att fakturor och betalningar som registrerats efter säkerhetskopian"
-" tas bort."
+"Bekräfta att fakturor och betalningar som registrerats efter säkerhetskopian "
+"tas bort."
 
 #: apps/backups/service.py:208
 msgid "Only snapshots taken by hand can be deleted."
@@ -486,8 +504,8 @@ msgid ""
 "%(weeks)s weeks and the newest of each month for %(months)s months. "
 "Snapshots taken by hand stay until you delete them."
 msgstr ""
-"Varje säkerhetskopia sparas i %(days)s dagar, därefter den senaste för varje"
-" vecka i %(weeks)s veckor och den senaste för varje månad i %(months)s "
+"Varje säkerhetskopia sparas i %(days)s dagar, därefter den senaste för varje "
+"vecka i %(weeks)s veckor och den senaste för varje månad i %(months)s "
 "månader. Manuellt tagna säkerhetskopior finns kvar tills du tar bort dem."
 
 #: apps/backups/templates/backups/backup_list.html:24
@@ -539,7 +557,8 @@ msgid "Where"
 msgstr "Var"
 
 #: apps/backups/templates/backups/backup_list.html:51
-#: apps/readings/templates/readings/_unit_readings.html:12
+#: apps/readings/templates/readings/_unit_readings.html:16
+#: apps/readings/templates/readings/_unit_readings.html:54
 #: apps/register/templates/register/unit_detail.html:68
 #: apps/selfservice/templates/selfservice/round_links.html:44
 msgid "Actions"
@@ -558,6 +577,7 @@ msgid "Restore…"
 msgstr "Återställ…"
 
 #: apps/backups/templates/backups/backup_list.html:69
+#: apps/register/templates/register/person_detail.html:21
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -595,8 +615,8 @@ msgid ""
 "A snapshot is being restored. The page reloads by itself when it is done, "
 "usually within a minute."
 msgstr ""
-"En säkerhetskopia återställs. Sidan laddas om av sig själv när det är klart,"
-" oftast inom en minut."
+"En säkerhetskopia återställs. Sidan laddas om av sig själv när det är klart, "
+"oftast inom en minut."
 
 #: apps/backups/templates/backups/restore.html:3
 #: apps/backups/templates/backups/restore.html:6
@@ -614,13 +634,12 @@ msgid ""
 "snapshot's. Everything added or changed since %(taken)s is removed."
 msgstr ""
 "Återställningen ersätter hela registret och alla uppladdade filer med "
-"säkerhetskopians. Allt som lagts till eller ändrats sedan %(taken)s tas "
-"bort."
+"säkerhetskopians. Allt som lagts till eller ändrats sedan %(taken)s tas bort."
 
 #: apps/backups/templates/backups/restore.html:17
 msgid ""
-"A snapshot of the data as it is now is taken first, so this can be undone by"
-" restoring that one."
+"A snapshot of the data as it is now is taken first, so this can be undone by "
+"restoring that one."
 msgstr ""
 "Först tas en säkerhetskopia av uppgifterna som de är nu, så att "
 "återställningen kan ångras genom att återställa den."
@@ -637,14 +656,14 @@ msgstr "Nu"
 msgid "In the snapshot"
 msgstr "I säkerhetskopian"
 
-#: apps/backups/templates/backups/restore.html:33
-#: apps/register/unitwords.py:23
+#: apps/backups/templates/backups/restore.html:33 apps/register/unitwords.py:23
 msgid "Units"
 msgstr "Enheter"
 
 #: apps/backups/templates/backups/restore.html:33
 #: apps/core/templatetags/nav.py:21
 #: apps/register/templates/register/_person_results.html:3
+#: apps/register/templates/register/person_delete.html:5
 #: apps/register/templates/register/person_detail.html:5
 #: apps/register/templates/register/person_form.html:5
 #: apps/register/templates/register/person_list.html:3
@@ -656,7 +675,7 @@ msgstr "Personer"
 #: apps/core/settings_page.py:194 apps/core/templatetags/nav.py:22
 #: apps/readings/apps.py:7
 #: apps/readings/templates/readings/_round_results.html:3
-#: apps/readings/templates/readings/_unit_readings.html:3
+#: apps/readings/templates/readings/_unit_readings.html:4
 #: apps/readings/templates/readings/round_detail.html:5
 #: apps/readings/templates/readings/round_detail.html:23
 #: apps/readings/templates/readings/round_form.html:5
@@ -692,10 +711,10 @@ msgstr "Utfärdade fakturor som skulle tas bort:"
 msgid "Payments that would be removed:"
 msgstr "Betalningar som skulle tas bort:"
 
-#: apps/backups/templates/backups/restore.html:50
-#: apps/invoicing/delivery.py:59 apps/invoicing/models.py:429
-#: apps/invoicing/models.py:719 apps/invoicing/models.py:780
-#: apps/invoicing/models.py:820 apps/invoicing/models.py:860
+#: apps/backups/templates/backups/restore.html:50 apps/invoicing/delivery.py:59
+#: apps/invoicing/models.py:429 apps/invoicing/models.py:719
+#: apps/invoicing/models.py:780 apps/invoicing/models.py:820
+#: apps/invoicing/models.py:860
 msgid "invoice"
 msgstr "faktura"
 
@@ -727,9 +746,14 @@ msgstr "Återställ den här säkerhetskopian"
 #: apps/messaging/templates/messaging/newsletter_compose.html:37
 #: apps/plugins/templates/plugins/plugin_settings.html:31
 #: apps/plugins/templates/plugins/plugin_turn_off.html:20
-#: apps/readings/templates/readings/reading_form.html:31
+#: apps/readings/templates/readings/meter_change_delete.html:21
+#: apps/readings/templates/readings/meter_change_form.html:33
+#: apps/readings/templates/readings/reading_delete.html:26
+#: apps/readings/templates/readings/reading_form.html:52
 #: apps/readings/templates/readings/round_form.html:21
 #: apps/register/templates/register/import_upload.html:21
+#: apps/register/templates/register/person_delete.html:20
+#: apps/register/templates/register/person_delete.html:35
 #: apps/register/templates/register/person_form.html:39
 #: apps/register/templates/register/unit_form.html:30
 msgid "Cancel"
@@ -750,7 +774,7 @@ msgstr "Säkerhetskopia tagen: %(name)s"
 msgid "The snapshot could not be deleted: %(error)s"
 msgstr "Säkerhetskopian kunde inte tas bort: %(error)s"
 
-#: apps/backups/views.py:67
+#: apps/backups/views.py:67 apps/register/views.py:334
 #, python-format
 msgid "Deleted %(name)s."
 msgstr "Tog bort %(name)s."
@@ -819,8 +843,9 @@ msgstr "skapad av"
 #: apps/core/models.py:37 apps/invoicing/models.py:319
 #: apps/invoicing/models.py:423 apps/invoicing/models.py:791
 #: apps/messaging/models.py:85 apps/messaging/models.py:181
-#: apps/notifications/models.py:28 apps/readings/models.py:111
-#: apps/register/models.py:236 apps/selfservice/models.py:76
+#: apps/notifications/models.py:28 apps/readings/models.py:131
+#: apps/readings/models.py:317 apps/register/models.py:236
+#: apps/selfservice/models.py:76
 msgid "created"
 msgstr "skapad"
 
@@ -899,7 +924,7 @@ msgstr "Extra fält för alla personer, utöver namn och kontaktuppgifter."
 #: apps/register/csv_io.py:528
 #: apps/register/templates/register/_person_results.html:11
 #: apps/register/templates/register/_unit_results.html:11
-#: apps/register/templates/register/person_detail.html:25
+#: apps/register/templates/register/person_detail.html:35
 #: apps/register/templates/register/unit_detail.html:29
 msgid "Tags"
 msgstr "Taggar"
@@ -943,8 +968,7 @@ msgstr ""
 
 #: apps/core/settings_page.py:232
 msgid "How email is sent: the mail server or service, and the from address."
-msgstr ""
-"Hur e-post skickas: e-postservern eller tjänsten och avsändaradressen."
+msgstr "Hur e-post skickas: e-postservern eller tjänsten och avsändaradressen."
 
 #: apps/core/settings_page.py:238
 msgid "Message templates"
@@ -1024,8 +1048,8 @@ msgid ""
 "Organisation, language, logo, units and fields, email and SMS, invoices and "
 "the board, step by step."
 msgstr ""
-"Organisation, språk, logotyp, enheter och fält, e-post och sms, fakturor och"
-" styrelsen, steg för steg."
+"Organisation, språk, logotyp, enheter och fält, e-post och sms, fakturor och "
+"styrelsen, steg för steg."
 
 #: apps/core/settings_page.py:325
 msgid "Advanced"
@@ -1042,15 +1066,15 @@ msgstr "Akuta ärenden"
 
 #: apps/core/templates/core/_contact.html:13 apps/register/csv_io.py:522
 #: apps/register/templates/register/_person_results.html:9
-#: apps/register/templates/register/person_detail.html:22
+#: apps/register/templates/register/person_detail.html:32
 #: apps/register/templates/register/unit_detail.html:67
 msgid "Phone"
 msgstr "Telefon"
 
-#: apps/core/templates/core/_contact.html:16 apps/readings/views.py:149
+#: apps/core/templates/core/_contact.html:16 apps/readings/views.py:156
 #: apps/register/templates/register/_person_results.html:10
 #: apps/register/templates/register/_unit_results.html:9
-#: apps/register/templates/register/person_detail.html:24
+#: apps/register/templates/register/person_detail.html:34
 #: apps/register/templates/register/unit_detail.html:26
 msgid "Address"
 msgstr "Adress"
@@ -1248,7 +1272,8 @@ msgid "Reference given"
 msgstr "Angiven referens"
 
 #: apps/invoicing/forms.py:97 apps/invoicing/views.py:510
-#: apps/readings/views.py:158
+#: apps/readings/templates/readings/_unit_readings.html:53
+#: apps/readings/views.py:165
 msgid "Note"
 msgstr "Anteckning"
 
@@ -1366,7 +1391,7 @@ msgstr "faktureringsinställningar"
 msgid "Number %(number)s is already used; numbers cannot repeat."
 msgstr "Numret %(number)s används redan; nummer kan inte upprepas."
 
-#: apps/invoicing/models.py:145 apps/readings/models.py:27
+#: apps/invoicing/models.py:145 apps/readings/models.py:31
 #: apps/register/models.py:144 apps/register/models.py:168
 msgid "unit type"
 msgstr "enhetstyp"
@@ -1380,7 +1405,7 @@ msgid "in use"
 msgstr "i bruk"
 
 #: apps/invoicing/models.py:156 apps/invoicing/models.py:721
-#: apps/readings/models.py:46 apps/register/models.py:139
+#: apps/readings/models.py:66 apps/register/models.py:139
 msgid "description"
 msgstr "beskrivning"
 
@@ -1398,9 +1423,9 @@ msgstr "Fast avgift"
 
 #: apps/invoicing/models.py:177
 #: apps/readings/templates/readings/_round_results.html:10
-#: apps/readings/templates/readings/_unit_readings.html:10
-#: apps/readings/templates/readings/reading_form.html:11
-#: apps/readings/views.py:153
+#: apps/readings/templates/readings/_unit_readings.html:14
+#: apps/readings/templates/readings/reading_form.html:23
+#: apps/readings/views.py:160
 msgid "Usage"
 msgstr "Förbrukning"
 
@@ -1437,8 +1462,9 @@ msgstr "Endast fasta avgifter."
 
 #: apps/invoicing/models.py:202 apps/invoicing/models.py:377
 #: apps/invoicing/models.py:723 apps/messaging/models.py:165
-#: apps/readings/models.py:200 apps/register/models.py:348
-#: apps/register/models.py:371 apps/selfservice/models.py:58
+#: apps/readings/models.py:225 apps/readings/models.py:281
+#: apps/register/models.py:367 apps/register/models.py:390
+#: apps/selfservice/models.py:58
 msgid "unit"
 msgstr "enhet"
 
@@ -1450,8 +1476,8 @@ msgstr "Till exempel st."
 msgid "VAT rate (%)"
 msgstr "momssats (%)"
 
-#: apps/invoicing/models.py:213 apps/readings/models.py:50
-#: apps/readings/models.py:94
+#: apps/invoicing/models.py:213 apps/readings/models.py:70
+#: apps/readings/models.py:114 apps/readings/models.py:285
 msgid "reading type"
 msgstr "avläsningstyp"
 
@@ -1517,7 +1543,7 @@ msgid "price tier"
 msgstr "prisnivå"
 
 #: apps/invoicing/models.py:286 apps/invoicing/models.py:390
-#: apps/readings/models.py:99
+#: apps/readings/models.py:119
 msgid "period"
 msgstr "period"
 
@@ -1545,7 +1571,7 @@ msgstr ""
 "Den sista dagen i perioden. Momsen redovisas för den månad då perioden "
 "slutar, när fakturorna än utfärdas."
 
-#: apps/invoicing/models.py:306 apps/readings/models.py:119
+#: apps/invoicing/models.py:306 apps/readings/models.py:139
 msgid "reading rounds"
 msgstr "avläsningsomgångar"
 
@@ -1568,7 +1594,7 @@ msgstr "Fakturor %(period)s"
 
 #: apps/invoicing/models.py:355
 #: apps/invoicing/templates/invoicing/_invoice_results.html:19
-#: apps/readings/models.py:87
+#: apps/readings/models.py:107
 msgid "Draft"
 msgstr "Utkast"
 
@@ -1602,7 +1628,7 @@ msgid "Credit note"
 msgstr "Kreditnota"
 
 #: apps/invoicing/models.py:366 apps/messaging/models.py:75
-#: apps/messaging/models.py:176 apps/register/models.py:335
+#: apps/messaging/models.py:176 apps/register/models.py:354
 msgid "status"
 msgstr "status"
 
@@ -1681,8 +1707,7 @@ msgstr "Mottagaren har ingen adress."
 #: apps/invoicing/models.py:543
 msgid ""
 "Fill in the organisation's name, address and business ID under Settings."
-msgstr ""
-"Fyll i organisationens namn, adress och FO-nummer under Inställningar."
+msgstr "Fyll i organisationens namn, adress och FO-nummer under Inställningar."
 
 #: apps/invoicing/models.py:546
 msgid "A VAT registered organisation needs its VAT number under Settings."
@@ -1765,7 +1790,7 @@ msgid "reference given"
 msgstr "angiven referens"
 
 #: apps/invoicing/models.py:830 apps/messaging/models.py:287
-#: apps/readings/models.py:224
+#: apps/readings/models.py:249 apps/readings/models.py:308
 msgid "note"
 msgstr "anteckning"
 
@@ -1812,8 +1837,7 @@ msgstr "betalningspåminnelser"
 #: apps/invoicing/payments.py:123 apps/messaging/sending.py:32
 msgid "There is no message template for this. Add one under Settings."
 msgstr ""
-"Det finns ingen meddelandemall för det här. Lägg till en under "
-"Inställningar."
+"Det finns ingen meddelandemall för det här. Lägg till en under Inställningar."
 
 #: apps/invoicing/runs.py:62
 #, python-format
@@ -1830,12 +1854,12 @@ msgstr "Ingen avläsningsomgång vald för %(type)s."
 msgid "No %(type)s reading in %(round)s."
 msgstr "Ingen %(type)s-avläsning i %(round)s."
 
-#: apps/invoicing/runs.py:80
+#: apps/invoicing/runs.py:83
 #, python-format
 msgid "No earlier %(type)s reading to count usage from."
 msgstr "Ingen tidigare %(type)s-avläsning att räkna förbrukningen från."
 
-#: apps/invoicing/runs.py:82
+#: apps/invoicing/runs.py:85
 #, python-format
 msgid "%(type)s is lower than the previous reading."
 msgstr "%(type)s är lägre än föregående avläsning."
@@ -1855,7 +1879,7 @@ msgstr "Nummer"
 #: apps/invoicing/views.py:450
 #: apps/messaging/templates/messaging/batch_detail.html:66
 #: apps/readings/templates/readings/_round_results.html:7
-#: apps/readings/views.py:148 apps/register/models.py:155
+#: apps/readings/views.py:155 apps/register/models.py:155
 #: apps/register/unitwords.py:22
 #: apps/selfservice/templates/selfservice/print.html:26
 #: apps/selfservice/templates/selfservice/round_links.html:39
@@ -1872,7 +1896,9 @@ msgid "Recipient"
 msgstr "Mottagare"
 
 #: apps/invoicing/templates/invoicing/_invoice_results.html:10
-#: apps/invoicing/views.py:505 apps/register/models.py:161
+#: apps/invoicing/views.py:505
+#: apps/readings/templates/readings/_unit_readings.html:49
+#: apps/register/models.py:161
 msgid "Date"
 msgstr "Datum"
 
@@ -1911,8 +1937,8 @@ msgstr "Förfallen"
 
 #: apps/invoicing/templates/invoicing/_invoice_results.html:25
 #: apps/invoicing/templates/invoicing/run_detail.html:59
-#: apps/readings/templates/readings/_round_row.html:32
-#: apps/readings/templates/readings/_unit_readings.html:23
+#: apps/readings/templates/readings/_round_row.html:33
+#: apps/readings/templates/readings/_unit_readings.html:28
 msgid "Check"
 msgstr "Kontrollera"
 
@@ -1964,8 +1990,8 @@ msgid ""
 "Payments and reminder fees as a CSV file for the bookkeeping. Leave a date "
 "empty for no limit."
 msgstr ""
-"Betalningar och påminnelseavgifter som en CSV-fil för bokföringen. Lämna ett"
-" datum tomt för ingen gräns."
+"Betalningar och påminnelseavgifter som en CSV-fil för bokföringen. Lämna ett "
+"datum tomt för ingen gräns."
 
 #: apps/invoicing/templates/invoicing/export_payments.html:10
 msgid "Download CSV"
@@ -2007,7 +2033,7 @@ msgstr "Kontrollera innan du utfärdar"
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:74
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:141
 #: apps/invoicing/views.py:451 apps/invoicing/views.py:508
-#: apps/selfservice/templates/selfservice/member.html:54
+#: apps/selfservice/templates/selfservice/member.html:56
 msgid "Reference"
 msgstr "Referensnummer"
 
@@ -2229,8 +2255,8 @@ msgstr ""
 #: apps/invoicing/templates/invoicing/overdue_list.html:36
 #, python-format
 msgid ""
-"Reminders have no fee (see <a href=\"%(billing_url)s\">invoice settings</a>)"
-" and give %(days)s days to pay."
+"Reminders have no fee (see <a href=\"%(billing_url)s\">invoice settings</a>) "
+"and give %(days)s days to pay."
 msgstr ""
 "Påminnelser har ingen avgift (se <a "
 "href=\"%(billing_url)s\">faktureringsinställningarna</a>) och ger %(days)s "
@@ -2299,7 +2325,7 @@ msgid "Customer"
 msgstr "Kund"
 
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:79
-#: apps/readings/views.py:150
+#: apps/readings/views.py:157
 msgid "Period"
 msgstr "Period"
 
@@ -2333,8 +2359,8 @@ msgid ""
 "Please pay by %(new)s. If you have already paid, you can ignore this "
 "reminder."
 msgstr ""
-"Vi har inte fått betalning för den här fakturan, som förföll %(due)s. Betala"
-" senast %(new)s. Om du redan har betalat kan du bortse från den här "
+"Vi har inte fått betalning för den här fakturan, som förföll %(due)s. Betala "
+"senast %(new)s. Om du redan har betalat kan du bortse från den här "
 "påminnelsen."
 
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:139
@@ -2366,8 +2392,8 @@ msgid_plural ""
 "%(count)s drafts to check. Enter the missing reading or fix the lines, then "
 "rebuild:"
 msgstr[0] ""
-"%(count)s utkast att kontrollera. Fyll i den saknade avläsningen eller rätta"
-" raderna och bygg sedan om:"
+"%(count)s utkast att kontrollera. Fyll i den saknade avläsningen eller rätta "
+"raderna och bygg sedan om:"
 msgstr[1] ""
 "%(count)s utkast att kontrollera. Fyll i de saknade avläsningarna eller "
 "rätta raderna och bygg sedan om:"
@@ -2391,14 +2417,14 @@ msgstr "2 · Utfärda"
 #: apps/invoicing/templates/invoicing/run_detail.html:33
 #, python-format
 msgid ""
-"%(count)s draft is ready. Issuing gives it a number, and it can then only be"
-" corrected with a credit note."
+"%(count)s draft is ready. Issuing gives it a number, and it can then only be "
+"corrected with a credit note."
 msgid_plural ""
 "%(count)s drafts are ready. Issuing gives them numbers, and they can then "
 "only be corrected with credit notes."
 msgstr[0] ""
-"%(count)s utkast är klart. När det utfärdas får det ett nummer och kan sedan"
-" bara rättas med en kreditnota."
+"%(count)s utkast är klart. När det utfärdas får det ett nummer och kan sedan "
+"bara rättas med en kreditnota."
 msgstr[1] ""
 "%(count)s utkast är klara. När de utfärdas får de nummer och kan sedan bara "
 "rättas med kreditnotor."
@@ -2420,11 +2446,11 @@ msgstr "3 · Skicka"
 
 #: apps/invoicing/templates/invoicing/run_detail.html:44
 msgid ""
-"Issued invoices go by email with the PDF attached. Recipients without email,"
-" or who prefer post, are listed for printing."
+"Issued invoices go by email with the PDF attached. Recipients without email, "
+"or who prefer post, are listed for printing."
 msgstr ""
-"Utfärdade fakturor skickas per e-post med PDF bifogad. Mottagare utan "
-"e-post, eller som föredrar post, listas för utskrift."
+"Utfärdade fakturor skickas per e-post med PDF bifogad. Mottagare utan e-"
+"post, eller som föredrar post, listas för utskrift."
 
 #: apps/invoicing/templates/invoicing/run_detail.html:46
 #, python-format
@@ -2610,8 +2636,7 @@ msgstr "Filer:"
 
 #: apps/messaging/broadcast.py:124
 msgid "No active unit has this tag, and nobody carries it themselves."
-msgstr ""
-"Ingen aktiv enhet har den här taggen, och ingen person har den heller."
+msgstr "Ingen aktiv enhet har den här taggen, och ingen person har den heller."
 
 #: apps/messaging/broadcast.py:126
 msgid "No active unit matches these choices."
@@ -2712,8 +2737,8 @@ msgstr "Avsändaradress"
 
 #: apps/messaging/email_forms.py:130
 msgid ""
-"What members see the email come from: an address such as noreply@example.fi,"
-" or a name and an address such as Kasvikens vatten <noreply@example.fi>."
+"What members see the email come from: an address such as noreply@example.fi, "
+"or a name and an address such as Kasvikens vatten <noreply@example.fi>."
 msgstr ""
 "Det här är avsändaren som medlemmarna ser: en adress, till exempel "
 "noreply@example.fi, eller ett namn och en adress, till exempel Kasvikens "
@@ -2731,8 +2756,7 @@ msgstr "Dit svaren går, om inte till avsändaradressen."
 msgid ""
 "The saved password cannot be read with this server's key; enter it again."
 msgstr ""
-"Det sparade lösenordet kan inte läsas med serverns nyckel. Skriv in det "
-"igen."
+"Det sparade lösenordet kan inte läsas med serverns nyckel. Skriv in det igen."
 
 #: apps/messaging/email_forms.py:165
 msgid "A password is saved. Leave this empty to keep it."
@@ -2809,12 +2833,11 @@ msgstr "Bifoga filer"
 #, python-format
 msgid ""
 "PDF, images or office documents, up to %(file)s MB each and %(total)s MB "
-"together. Email recipients get the files attached; SMS recipients get a "
-"link."
+"together. Email recipients get the files attached; SMS recipients get a link."
 msgstr ""
 "PDF, bilder eller kontorsdokument, högst %(file)s MB per fil och %(total)s "
-"MB tillsammans. Den som får e-post får filerna bifogade, den som får sms får"
-" en länk."
+"MB tillsammans. Den som får e-post får filerna bifogade, den som får sms får "
+"en länk."
 
 #: apps/messaging/forms.py:103 apps/messaging/models.py:41
 #: apps/messaging/templates/messaging/batch_list.html:11
@@ -2960,7 +2983,7 @@ msgstr ""
 #: apps/messaging/forms.py:280 apps/messaging/models.py:42
 #: apps/messaging/templates/messaging/_person_newsletter.html:3
 #: apps/messaging/templates/messaging/unsubscribe.html:3
-#: apps/selfservice/templates/selfservice/member.html:62
+#: apps/selfservice/templates/selfservice/member.html:64
 msgid "Newsletter"
 msgstr "Nyhetsbrev"
 
@@ -3047,7 +3070,7 @@ msgstr "Klar"
 msgid "to"
 msgstr "till"
 
-#: apps/messaging/models.py:68 apps/readings/models.py:118
+#: apps/messaging/models.py:68 apps/readings/models.py:138
 #: apps/selfservice/models.py:68
 msgid "reading round"
 msgstr "avläsningsomgång"
@@ -3110,7 +3133,7 @@ msgid "To print"
 msgstr "Ska skrivas ut"
 
 #: apps/messaging/models.py:157 apps/messaging/models.py:273
-#: apps/register/models.py:295 apps/register/models.py:374
+#: apps/register/models.py:295 apps/register/models.py:393
 #: apps/selfservice/models.py:62
 msgid "person"
 msgstr "person"
@@ -3156,13 +3179,13 @@ msgstr "Endast e-post."
 msgid ""
 "Placeholders: {name}, {first_name}, {link}, {closes}, {period}, "
 "{reading_type}, {unit}, {organisation}, {organisation_phone}, "
-"{organisation_email}, {organisation_website} and {emergency_phone}. Keep SMS"
-" short: about 160 characters is one message."
+"{organisation_email}, {organisation_website} and {emergency_phone}. Keep SMS "
+"short: about 160 characters is one message."
 msgstr ""
 "Platshållare: {name}, {first_name}, {link}, {closes}, {period}, "
 "{reading_type}, {unit}, {organisation}, {organisation_phone}, "
-"{organisation_email}, {organisation_website} och {emergency_phone}. Håll sms"
-" korta: ungefär 160 tecken är ett meddelande."
+"{organisation_email}, {organisation_website} och {emergency_phone}. Håll sms "
+"korta: ungefär 160 tecken är ett meddelande."
 
 #: apps/messaging/models.py:248
 msgid "message template"
@@ -3188,7 +3211,7 @@ msgstr "Avregistreringslänk"
 msgid "wants the newsletter"
 msgstr "vill ha nyhetsbrevet"
 
-#: apps/messaging/models.py:276 apps/readings/models.py:204
+#: apps/messaging/models.py:276 apps/readings/models.py:229
 msgid "source"
 msgstr "källa"
 
@@ -3222,7 +3245,7 @@ msgstr "fil"
 msgid "size"
 msgstr "storlek"
 
-#: apps/messaging/models.py:343 apps/register/models.py:331
+#: apps/messaging/models.py:343 apps/register/models.py:350
 msgid "type"
 msgstr "typ"
 
@@ -3354,8 +3377,8 @@ msgid ""
 "&rsaquo; %(label)s</a>."
 msgstr ""
 "Kontouppgifterna för %(label)s, till exempel avsändardomän och API-nyckel, "
-"anges på tilläggets sida: <a href=\"%(url)s\">Inställningar &rsaquo; Tillägg"
-" &rsaquo; %(label)s</a>."
+"anges på tilläggets sida: <a href=\"%(url)s\">Inställningar &rsaquo; Tillägg "
+"&rsaquo; %(label)s</a>."
 
 #: apps/messaging/templates/messaging/_person_newsletter.html:6
 msgid "Does not want the newsletter"
@@ -3536,8 +3559,7 @@ msgstr "Startat"
 msgid "Sent by"
 msgstr "Skickat av"
 
-#: apps/messaging/templates/messaging/batch_list.html:33
-#: templates/base.html:43
+#: apps/messaging/templates/messaging/batch_list.html:33 templates/base.html:43
 msgid "Automatic"
 msgstr "Automatiskt"
 
@@ -3638,8 +3660,7 @@ msgstr "Kontrollera mottagare"
 
 #: apps/messaging/templates/messaging/compose.html:129
 msgid "Nothing is sent until you have checked the recipients and confirmed."
-msgstr ""
-"Ingenting skickas förrän du har kontrollerat mottagarna och bekräftat."
+msgstr "Ingenting skickas förrän du har kontrollerat mottagarna och bekräftat."
 
 #: apps/messaging/templates/messaging/email_settings.html:9
 msgid ""
@@ -3653,7 +3674,8 @@ msgstr ""
 #: apps/notifications/templates/notifications/settings.html:19
 #: apps/plugins/templates/plugins/plugin_settings.html:30
 #: apps/readings/templates/readings/_round_row.html:20
-#: apps/readings/templates/readings/reading_form.html:30
+#: apps/readings/templates/readings/meter_change_form.html:32
+#: apps/readings/templates/readings/reading_form.html:51
 #: apps/readings/templates/readings/round_form.html:20
 #: apps/register/templates/register/person_form.html:38
 #: apps/register/templates/register/unit_form.html:29
@@ -3765,11 +3787,11 @@ msgstr "Du har avslutat prenumerationen"
 
 #: apps/messaging/templates/messaging/unsubscribe.html:10
 msgid ""
-"You will not get the newsletter any more. Messages about the service itself,"
-" such as disruptions, still reach you."
+"You will not get the newsletter any more. Messages about the service itself, "
+"such as disruptions, still reach you."
 msgstr ""
-"Du får inte nyhetsbrevet längre. Meddelanden om tjänsten själv, till exempel"
-" störningar, når dig fortfarande."
+"Du får inte nyhetsbrevet längre. Meddelanden om tjänsten själv, till exempel "
+"störningar, når dig fortfarande."
 
 #: apps/messaging/templates/messaging/unsubscribe.html:12
 msgid "Unsubscribe from the newsletter?"
@@ -3841,8 +3863,8 @@ msgid ""
 "%(label)s is chosen, but its account details are missing. Enter them under "
 "Settings > Add-ons > %(label)s."
 msgstr ""
-"%(label)s är valt, men kontouppgifterna saknas. Ange dem under Inställningar"
-" > Tillägg > %(label)s."
+"%(label)s är valt, men kontouppgifterna saknas. Ange dem under Inställningar "
+"> Tillägg > %(label)s."
 
 #: apps/messaging/views.py:416 apps/setup/views.py:185
 msgid "Saved the email settings."
@@ -3947,7 +3969,7 @@ msgstr "länk"
 msgid "group"
 msgstr "grupp"
 
-#: apps/notifications/models.py:29 apps/readings/models.py:112
+#: apps/notifications/models.py:29 apps/readings/models.py:132
 #: apps/register/models.py:237
 msgid "updated"
 msgstr "uppdaterad"
@@ -4091,7 +4113,7 @@ msgstr "tillägg"
 msgid "setting"
 msgstr "inställning"
 
-#: apps/plugins/models.py:38 apps/readings/models.py:202
+#: apps/plugins/models.py:38 apps/readings/models.py:227
 msgid "value"
 msgstr "värde"
 
@@ -4109,8 +4131,8 @@ msgid ""
 "and sections at once, and its data is kept for when it is turned on again."
 msgstr ""
 "Tillägg ger Metra fler funktioner. När du slår av ett tillägg försvinner "
-"dess sidor, menyval och avsnitt direkt, och dess data sparas till nästa gång"
-" det slås på."
+"dess sidor, menyval och avsnitt direkt, och dess data sparas till nästa gång "
+"det slås på."
 
 #: apps/plugins/templates/plugins/plugin_list.html:35
 #, python-format
@@ -4133,8 +4155,8 @@ msgstr "Inga tillägg är installerade."
 
 #: apps/plugins/templates/plugins/plugin_list.html:51
 msgid ""
-"This list shows the add-ons installed on this server. Installing another one"
-" is done on the server, with METRA_PLUGINS."
+"This list shows the add-ons installed on this server. Installing another one "
+"is done on the server, with METRA_PLUGINS."
 msgstr ""
 "Listan visar tilläggen som är installerade på servern. Nya tillägg "
 "installeras på servern, med METRA_PLUGINS."
@@ -4175,8 +4197,8 @@ msgid ""
 "from address is set too."
 msgstr ""
 "E-post skickas inte via %(label)s ännu. Vill du använda det för all e-post "
-"väljer du det under <a href=\"%(email_settings)s\">Inställningar &rsaquo; "
-"E-post</a>, där avsändaradressen också anges."
+"väljer du det under <a href=\"%(email_settings)s\">Inställningar &rsaquo; E-"
+"post</a>, där avsändaradressen också anges."
 
 #: apps/plugins/templates/plugins/plugin_settings.html:48
 #: apps/setup/templates/setup/messaging.html:29
@@ -4205,8 +4227,8 @@ msgstr "Dess sidor försvinner ur menyn:"
 
 #: apps/plugins/templates/plugins/plugin_turn_off.html:10
 msgid ""
-"Metra sends its email through this add-on now. Choose another way of sending"
-" under Settings > Email, or email stops."
+"Metra sends its email through this add-on now. Choose another way of sending "
+"under Settings > Email, or email stops."
 msgstr ""
 "Metra skickar sin e-post via det här tillägget nu. Välj ett annat sätt att "
 "skicka under Inställningar > E-post, annars slutar e-posten gå fram."
@@ -4282,50 +4304,62 @@ msgstr "Ett värde är sparat. Lämna fältet tomt för att behålla det."
 msgid "Saved the settings."
 msgstr "Inställningarna är sparade."
 
-#: apps/readings/admin.py:20
+#: apps/readings/admin.py:28
 msgid "Archive selected reading types"
 msgstr "Arkivera valda avläsningstyper"
 
-#: apps/readings/admin.py:24
+#: apps/readings/admin.py:32
 msgid "Archived."
 msgstr "Arkiverad."
 
-#: apps/readings/admin.py:26
+#: apps/readings/admin.py:34
 msgid "Restore selected reading types"
 msgstr "Återställ valda avläsningstyper"
 
-#: apps/readings/admin.py:30
+#: apps/readings/admin.py:38
 msgid "Restored."
 msgstr "Återställd."
 
-#: apps/readings/forms.py:40
+#: apps/readings/forms.py:42
 #: apps/readings/templates/readings/_round_results.html:9
-#: apps/readings/templates/readings/_unit_readings.html:9
-#: apps/readings/views.py:152
+#: apps/readings/templates/readings/_unit_readings.html:13
+#: apps/readings/views.py:159
 msgid "Reading"
 msgstr "Avläsning"
 
-#: apps/readings/models.py:30
+#: apps/readings/forms.py:72
+msgid "Adding a photo replaces the one already there."
+msgstr "En ny bild ersätter den som redan finns."
+
+#: apps/readings/forms.py:76
+msgid "Remove the photo"
+msgstr "Ta bort bilden"
+
+#: apps/readings/forms.py:142
+msgid "There is already a meter change on this day for this unit."
+msgstr "Enheten har redan ett mätarbyte den här dagen."
+
+#: apps/readings/models.py:34
 msgid "The kind of unit that reports this reading."
 msgstr "Vilken typ av enhet som rapporterar den här avläsningen."
 
-#: apps/readings/models.py:33
+#: apps/readings/models.py:37
 msgid "unit of measure"
 msgstr "måttenhet"
 
-#: apps/readings/models.py:33
+#: apps/readings/models.py:37
 msgid "For example m³ or kWh."
 msgstr "Till exempel m³ eller kWh."
 
-#: apps/readings/models.py:36
+#: apps/readings/models.py:40
 msgid "decimals"
 msgstr "decimaler"
 
-#: apps/readings/models.py:39
+#: apps/readings/models.py:43
 msgid "cumulative meter"
 msgstr "ackumulerande mätare"
 
-#: apps/readings/models.py:42
+#: apps/readings/models.py:46
 msgid ""
 "The value is a meter position that only grows. Usage is the value minus the "
 "previous reading."
@@ -4333,107 +4367,193 @@ msgstr ""
 "Värdet är en mätarställning som bara ökar. Förbrukningen är värdet minus "
 "föregående avläsning."
 
-#: apps/readings/models.py:51
+#: apps/readings/models.py:52
+msgid "No photo"
+msgstr "Ingen bild"
+
+#: apps/readings/models.py:53
+msgid "Members may add a photo"
+msgstr "Medlemmar kan bifoga en bild"
+
+#: apps/readings/models.py:54
+msgid "Members must add a photo"
+msgstr "Medlemmar måste bifoga en bild"
+
+#: apps/readings/models.py:57
+msgid "photo of the meter"
+msgstr "bild av mätaren"
+
+#: apps/readings/models.py:62
+msgid ""
+"Whether members reporting through their personal link add a photo of the "
+"meter. Staff can always add one."
+msgstr ""
+"Om medlemmar som rapporterar via sin personliga länk ska bifoga en bild av "
+"mätaren. Personalen kan alltid bifoga en."
+
+#: apps/readings/models.py:71
 msgid "reading types"
 msgstr "avläsningstyper"
 
-#: apps/readings/models.py:88
+#: apps/readings/models.py:108
 msgid "Not yet open"
 msgstr "Ännu inte öppen"
 
-#: apps/readings/models.py:89
+#: apps/readings/models.py:109
 msgid "Open"
 msgstr "Öppen"
 
-#: apps/readings/models.py:90
+#: apps/readings/models.py:110
 msgid "Closed"
 msgstr "Stängd"
 
-#: apps/readings/models.py:99
+#: apps/readings/models.py:119
 msgid "Shown to members, for example 2026."
 msgstr "Visas för medlemmar, till exempel 2026."
 
-#: apps/readings/models.py:101
+#: apps/readings/models.py:121
 msgid "opens"
 msgstr "öppnar"
 
-#: apps/readings/models.py:102
+#: apps/readings/models.py:122
 msgid "closes"
 msgstr "stänger"
 
-#: apps/readings/models.py:104
+#: apps/readings/models.py:124
 msgid "draft"
 msgstr "utkast"
 
-#: apps/readings/models.py:107
+#: apps/readings/models.py:127
 msgid ""
 "A draft is never open. Clear this to publish the round: it then opens and "
 "closes on its dates."
 msgstr ""
-"Ett utkast är aldrig öppet. Avmarkera för att publicera omgången: den öppnar"
-" och stänger då på sina datum."
+"Ett utkast är aldrig öppet. Avmarkera för att publicera omgången: den öppnar "
+"och stänger då på sina datum."
 
-#: apps/readings/models.py:134
+#: apps/readings/models.py:154
 msgid "The round closes before it opens."
 msgstr "Omgången stänger innan den öppnar."
 
-#: apps/readings/models.py:158
+#: apps/readings/models.py:178
 #, python-format
 msgid "Opens %(date)s"
 msgstr "Öppnar %(date)s"
 
-#: apps/readings/models.py:160
+#: apps/readings/models.py:180
 #, python-format
 msgid "Open until %(date)s"
 msgstr "Öppen till %(date)s"
 
-#: apps/readings/models.py:193
+#: apps/readings/models.py:218
 msgid "Staff"
 msgstr "Personal"
 
-#: apps/readings/models.py:194
+#: apps/readings/models.py:219
 msgid "Member"
 msgstr "Medlem"
 
-#: apps/readings/models.py:197
+#: apps/readings/models.py:222
 msgid "round"
 msgstr "omgång"
 
-#: apps/readings/models.py:208
+#: apps/readings/models.py:233 apps/readings/models.py:311
 msgid "entered by"
 msgstr "inmatad av"
 
-#: apps/readings/models.py:216
+#: apps/readings/models.py:241
 msgid "reported by"
 msgstr "rapporterad av"
 
-#: apps/readings/models.py:221
+#: apps/readings/models.py:246
 msgid "The member who reported it through a self-service link."
 msgstr "Medlemmen som rapporterade det via en självbetjäningslänk."
 
-#: apps/readings/models.py:223
+#: apps/readings/models.py:248
 msgid "submitted"
 msgstr "inlämnad"
 
-#: apps/readings/models.py:228
+#: apps/readings/models.py:251
+msgid "photo"
+msgstr "bild"
+
+#: apps/readings/models.py:256
+msgid "A photo of the meter, made smaller and without location data."
+msgstr "En bild av mätaren, förminskad och utan platsdata."
+
+#: apps/readings/models.py:261
 msgid "reading"
 msgstr "avläsning"
 
-#: apps/readings/models.py:229
+#: apps/readings/models.py:262
 msgid "readings"
 msgstr "avläsningar"
 
+#: apps/readings/models.py:290
+msgid "date"
+msgstr "datum"
+
+#: apps/readings/models.py:291
+msgid ""
+"Counts before the reading of the round that closes on or after this date."
+msgstr ""
+"Räknas före avläsningen i den omgång som stänger samma dag eller senare."
+
+#: apps/readings/models.py:294
+msgid "final reading of the old meter"
+msgstr "gamla mätarens slutställning"
+
+#: apps/readings/models.py:299
+msgid ""
+"Leave empty when the unit has no earlier reading, such as when setting up."
+msgstr ""
+"Lämna tomt när enheten saknar tidigare avläsning, till exempel när ni börjar "
+"använda Metra."
+
+#: apps/readings/models.py:302
+msgid "start reading of the new meter"
+msgstr "nya mätarens startställning"
+
+#: apps/readings/models.py:306
+msgid ""
+"Usually 0 for a new meter, or what the meter shows today when setting up."
+msgstr ""
+"Oftast 0 för en ny mätare, eller det mätaren visar i dag när ni börjar "
+"använda Metra."
+
+#: apps/readings/models.py:321
+msgid "meter change"
+msgstr "mätarbyte"
+
+#: apps/readings/models.py:322
+msgid "meter changes"
+msgstr "mätarbyten"
+
+#: apps/readings/photos.py:35
+#, python-format
+msgid "The photo is too large. The largest allowed is %(size)s."
+msgstr "Bilden är för stor. Den får vara högst %(size)s."
+
+#: apps/readings/photos.py:38
+msgid "This is not a photo we can read. Take a JPEG or PNG photo."
+msgstr "Bilden kan inte läsas. Ta en bild i JPEG- eller PNG-format."
+
+#: apps/readings/photos.py:63
+#: apps/readings/templates/readings/reading_form.html:39
+msgid "Photo of the meter"
+msgstr "Bild av mätaren"
+
 #: apps/readings/templates/readings/_round_results.html:8
-#: apps/readings/templates/readings/reading_form.html:9
-#: apps/readings/views.py:151
+#: apps/readings/templates/readings/reading_form.html:21
+#: apps/readings/views.py:158
 msgid "Previous reading"
 msgstr "Föregående avläsning"
 
 #: apps/readings/templates/readings/_round_results.html:11
-#: apps/readings/templates/readings/_unit_readings.html:11
-#: apps/readings/templates/readings/reading_form.html:12
+#: apps/readings/templates/readings/_unit_readings.html:15
+#: apps/readings/templates/readings/reading_form.html:24
 #: apps/readings/templates/readings/round_list.html:23
-#: apps/readings/views.py:157
+#: apps/readings/views.py:164
 msgid "Submitted"
 msgstr "Inlämnad"
 
@@ -4444,7 +4564,7 @@ msgstr "Inga enheter hittades."
 
 #: apps/readings/templates/readings/_round_row.html:15
 #: apps/readings/templates/readings/reading_form.html:3
-#: apps/readings/templates/readings/reading_form.html:5
+#: apps/readings/templates/readings/reading_form.html:6
 #, python-format
 msgid "Reading for %(name)s"
 msgstr "Avläsning för %(name)s"
@@ -4455,30 +4575,215 @@ msgid "Saved"
 msgstr "Sparad"
 
 #: apps/readings/templates/readings/_round_row.html:26
-#: apps/readings/templates/readings/_unit_readings.html:20
+#: apps/readings/templates/readings/_unit_readings.html:24
 msgid "Missing"
 msgstr "Saknas"
 
 #: apps/readings/templates/readings/_round_row.html:27
-#: apps/readings/templates/readings/_unit_readings.html:27
+#: apps/readings/templates/readings/_unit_readings.html:32
 msgid "Correct"
 msgstr "Korrigera"
 
 #: apps/readings/templates/readings/_round_row.html:27
-#: apps/readings/templates/readings/_unit_readings.html:27
+#: apps/readings/templates/readings/_unit_readings.html:32
 msgid "Enter"
 msgstr "Mata in"
 
-#: apps/readings/templates/readings/_unit_readings.html:8
+#: apps/readings/templates/readings/_round_row.html:32
+#: apps/readings/templates/readings/_unit_readings.html:27
+msgid "Includes a meter change"
+msgstr "Inkluderar ett mätarbyte"
+
+#: apps/readings/templates/readings/_round_row.html:39
+msgid "Photo"
+msgstr "Bild"
+
+#: apps/readings/templates/readings/_unit_readings.html:5
+msgid "Meter change"
+msgstr "Mätarbyte"
+
+#: apps/readings/templates/readings/_unit_readings.html:12
 #: apps/readings/templates/readings/round_list.html:19
 msgid "Round"
 msgstr "Omgång"
 
+#: apps/readings/templates/readings/_unit_readings.html:41
+#: apps/readings/templates/readings/round_list.html:40
+msgid "No reading rounds yet."
+msgstr "Inga avläsningsomgångar ännu."
+
+#: apps/readings/templates/readings/_unit_readings.html:44
+msgid "Meter changes"
+msgstr "Mätarbyten"
+
+#: apps/readings/templates/readings/_unit_readings.html:50
+msgid "Reading type"
+msgstr "Avläsningstyp"
+
+#: apps/readings/templates/readings/_unit_readings.html:51
+msgid "Old meter's final reading"
+msgstr "Gamla mätarens slutställning"
+
+#: apps/readings/templates/readings/_unit_readings.html:52
+msgid "New meter's start reading"
+msgstr "Nya mätarens startställning"
+
+#: apps/readings/templates/readings/_unit_readings.html:65
 #: apps/readings/templates/readings/round_detail.html:11
 #: apps/register/templates/register/person_detail.html:10
 #: apps/register/templates/register/unit_detail.html:10
 msgid "Edit"
 msgstr "Redigera"
+
+#: apps/readings/templates/readings/meter_change_delete.html:3
+#: apps/readings/templates/readings/meter_change_delete.html:5
+#, python-format
+msgid "Remove the meter change for %(name)s?"
+msgstr "Ta bort mätarbytet för %(name)s?"
+
+#: apps/readings/templates/readings/meter_change_delete.html:7
+#: apps/readings/templates/readings/reading_delete.html:7
+msgid "What happens"
+msgstr "Vad som händer"
+
+#: apps/readings/templates/readings/meter_change_delete.html:9
+msgid ""
+"The meter change is removed. Usage is again counted straight from the "
+"previous reading."
+msgstr ""
+"Mätarbytet tas bort. Förbrukningen räknas igen direkt från föregående "
+"avläsning."
+
+#: apps/readings/templates/readings/meter_change_delete.html:10
+msgid "The removed values are kept in the audit log."
+msgstr "De borttagna värdena finns kvar i granskningsloggen."
+
+#: apps/readings/templates/readings/meter_change_delete.html:12
+#: apps/readings/templates/readings/reading_delete.html:13
+msgid "Risks"
+msgstr "Risker"
+
+#: apps/readings/templates/readings/meter_change_delete.html:14
+msgid ""
+"If the meter really was replaced, the next reading will look lower than the "
+"previous one and invoicing stops for the unit until it is fixed."
+msgstr ""
+"Om mätaren verkligen byttes ser nästa avläsning lägre ut än den föregående, "
+"och faktureringen stoppar för enheten tills det är rättat."
+
+#: apps/readings/templates/readings/meter_change_delete.html:15
+msgid ""
+"Invoices already sent keep the usage they were sent with. Draft invoices "
+"change only when rebuilt."
+msgstr ""
+"Fakturor som redan skickats behåller den förbrukning de skickades med. "
+"Fakturautkast ändras först när de byggs om."
+
+#: apps/readings/templates/readings/meter_change_delete.html:16
+msgid ""
+"This cannot be undone. To get the values back, enter the meter change again."
+msgstr ""
+"Det går inte att ångra. Ange mätarbytet igen om du vill få tillbaka värdena."
+
+#: apps/readings/templates/readings/meter_change_delete.html:20
+#: apps/readings/templates/readings/meter_change_form.html:13
+msgid "Remove meter change"
+msgstr "Ta bort mätarbyte"
+
+#: apps/readings/templates/readings/meter_change_form.html:3
+#: apps/readings/templates/readings/meter_change_form.html:7
+#, python-format
+msgid "Meter change for %(name)s"
+msgstr "Mätarbyte för %(name)s"
+
+#: apps/readings/templates/readings/meter_change_form.html:11
+#: apps/readings/templates/readings/reading_form.html:10
+#: apps/register/templates/register/person_detail.html:12
+#: apps/register/templates/register/unit_detail.html:12
+msgid "More"
+msgstr "Mer"
+
+#: apps/readings/templates/readings/meter_change_form.html:19
+msgid ""
+"When a meter is replaced, enter the old meter's final reading and the new "
+"meter's start reading. The next usage is then what both meters counted. When "
+"setting up a unit whose meter is already running, leave the final reading "
+"empty and enter what the meter shows as the start reading."
+msgstr ""
+"När en mätare byts ut anger du den gamla mätarens slutställning och den nya "
+"mätarens startställning. Nästa förbrukning blir då det som båda mätarna "
+"räknat. När du lägger in en enhet vars mätare redan är igång lämnar du "
+"slutställningen tom och anger det mätaren visar som startställning."
+
+#: apps/readings/templates/readings/meter_change_form.html:21
+msgid ""
+"This unit's type has no meter reading type. An admin adds one under Settings "
+"> Reading types, with Cumulative meter ticked."
+msgstr ""
+"Enhetens typ har ingen avläsningstyp för mätare. En administratör lägger "
+"till en under Inställningar > Avläsningstyper, med Ackumulerande mätare "
+"ikryssad."
+
+#: apps/readings/templates/readings/reading_delete.html:3
+#: apps/readings/templates/readings/reading_delete.html:5
+#, python-format
+msgid "Remove the reading for %(name)s?"
+msgstr "Ta bort avläsningen för %(name)s?"
+
+#: apps/readings/templates/readings/reading_delete.html:9
+msgid ""
+"The reading is removed and the unit counts as missing a reading in this "
+"round, so it shows up in reminders and self-service again."
+msgstr ""
+"Avläsningen tas bort och enheten räknas som att den saknar avläsning i "
+"omgången, så den kommer med i påminnelser och självservice igen."
+
+#: apps/readings/templates/readings/reading_delete.html:10
+msgid "The removed value stays visible under History on the reading's page."
+msgstr "Det borttagna värdet syns kvar under Historik på avläsningens sida."
+
+#: apps/readings/templates/readings/reading_delete.html:11
+msgid ""
+"The photo of the meter is deleted with the reading and cannot be brought "
+"back."
+msgstr "Bilden av mätaren raderas med avläsningen och kan inte återställas."
+
+#: apps/readings/templates/readings/reading_delete.html:15
+msgid ""
+"The unit's next reading counts its usage from the reading before this one, "
+"so its usage may look high."
+msgstr ""
+"Enhetens nästa avläsning räknar förbrukningen från avläsningen före den här, "
+"så förbrukningen kan se hög ut."
+
+#: apps/readings/templates/readings/reading_delete.html:17
+msgid ""
+"Invoices are made from this round. Invoices already sent keep the usage they "
+"were sent with. Draft invoices change only when rebuilt, and then show the "
+"reading as missing."
+msgstr ""
+"Fakturor görs från den här omgången. Fakturor som redan skickats behåller "
+"förbrukningen de skickades med. Fakturautkast ändras först när de byggs om, "
+"och visar då att avläsningen saknas."
+
+#: apps/readings/templates/readings/reading_delete.html:20
+msgid "This cannot be undone. To get the value back, enter it again."
+msgstr ""
+"Det går inte att ångra. Vill du ha tillbaka värdet matar du in det igen."
+
+#: apps/readings/templates/readings/reading_delete.html:25
+#: apps/readings/templates/readings/reading_form.html:12
+msgid "Remove reading"
+msgstr "Ta bort avläsning"
+
+#: apps/readings/templates/readings/reading_form.html:31
+#, python-format
+msgid ""
+"Meter changed on %(date)s: the old meter ended at %(old)s, the new one "
+"started at %(new)s."
+msgstr ""
+"Mätaren byttes %(date)s: den gamla slutade på %(old)s och den nya började på "
+"%(new)s."
 
 #: apps/readings/templates/readings/round_detail.html:17
 #, python-format
@@ -4522,8 +4827,8 @@ msgid ""
 "Members can submit readings while the round is open, from the day it opens "
 "until the day it closes."
 msgstr ""
-"Medlemmar kan lämna in avläsningar medan omgången är öppen, från och med den"
-" dag den öppnar till och med den dag den stänger."
+"Medlemmar kan lämna in avläsningar medan omgången är öppen, från och med den "
+"dag den öppnar till och med den dag den stänger."
 
 #: apps/readings/templates/readings/round_list.html:3
 #: apps/readings/templates/readings/round_list.html:6
@@ -4555,57 +4860,71 @@ msgstr "Stänger"
 msgid "%(submitted)s of %(expected)s"
 msgstr "%(submitted)s av %(expected)s"
 
-#: apps/readings/templates/readings/round_list.html:40
-msgid "No reading rounds yet."
-msgstr "Inga avläsningsomgångar ännu."
-
-#: apps/readings/usage.py:55
+#: apps/readings/usage.py:109
 #, python-format
-msgid ""
-"Lower than the previous reading (%(previous)s). Was the meter replaced?"
+msgid "Lower than the previous reading (%(previous)s). Was the meter replaced?"
 msgstr "Lägre än föregående avläsning (%(previous)s). Byttes mätaren ut?"
 
-#: apps/readings/usage.py:68
+#: apps/readings/usage.py:122
 #, python-format
 msgid "Much higher than usual (about %(usual)s %(unit)s)."
 msgstr "Betydligt högre än vanligt (ungefär %(usual)s %(unit)s)."
 
-#: apps/readings/views.py:47 apps/readings/views.py:59
+#: apps/readings/usage.py:137
+#, python-format
+msgid "The meter change on %(date)s has no final reading for the old meter."
+msgstr "Mätarbytet %(date)s saknar slutställning för den gamla mätaren."
+
+#: apps/readings/usage.py:147
+msgid ""
+"Lower than the new meter's start reading or the previous reading. Check the "
+"meter change."
+msgstr ""
+"Lägre än den nya mätarens startställning eller föregående avläsning. "
+"Kontrollera mätarbytet."
+
+#: apps/readings/views.py:52 apps/readings/views.py:64
 #: apps/register/views.py:122 apps/register/views.py:154
 #: apps/register/views.py:264 apps/register/views.py:302
 #, python-format
 msgid "Saved %(name)s."
 msgstr "%(name)s har sparats."
 
-#: apps/readings/views.py:154
+#: apps/readings/views.py:161
 msgid "Unit of measure"
 msgstr "Måttenhet"
 
-#: apps/readings/views.py:155
+#: apps/readings/views.py:162
 msgid "Source"
 msgstr "Källa"
 
-#: apps/readings/views.py:156
+#: apps/readings/views.py:163
 msgid "Entered by"
 msgstr "Inmatad av"
 
-#: apps/readings/views.py:159
+#: apps/readings/views.py:166
 msgid "Warnings"
 msgstr "Varningar"
 
-#: apps/readings/views.py:227
+#: apps/readings/views.py:240
 #, python-format
 msgid "Saved the reading for %(name)s."
 msgstr "Avläsningen för %(name)s har sparats."
 
-#: apps/readings/views.py
+#: apps/readings/views.py:327
 #, python-format
 msgid "Removed the reading for %(name)s."
 msgstr "Avläsningen för %(name)s har tagits bort."
 
-#: apps/readings/templates/readings/reading_form.html
-msgid "Remove reading"
-msgstr "Ta bort avläsning"
+#: apps/readings/views.py:361
+#, python-format
+msgid "Saved the meter change for %(name)s."
+msgstr "Mätarbytet för %(name)s har sparats."
+
+#: apps/readings/views.py:382
+#, python-format
+msgid "Removed the meter change for %(name)s."
+msgstr "Mätarbytet för %(name)s har tagits bort."
 
 #: apps/register/admin.py:46
 msgid "Public page and contact details"
@@ -4642,7 +4961,7 @@ msgstr "Filen behöver en rubrikrad och minst en rad med data."
 msgid "The file has more than %(max)s rows."
 msgstr "Filen har fler än %(max)s rader."
 
-#: apps/register/csv_io.py:94 apps/register/models.py:368
+#: apps/register/csv_io.py:94 apps/register/models.py:387
 #: apps/register/templates/register/import_preview.html:38
 msgid "Contact"
 msgstr "Kontakt"
@@ -4724,7 +5043,7 @@ msgid "End date"
 msgstr "Slutdatum"
 
 #: apps/register/csv_io.py:476 apps/register/csv_io.py:529
-#: apps/register/templates/register/person_detail.html:27
+#: apps/register/templates/register/person_detail.html:37
 #: apps/register/templates/register/unit_detail.html:30
 msgid "Notes"
 msgstr "Anteckningar"
@@ -4753,7 +5072,7 @@ msgid "Last name"
 msgstr "Efternamn"
 
 #: apps/register/csv_io.py:523
-#: apps/register/templates/register/person_detail.html:23
+#: apps/register/templates/register/person_detail.html:33
 msgid "Preferred channel"
 msgstr "Önskad kanal"
 
@@ -4839,8 +5158,7 @@ msgstr "Roll för kontakter som saknar roll"
 #, python-format
 msgid "Nothing was imported: a snapshot could not be taken first (%(error)s)."
 msgstr ""
-"Inget importerades: det gick inte att först ta en säkerhetskopia "
-"(%(error)s)."
+"Inget importerades: det gick inte att först ta en säkerhetskopia (%(error)s)."
 
 #: apps/register/import_views.py:169
 #, python-format
@@ -4919,10 +5237,8 @@ msgid "show the public page"
 msgstr "visa den offentliga sidan"
 
 #: apps/register/models.py:70
-msgid ""
-"A page at the site's address with the details below, for anyone to see."
-msgstr ""
-"En sida på webbplatsens adress med uppgifterna nedan, som alla kan se."
+msgid "A page at the site's address with the details below, for anyone to see."
+msgstr "En sida på webbplatsens adress med uppgifterna nedan, som alla kan se."
 
 #: apps/register/models.py:73
 msgid "public name"
@@ -4978,7 +5294,7 @@ msgid "tag"
 msgstr "tagg"
 
 #: apps/register/models.py:120 apps/register/models.py:287
-#: apps/register/models.py:341
+#: apps/register/models.py:360
 msgid "tags"
 msgstr "taggar"
 
@@ -5048,7 +5364,7 @@ msgid "custom field"
 msgstr "eget fält"
 
 #: apps/register/models.py:193 apps/register/models.py:286
-#: apps/register/models.py:340
+#: apps/register/models.py:359
 msgid "custom fields"
 msgstr "egna fält"
 
@@ -5084,7 +5400,7 @@ msgstr "efternamn"
 msgid "preferred channel"
 msgstr "önskad kanal"
 
-#: apps/register/models.py:285 apps/register/models.py:339
+#: apps/register/models.py:285 apps/register/models.py:358
 msgid "notes"
 msgstr "anteckningar"
 
@@ -5100,44 +5416,44 @@ msgstr "orsak till studs"
 msgid "people"
 msgstr "personer"
 
-#: apps/register/models.py:327
+#: apps/register/models.py:346
 #: apps/register/templates/register/_show_select.html:5
 msgid "Active"
 msgstr "Aktiv"
 
-#: apps/register/models.py:328
+#: apps/register/models.py:347
 msgid "Inactive"
 msgstr "Inaktiv"
 
-#: apps/register/models.py:337
+#: apps/register/models.py:356
 msgid "start date"
 msgstr "startdatum"
 
-#: apps/register/models.py:338
+#: apps/register/models.py:357
 msgid "end date"
 msgstr "slutdatum"
 
-#: apps/register/models.py:343 apps/register/models.py:381
+#: apps/register/models.py:362 apps/register/models.py:400
 msgid "contacts"
 msgstr "kontakter"
 
-#: apps/register/models.py:349
+#: apps/register/models.py:368
 msgid "units"
 msgstr "enheter"
 
-#: apps/register/models.py:359
+#: apps/register/models.py:378
 msgid "The end date is before the start date."
 msgstr "Slutdatumet är före startdatumet."
 
-#: apps/register/models.py:366
+#: apps/register/models.py:385
 msgid "Owner"
 msgstr "Ägare"
 
-#: apps/register/models.py:367
+#: apps/register/models.py:386
 msgid "Billing contact"
 msgstr "Faktureringskontakt"
 
-#: apps/register/models.py:380
+#: apps/register/models.py:399
 msgid "contact"
 msgstr "kontakt"
 
@@ -5288,8 +5604,8 @@ msgstr[1] "%(count)s rader har fel"
 
 #: apps/register/templates/register/import_preview.html:15
 msgid ""
-"Nothing is imported while any row has errors. Correct the file and upload it"
-" again, or choose other columns."
+"Nothing is imported while any row has errors. Correct the file and upload it "
+"again, or choose other columns."
 msgstr ""
 "Ingenting importeras så länge någon rad har fel. Korrigera filen och ladda "
 "upp den igen, eller välj andra kolumner."
@@ -5357,28 +5673,76 @@ msgstr "Exempel för vattenandelslagets uppsättning:"
 
 #: apps/register/templates/register/import_upload.html:25
 msgid ""
-"There are no unit types yet. An administrator must create one under Settings"
-" first."
+"There are no unit types yet. An administrator must create one under Settings "
+"first."
 msgstr ""
-"Det finns inga enhetstyper ännu. En administratör måste först skapa en under"
-" Inställningar."
+"Det finns inga enhetstyper ännu. En administratör måste först skapa en under "
+"Inställningar."
 
-#: apps/register/templates/register/person_detail.html:13
-#: apps/register/templates/register/unit_detail.html:16
-msgid "Restore"
-msgstr "Återställ"
+#: apps/register/templates/register/person_delete.html:3
+#: apps/register/templates/register/person_delete.html:23
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "Radera %(name)s?"
 
-#: apps/register/templates/register/person_detail.html:13
+#: apps/register/templates/register/person_delete.html:7
+#, python-format
+msgid "%(name)s cannot be deleted"
+msgstr "%(name)s kan inte raderas"
+
+#: apps/register/templates/register/person_delete.html:8
+msgid ""
+"Only someone entered by mistake can be deleted. This person already has "
+"history in Metra:"
+msgstr ""
+"Bara den som lagts in av misstag kan raderas. Den här personen har redan "
+"historik i Metra:"
+
+#: apps/register/templates/register/person_delete.html:12
+msgid ""
+"Archive the person instead: they leave the lists and mailings, and invoices "
+"and other records keep their name."
+msgstr ""
+"Arkivera personen i stället: hen försvinner ur listorna och utskicken, och "
+"fakturor och andra uppgifter behåller hens namn."
+
+#: apps/register/templates/register/person_delete.html:17
+#: apps/register/templates/register/person_detail.html:17
 #: apps/register/templates/register/unit_detail.html:16
 msgid "Archive"
 msgstr "Arkivera"
 
-#: apps/register/templates/register/person_detail.html:21
+#: apps/register/templates/register/person_delete.html:25
+msgid ""
+"The person and their details are removed from the register. This cannot be "
+"undone."
+msgstr ""
+"Personen och hens uppgifter tas bort ur registret. Det går inte att ångra."
+
+#: apps/register/templates/register/person_delete.html:27
+msgid "They are removed as a contact of:"
+msgstr "Hen tas bort som kontakt för:"
+
+#: apps/register/templates/register/person_delete.html:30
+msgid "The history keeps a record that the person was deleted."
+msgstr "Historiken sparar en uppgift om att personen raderades."
+
+#: apps/register/templates/register/person_delete.html:34
+#, python-format
+msgid "Delete %(name)s"
+msgstr "Radera %(name)s"
+
+#: apps/register/templates/register/person_detail.html:17
+#: apps/register/templates/register/unit_detail.html:16
+msgid "Restore"
+msgstr "Återställ"
+
+#: apps/register/templates/register/person_detail.html:31
 #, python-format
 msgid "Bounced %(date)s"
 msgstr "Studsade %(date)s"
 
-#: apps/register/templates/register/person_detail.html:21
+#: apps/register/templates/register/person_detail.html:31
 msgid ""
 "Email to this address could not be delivered. Check the address with the "
 "person and correct it."
@@ -5386,7 +5750,7 @@ msgstr ""
 "E-post till den här adressen kunde inte levereras. Kontrollera adressen med "
 "personen och rätta den."
 
-#: apps/register/templates/register/person_detail.html:41
+#: apps/register/templates/register/person_detail.html:51
 msgid "Not linked to any unit."
 msgstr "Inte kopplad till någon enhet."
 
@@ -5414,10 +5778,6 @@ msgstr "Lägg till person"
 #: apps/register/templates/register/unit_list.html:36
 msgid "All tags"
 msgstr "Alla taggar"
-
-#: apps/register/templates/register/unit_detail.html:12
-msgid "More"
-msgstr "Mer"
 
 #: apps/register/templates/register/unit_detail.html:40
 msgid "Add contact"
@@ -5513,15 +5873,26 @@ msgstr "%(name)s har tagits bort."
 msgid "Member self-service"
 msgstr "Medlemmars självbetjäning"
 
-#: apps/selfservice/forms.py:33
+#: apps/selfservice/forms.py:9
+msgid "Add a photo of the meter with the reading."
+msgstr "Bifoga en bild av mätaren med avläsningen."
+
+#: apps/selfservice/forms.py:29
+msgid "Take a photo where the numbers can be read."
+msgstr "Ta en bild där siffrorna syns tydligt."
+
+#: apps/selfservice/forms.py:31
+msgid "You have sent a photo. Add a new one only to replace it."
+msgstr "Du har skickat en bild. Lägg till en ny bara om du vill byta ut den."
+
+#: apps/selfservice/forms.py:64
 msgid "We send you messages by email, so it cannot be empty."
 msgstr ""
 "Vi skickar meddelanden till dig via e-post, så fältet kan inte vara tomt."
 
-#: apps/selfservice/forms.py:35
+#: apps/selfservice/forms.py:66
 msgid "We send you messages by SMS, so it cannot be empty."
-msgstr ""
-"Vi skickar meddelanden till dig via sms, så fältet kan inte vara tomt."
+msgstr "Vi skickar meddelanden till dig via sms, så fältet kan inte vara tomt."
 
 #: apps/selfservice/models.py:74
 msgid "expires"
@@ -5543,23 +5914,23 @@ msgstr "självbetjäningslänk"
 msgid "self-service links"
 msgstr "självbetjäningslänkar"
 
-#: apps/selfservice/public.py:179
+#: apps/selfservice/public.py:187
 msgid "Thank you. Your reading is saved."
 msgstr "Tack! Din avläsning är sparad."
 
-#: apps/selfservice/public.py:187
+#: apps/selfservice/public.py:195
 msgid "Thank you. You will get the newsletter."
 msgstr "Tack! Du får nyhetsbrevet."
 
-#: apps/selfservice/public.py:189
+#: apps/selfservice/public.py:197
 msgid "You will not get the newsletter."
 msgstr "Du får inte nyhetsbrevet."
 
-#: apps/selfservice/public.py:196
+#: apps/selfservice/public.py:204
 msgid "Thank you. Your contact details are updated."
 msgstr "Tack! Dina kontaktuppgifter är uppdaterade."
 
-#: apps/selfservice/public.py:198
+#: apps/selfservice/public.py:206
 msgid "Nothing was changed."
 msgstr "Inget ändrades."
 
@@ -5619,51 +5990,60 @@ msgstr ""
 msgid "Enter the number on the meter by %(closes)s."
 msgstr "Läs av mätarställningen och mata in den senast %(closes)s."
 
-#: apps/selfservice/templates/selfservice/member.html:24
+#: apps/selfservice/templates/selfservice/member.html:19
+#: apps/selfservice/templates/selfservice/member.html:30
+msgid "Your photo of the meter"
+msgstr "Din bild av mätaren"
+
+#: apps/selfservice/templates/selfservice/member.html:19
+#: apps/selfservice/templates/selfservice/member.html:30
+msgid "The photo you sent"
+msgstr "Bilden du skickade"
+
+#: apps/selfservice/templates/selfservice/member.html:25
 msgid "Change reading"
 msgstr "Ändra avläsning"
 
-#: apps/selfservice/templates/selfservice/member.html:24
+#: apps/selfservice/templates/selfservice/member.html:25
 msgid "Save reading"
 msgstr "Spara avläsning"
 
-#: apps/selfservice/templates/selfservice/member.html:27
+#: apps/selfservice/templates/selfservice/member.html:28
 #, python-format
 msgid "The reading %(value)s was registered on %(date)s."
 msgstr "Avläsningen %(value)s registrerades %(date)s."
 
-#: apps/selfservice/templates/selfservice/member.html:28
+#: apps/selfservice/templates/selfservice/member.html:29
 msgid "The reading round is closed, so it can no longer be changed here."
 msgstr "Avläsningsomgången är stängd, så den kan inte längre ändras här."
 
-#: apps/selfservice/templates/selfservice/member.html:30
+#: apps/selfservice/templates/selfservice/member.html:32
 msgid "The reading round is not open, so no reading can be entered here."
 msgstr ""
-"Avläsningsomgången är inte öppen, så du kan inte mata in någon avläsning "
-"här."
+"Avläsningsomgången är inte öppen, så du kan inte mata in någon avläsning här."
 
-#: apps/selfservice/templates/selfservice/member.html:36
+#: apps/selfservice/templates/selfservice/member.html:38
 msgid "Your contact details"
 msgstr "Dina kontaktuppgifter"
 
-#: apps/selfservice/templates/selfservice/member.html:37
+#: apps/selfservice/templates/selfservice/member.html:39
 msgid "Correct anything that is wrong or missing and save."
 msgstr "Rätta det som är fel eller saknas och spara."
 
-#: apps/selfservice/templates/selfservice/member.html:43
+#: apps/selfservice/templates/selfservice/member.html:45
 msgid "Save contact details"
 msgstr "Spara kontaktuppgifter"
 
-#: apps/selfservice/templates/selfservice/member.html:49
+#: apps/selfservice/templates/selfservice/member.html:51
 msgid "Your invoices"
 msgstr "Dina fakturor"
 
-#: apps/selfservice/templates/selfservice/member.html:54
+#: apps/selfservice/templates/selfservice/member.html:56
 #, python-format
 msgid "due %(date)s"
 msgstr "förfaller %(date)s"
 
-#: apps/selfservice/templates/selfservice/member.html:63
+#: apps/selfservice/templates/selfservice/member.html:65
 msgid ""
 "We sometimes send a newsletter by email about what is going on. Messages "
 "about the service itself, such as disruptions, reach you either way."
@@ -5671,42 +6051,42 @@ msgstr ""
 "Vi skickar ibland ett nyhetsbrev via e-post om vad som händer. Meddelanden "
 "om tjänsten själv, till exempel störningar, når dig ändå."
 
-#: apps/selfservice/templates/selfservice/member.html:68
+#: apps/selfservice/templates/selfservice/member.html:70
 msgid "Do you want the newsletter?"
 msgstr "Vill du ha nyhetsbrevet?"
 
-#: apps/selfservice/templates/selfservice/member.html:70
+#: apps/selfservice/templates/selfservice/member.html:72
 msgid "Yes, send me the newsletter by email"
 msgstr "Ja, skicka nyhetsbrevet till mig via e-post"
 
-#: apps/selfservice/templates/selfservice/member.html:71
+#: apps/selfservice/templates/selfservice/member.html:73
 msgid "No, thank you"
 msgstr "Nej tack"
 
-#: apps/selfservice/templates/selfservice/member.html:74
+#: apps/selfservice/templates/selfservice/member.html:76
 msgid "Add your email address above to get it."
 msgstr "Lägg till din e-postadress ovan för att få det."
 
-#: apps/selfservice/templates/selfservice/member.html:75
+#: apps/selfservice/templates/selfservice/member.html:77
 msgid "Save my choice"
 msgstr "Spara mitt val"
 
-#: apps/selfservice/templates/selfservice/member.html:81
+#: apps/selfservice/templates/selfservice/member.html:83
 msgid "Others in your household"
 msgstr "Andra i ditt hushåll"
 
-#: apps/selfservice/templates/selfservice/member.html:87
+#: apps/selfservice/templates/selfservice/member.html:89
 msgid "To change their details, use their own link or contact us."
 msgstr ""
 "För att ändra deras uppgifter använder du deras egen länk eller kontaktar "
 "oss."
 
-#: apps/selfservice/templates/selfservice/member.html:95
+#: apps/selfservice/templates/selfservice/member.html:97
 #, python-format
 msgid "Contact %(name)s"
 msgstr "Kontakta %(name)s"
 
-#: apps/selfservice/templates/selfservice/member.html:100
+#: apps/selfservice/templates/selfservice/member.html:102
 msgid "This page is personal. Do not share the link."
 msgstr "Den här sidan är personlig. Dela inte länken."
 
@@ -5753,11 +6133,11 @@ msgstr "Kontrollera dina kontaktuppgifter"
 #: apps/selfservice/templates/selfservice/print.html:61
 #, python-format
 msgid ""
-"Please read the meter at %(unit)s and report the number by %(date)s. You can"
-" also check that we have your correct contact details."
+"Please read the meter at %(unit)s and report the number by %(date)s. You can "
+"also check that we have your correct contact details."
 msgstr ""
-"Läs av mätaren vid %(unit)s och rapportera siffrorna senast %(date)s. Du kan"
-" också kontrollera att vi har rätt kontaktuppgifter till dig."
+"Läs av mätaren vid %(unit)s och rapportera siffrorna senast %(date)s. Du kan "
+"också kontrollera att vi har rätt kontaktuppgifter till dig."
 
 #: apps/selfservice/templates/selfservice/print.html:63
 #, python-format
@@ -5837,8 +6217,7 @@ msgstr "En lista med QR-koder"
 msgid ""
 "The links are shown only once, on the page that opens. Print it straight "
 "away."
-msgstr ""
-"Länkarna visas bara en gång, på sidan som öppnas. Skriv ut den direkt."
+msgstr "Länkarna visas bara en gång, på sidan som öppnas. Skriv ut den direkt."
 
 #: apps/selfservice/templates/selfservice/round_links.html:29
 msgid "Make links and print"
@@ -5880,11 +6259,9 @@ msgstr "Vänta en stund"
 
 #: apps/selfservice/templates/selfservice/too_many.html:6
 msgid ""
-"There have been too many attempts from your connection. Try again in an "
-"hour."
+"There have been too many attempts from your connection. Try again in an hour."
 msgstr ""
-"Det har gjorts för många försök från din anslutning. Försök igen om en "
-"timme."
+"Det har gjorts för många försök från din anslutning. Försök igen om en timme."
 
 #: apps/selfservice/templates/selfservice/unavailable.html:6
 msgid ""
@@ -6008,6 +6385,81 @@ msgstr "installation"
 msgid "Can run the setup wizard"
 msgstr "Kan köra installationsguiden"
 
+#: apps/setup/setup_template.py:49
+#, python-format
+msgid "%(key)s must be a list."
+msgstr "%(key)s måste vara en lista."
+
+#: apps/setup/setup_template.py:62
+msgid "A setup template is a JSON object."
+msgstr "En mall är ett JSON-objekt."
+
+#: apps/setup/setup_template.py:65
+#, python-format
+msgid "This Metra reads setup templates of version %(version)s."
+msgstr "Den här Metra läser mallar av version %(version)s."
+
+#: apps/setup/setup_template.py:73
+msgid "Every unit type needs a name."
+msgstr "Varje enhetstyp behöver ett namn."
+
+#: apps/setup/setup_template.py:76
+#, python-format
+msgid "The unit type %(name)s is there twice."
+msgstr "Enhetstypen %(name)s finns två gånger."
+
+#: apps/setup/setup_template.py:90
+#, python-format
+msgid "%(what)s: there is no unit type %(name)s in the template."
+msgstr "%(what)s: mallen har ingen enhetstyp %(name)s."
+
+#: apps/setup/setup_template.py:99
+msgid "Every field needs a label."
+msgstr "Varje fält behöver en rubrik."
+
+#: apps/setup/setup_template.py:106
+#, python-format
+msgid "%(label)s: unknown field type."
+msgstr "%(label)s: okänd fälttyp."
+
+#: apps/setup/setup_template.py:110
+#, python-format
+msgid "%(label)s: a choice field needs options."
+msgstr "%(label)s: ett valfält behöver alternativ."
+
+#: apps/setup/setup_template.py:115
+#, python-format
+msgid "%(label)s: two fields have the key %(key)s."
+msgstr "%(label)s: två fält har nyckeln %(key)s."
+
+#: apps/setup/setup_template.py:133
+msgid "Every reading type needs a name."
+msgstr "Varje avläsningstyp behöver ett namn."
+
+#: apps/setup/setup_template.py:143
+#, python-format
+msgid "%(name)s: decimals must be 0 to 3."
+msgstr "%(name)s: decimalerna måste vara 0–3."
+
+#: apps/setup/setup_template.py:166
+msgid "Every fee plan needs a name."
+msgstr "Varje avgiftsplan behöver ett namn."
+
+#: apps/setup/setup_template.py:179
+#, python-format
+msgid "%(name)s: every line needs a text and a kind."
+msgstr "%(name)s: varje rad behöver en text och ett slag."
+
+#: apps/setup/setup_template.py:185
+#, python-format
+msgid "%(name)s: %(line)s has no valid price."
+msgstr "%(name)s: %(line)s har inget giltigt pris."
+
+#: apps/setup/setup_template.py:192
+#, python-format
+msgid "%(name)s: %(line)s needs one of the template's reading types."
+msgstr "%(name)s: %(line)s behöver en av mallens avläsningstyper."
+
 #: apps/setup/templates/setup/_form.html:7
 msgid "Save and continue"
 msgstr "Spara och fortsätt"
@@ -6053,8 +6505,8 @@ msgid ""
 "links."
 msgstr ""
 "Bjud in dem som arbetar i Metra. Var och en får ett e-postmeddelande med en "
-"länk för att välja lösenord. Medlemmar behöver inga konton, de använder sina"
-" personliga länkar."
+"länk för att välja lösenord. Medlemmar behöver inga konton, de använder sina "
+"personliga länkar."
 
 #: apps/setup/templates/setup/board.html:6
 msgid "Accounts"
@@ -6166,8 +6618,8 @@ msgstr ""
 #: apps/setup/templates/setup/organisation.html:4
 msgid ""
 "Who runs this installation. The contact details appear on the public page, "
-"on members' pages and in letters, so use the organisation's own details, not"
-" a person's."
+"on members' pages and in letters, so use the organisation's own details, not "
+"a person's."
 msgstr ""
 "Vem som driver den här installationen. Kontaktuppgifterna visas på den "
 "offentliga sidan, på medlemmarnas sidor och i brev, så använd "
@@ -6178,9 +6630,9 @@ msgid ""
 "A unit is what you keep a record of: a household, a property, a boat berth "
 "or a member. Each unit type has its own fields; people can have fields too."
 msgstr ""
-"En enhet är det ni för register över: ett hushåll, en fastighet, en båtplats"
-" eller en medlem. Varje enhetstyp har sina egna fält, och personer kan också"
-" ha fält."
+"En enhet är det ni för register över: ett hushåll, en fastighet, en båtplats "
+"eller en medlem. Varje enhetstyp har sina egna fält, och personer kan också "
+"ha fält."
 
 #: apps/setup/templates/setup/types.html:8
 msgid "Start from an example"
@@ -6189,12 +6641,12 @@ msgstr "Börja från ett exempel"
 #: apps/setup/templates/setup/types.html:9
 msgid ""
 "A water association: households with property ID, meter number, year "
-"connected, connection and number of residents, and a water meter read once a"
-" year. You can change or remove any of it afterwards."
+"connected, connection and number of residents, and a water meter read once a "
+"year. You can change or remove any of it afterwards."
 msgstr ""
 "Ett vattenandelslag: hushåll med fastighetsbeteckning, mätarnummer, "
-"anslutningsår, anslutning och antal boende, och en vattenmätare som läses av"
-" en gång per år. Allt går att ändra eller ta bort efteråt."
+"anslutningsår, anslutning och antal boende, och en vattenmätare som läses av "
+"en gång per år. Allt går att ändra eller ta bort efteråt."
 
 #: apps/setup/templates/setup/types.html:10
 msgid "Add the water association example"
@@ -6270,15 +6722,15 @@ msgstr "Inbjudan kunde inte skickas: %(error)s"
 msgid "Setup is done. You can run it again from Settings."
 msgstr "Inställningen är klar. Du kan köra den igen från Inställningar."
 
-#: config/settings.py:195
+#: config/settings.py:203
 msgid "Swedish"
 msgstr "Svenska"
 
-#: config/settings.py:196
+#: config/settings.py:204
 msgid "English"
 msgstr "Engelska"
 
-#: config/settings.py:197
+#: config/settings.py:205
 msgid "Finnish (machine translated)"
 msgstr "Finska (maskinöversatt)"
 
@@ -6308,8 +6760,8 @@ msgstr "Byt"
 
 #: templates/_machine_translation_notice.html:2
 msgid ""
-"This translation was generated automatically and has not been reviewed. Some"
-" wording may be wrong."
+"This translation was generated automatically and has not been reviewed. Some "
+"wording may be wrong."
 msgstr ""
 "Den här översättningen är gjord automatiskt och har inte granskats. En del "
 "formuleringar kan vara fel."
@@ -6407,7 +6859,8 @@ msgstr ""
 #~ msgid ""
 #~ "Hello %(name)s,\n"
 #~ "\n"
-#~ "%(inviter)s has made you an account for %(organisation)s in Metra. Your username is %(username)s.\n"
+#~ "%(inviter)s has made you an account for %(organisation)s in Metra. Your "
+#~ "username is %(username)s.\n"
 #~ "\n"
 #~ "Choose your password here:\n"
 #~ "%(link)s\n"
@@ -6416,7 +6869,8 @@ msgstr ""
 #~ msgstr ""
 #~ "Hej %(name)s,\n"
 #~ "\n"
-#~ "%(inviter)s har skapat ett konto åt dig för %(organisation)s i Metra. Ditt användarnamn är %(username)s.\n"
+#~ "%(inviter)s har skapat ett konto åt dig för %(organisation)s i Metra. "
+#~ "Ditt användarnamn är %(username)s.\n"
 #~ "\n"
 #~ "Välj ditt lösenord här:\n"
 #~ "%(link)s\n"
@@ -6454,8 +6908,9 @@ msgstr ""
 #~ msgstr "Sms-inställningar beskrivs i INSTALL.md, under Email and SMS."
 
 #~ msgid ""
-#~ "Email and SMS are set by whoever installed Metra, in the server's settings "
-#~ "file (.env). Here you can see what is set up and send yourself a test."
+#~ "Email and SMS are set by whoever installed Metra, in the server's "
+#~ "settings file (.env). Here you can see what is set up and send yourself a "
+#~ "test."
 #~ msgstr ""
 #~ "E-post och sms ställs in av den som installerade Metra, i serverns "
 #~ "inställningsfil (.env). Här ser du vad som är inställt och kan skicka ett "
@@ -6464,9 +6919,6 @@ msgstr ""
 #, python-format
 #~ msgid "Sent from %(sender)s"
 #~ msgstr "Skickas från %(sender)s"
-
-#~ msgid "Snapshots of the register, here and offsite."
-#~ msgstr "Säkerhetskopior av registret, här och externt."
 
 #~ msgid "Snapshots and backups"
 #~ msgstr "Säkerhetskopior"
@@ -6492,7 +6944,8 @@ msgstr ""
 
 #~ msgid "The last successful backup is more than a day and a half old."
 #~ msgstr ""
-#~ "Den senaste lyckade säkerhetskopian är mer än ett och ett halvt dygn gammal."
+#~ "Den senaste lyckade säkerhetskopian är mer än ett och ett halvt dygn "
+#~ "gammal."
 
 #~ msgid "To restore a snapshot, see INSTALL.md, Backup and restore."
 #~ msgstr ""
@@ -6513,238 +6966,3 @@ msgstr ""
 #, fuzzy, python-format
 #~ msgid "Add: %(type)s"
 #~ msgstr "Alla typer"
-
-#: apps/accounts/admin.py apps/accounts/forms.py
-msgid "Email them the invitation"
-msgstr "Skicka inbjudan till hen per e-post"
-
-#: apps/accounts/admin.py apps/accounts/forms.py
-msgid "A link where they choose their own password. Untick to get the link on the next page and send it yourself."
-msgstr "En länk där hen väljer sitt eget lösenord. Ta bort bocken för att få länken på nästa sida och skicka den själv."
-
-#: apps/accounts/admin.py apps/accounts/forms.py
-#, python-format
-msgid "No email was sent. Send %(email)s this link yourself; it works for a few days and only once: %(link)s"
-msgstr "Inget e-postmeddelande skickades. Skicka själv den här länken till %(email)s; den fungerar i några dagar och bara en gång: %(link)s"
-
-msgid "%(key)s must be a list."
-msgstr "%(key)s måste vara en lista."
-
-msgid "A setup template is a JSON object."
-msgstr "En mall är ett JSON-objekt."
-
-msgid "This Metra reads setup templates of version %(version)s."
-msgstr "Den här Metra läser mallar av version %(version)s."
-
-msgid "Every unit type needs a name."
-msgstr "Varje enhetstyp behöver ett namn."
-
-msgid "The unit type %(name)s is there twice."
-msgstr "Enhetstypen %(name)s finns två gånger."
-
-msgid "%(what)s: there is no unit type %(name)s in the template."
-msgstr "%(what)s: mallen har ingen enhetstyp %(name)s."
-
-msgid "Every field needs a label."
-msgstr "Varje fält behöver en rubrik."
-
-msgid "%(label)s: unknown field type."
-msgstr "%(label)s: okänd fälttyp."
-
-msgid "%(label)s: a choice field needs options."
-msgstr "%(label)s: ett valfält behöver alternativ."
-
-msgid "%(label)s: two fields have the key %(key)s."
-msgstr "%(label)s: två fält har nyckeln %(key)s."
-
-msgid "Every reading type needs a name."
-msgstr "Varje avläsningstyp behöver ett namn."
-
-msgid "%(name)s: decimals must be 0 to 3."
-msgstr "%(name)s: decimalerna måste vara 0–3."
-
-msgid "Every fee plan needs a name."
-msgstr "Varje avgiftsplan behöver ett namn."
-
-msgid "%(name)s: every line needs a text and a kind."
-msgstr "%(name)s: varje rad behöver en text och ett slag."
-
-msgid "%(name)s: %(line)s has no valid price."
-msgstr "%(name)s: %(line)s har inget giltigt pris."
-
-msgid "%(name)s: %(line)s needs one of the template's reading types."
-msgstr "%(name)s: %(line)s behöver en av mallens avläsningstyper."
-
-msgid "Remove the reading for %(name)s?"
-msgstr "Ta bort avläsningen för %(name)s?"
-
-msgid "What happens"
-msgstr "Vad som händer"
-
-msgid "The reading is removed and the unit counts as missing a reading in this round, so it shows up in reminders and self-service again."
-msgstr "Avläsningen tas bort och enheten räknas som att den saknar avläsning i omgången, så den kommer med i påminnelser och självservice igen."
-
-msgid "The removed value stays visible under History on the reading's page."
-msgstr "Det borttagna värdet syns kvar under Historik på avläsningens sida."
-
-msgid "Risks"
-msgstr "Risker"
-
-msgid "The unit's next reading counts its usage from the reading before this one, so its usage may look high."
-msgstr "Enhetens nästa avläsning räknar förbrukningen från avläsningen före den här, så förbrukningen kan se hög ut."
-
-msgid "Invoices are made from this round. Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt, and then show the reading as missing."
-msgstr "Fakturor görs från den här omgången. Fakturor som redan skickats behåller förbrukningen de skickades med. Fakturautkast ändras först när de byggs om, och visar då att avläsningen saknas."
-
-msgid "This cannot be undone. To get the value back, enter it again."
-msgstr "Det går inte att ångra. Vill du ha tillbaka värdet matar du in det igen."
-
-msgid "Delete %(name)s?"
-msgstr "Radera %(name)s?"
-
-msgid "%(name)s cannot be deleted"
-msgstr "%(name)s kan inte raderas"
-
-msgid "Only someone entered by mistake can be deleted. This person already has history in Metra:"
-msgstr "Bara den som lagts in av misstag kan raderas. Den här personen har redan historik i Metra:"
-
-msgid "Archive the person instead: they leave the lists and mailings, and invoices and other records keep their name."
-msgstr "Arkivera personen i stället: hen försvinner ur listorna och utskicken, och fakturor och andra uppgifter behåller hens namn."
-
-msgid "The person and their details are removed from the register. This cannot be undone."
-msgstr "Personen och hens uppgifter tas bort ur registret. Det går inte att ångra."
-
-msgid "They are removed as a contact of:"
-msgstr "Hen tas bort som kontakt för:"
-
-msgid "The history keeps a record that the person was deleted."
-msgstr "Historiken sparar en uppgift om att personen raderades."
-
-msgid "Delete %(name)s"
-msgstr "Radera %(name)s"
-
-#: apps/readings
-msgid "meter change"
-msgstr "mätarbyte"
-
-#: apps/readings
-msgid "meter changes"
-msgstr "mätarbyten"
-
-#: apps/readings
-msgid "date"
-msgstr "datum"
-
-#: apps/readings
-msgid "final reading of the old meter"
-msgstr "gamla mätarens slutställning"
-
-#: apps/readings
-msgid "start reading of the new meter"
-msgstr "nya mätarens startställning"
-
-#: apps/readings
-msgid "Counts before the reading of the round that closes on or after this date."
-msgstr "Räknas före avläsningen i den omgång som stänger samma dag eller senare."
-
-#: apps/readings
-msgid "Leave empty when the unit has no earlier reading, such as when setting up."
-msgstr "Lämna tomt när enheten saknar tidigare avläsning, till exempel när ni börjar använda Metra."
-
-#: apps/readings
-msgid "Usually 0 for a new meter, or what the meter shows today when setting up."
-msgstr "Oftast 0 för en ny mätare, eller det mätaren visar i dag när ni börjar använda Metra."
-
-#: apps/readings
-msgid "There is already a meter change on this day for this unit."
-msgstr "Enheten har redan ett mätarbyte den här dagen."
-
-#: apps/readings
-#, python-format
-msgid "The meter change on %(date)s has no final reading for the old meter."
-msgstr "Mätarbytet %(date)s saknar slutställning för den gamla mätaren."
-
-#: apps/readings
-msgid "Lower than the new meter's start reading or the previous reading. Check the meter change."
-msgstr "Lägre än den nya mätarens startställning eller föregående avläsning. Kontrollera mätarbytet."
-
-#: apps/readings
-#, python-format
-msgid "Saved the meter change for %(name)s."
-msgstr "Mätarbytet för %(name)s har sparats."
-
-#: apps/readings
-#, python-format
-msgid "Removed the meter change for %(name)s."
-msgstr "Mätarbytet för %(name)s har tagits bort."
-
-#: apps/readings
-msgid "Meter change"
-msgstr "Mätarbyte"
-
-#: apps/readings
-msgid "Includes a meter change"
-msgstr "Inkluderar ett mätarbyte"
-
-#: apps/readings
-msgid "Meter changes"
-msgstr "Mätarbyten"
-
-#: apps/readings
-msgid "Reading type"
-msgstr "Avläsningstyp"
-
-#: apps/readings
-msgid "Old meter's final reading"
-msgstr "Gamla mätarens slutställning"
-
-#: apps/readings
-msgid "New meter's start reading"
-msgstr "Nya mätarens startställning"
-
-#: apps/readings
-#, python-format
-msgid "Meter changed on %(date)s: the old meter ended at %(old)s, the new one started at %(new)s."
-msgstr "Mätaren byttes %(date)s: den gamla slutade på %(old)s och den nya började på %(new)s."
-
-#: apps/readings
-#, python-format
-msgid "Meter change for %(name)s"
-msgstr "Mätarbyte för %(name)s"
-
-#: apps/readings
-msgid "Remove meter change"
-msgstr "Ta bort mätarbyte"
-
-#: apps/readings
-msgid "When a meter is replaced, enter the old meter's final reading and the new meter's start reading. The next usage is then what both meters counted. When setting up a unit whose meter is already running, leave the final reading empty and enter what the meter shows as the start reading."
-msgstr "När en mätare byts ut anger du den gamla mätarens slutställning och den nya mätarens startställning. Nästa förbrukning blir då det som båda mätarna räknat. När du lägger in en enhet vars mätare redan är igång lämnar du slutställningen tom och anger det mätaren visar som startställning."
-
-#: apps/readings
-msgid "This unit's type has no meter reading type. An admin adds one under Settings > Reading types, with Cumulative meter ticked."
-msgstr "Enhetens typ har ingen avläsningstyp för mätare. En administratör lägger till en under Inställningar > Avläsningstyper, med Ackumulerande mätare ikryssad."
-
-#: apps/readings
-#, python-format
-msgid "Remove the meter change for %(name)s?"
-msgstr "Ta bort mätarbytet för %(name)s?"
-
-#: apps/readings
-msgid "The meter change is removed. Usage is again counted straight from the previous reading."
-msgstr "Mätarbytet tas bort. Förbrukningen räknas igen direkt från föregående avläsning."
-
-#: apps/readings
-msgid "The removed values are kept in the audit log."
-msgstr "De borttagna värdena finns kvar i granskningsloggen."
-
-#: apps/readings
-msgid "If the meter really was replaced, the next reading will look lower than the previous one and invoicing stops for the unit until it is fixed."
-msgstr "Om mätaren verkligen byttes ser nästa avläsning lägre ut än den föregående, och faktureringen stoppar för enheten tills det är rättat."
-
-#: apps/readings
-msgid "Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt."
-msgstr "Fakturor som redan skickats behåller den förbrukning de skickades med. Fakturautkast ändras först när de byggs om."
-
-#: apps/readings
-msgid "This cannot be undone. To get the values back, enter the meter change again."
-msgstr "Det går inte att ångra. Ange mätarbytet igen om du vill få tillbaka värdena."

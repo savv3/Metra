@@ -7,6 +7,7 @@ from auditlog.models import LogEntry
 from django.apps import apps
 from django.conf import settings
 from django.contrib import messages
+from django.db import transaction
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -17,6 +18,7 @@ from apps.core.language import switch_language
 from apps.core.models import Notice
 from apps.messaging.models import ConsentRecord
 from apps.notifications.service import notify
+from apps.readings import photos
 from apps.readings.models import Reading
 from apps.readings.usage import assess, earlier_values, meter_changes
 from apps.register.models import Organisation
@@ -156,10 +158,13 @@ def member_page(request, token):
         previous = assess(round_.reading_type, None, earlier, changes).previous
         if round_.accepts_member_readings:
             initial = {"value": reading.value} if reading else None
+            posted = request.POST.get("action") == "reading"
             reading_form = MemberReadingForm(
-                request.POST if request.POST.get("action") == "reading" else None,
+                request.POST if posted else None,
+                request.FILES if posted else None,
                 initial=initial,
                 reading_type=round_.reading_type,
+                reading=reading,
             )
     contact_form = MemberContactForm(
         request.POST if request.POST.get("action") == "contact" else None, instance=link.person
@@ -174,7 +179,9 @@ def member_page(request, token):
             reading.submitted_by = None
             reading.submitted_by_person = link.person
             reading.submitted_at = timezone.now()
-            with _log_context(request, link, round_id=round_.pk):
+            with transaction.atomic(), _log_context(request, link, round_id=round_.pk):
+                if photo := reading_form.cleaned_data.get("photo"):
+                    photos.replace(reading, photo)
                 reading.save()
             _notify_staff()
             messages.success(request, _("Thank you. Your reading is saved."))
@@ -214,6 +221,7 @@ def member_page(request, token):
         "reading": reading,
         "previous": previous,
         "reading_form": reading_form,
+        "photo_url": reverse("selfservice:member_reading_photo", args=[token]),
         "contact_form": contact_form,
         "household": household,
         "organisation": Organisation.current(),
@@ -264,3 +272,18 @@ def member_invoice(request, token, pk):
     except PDFUnavailable:
         return _unavailable(request)
     return _private(pdf_response(pdf, filename(invoice)))
+
+
+@never_cache
+def member_reading_photo(request, token):
+    """The photo the household sent with its reading in the link's round."""
+    if not ratelimit.allow_visit(request):
+        return _unavailable(request, status=429)
+    link = SelfServiceLink.find(token)
+    if link is None:
+        ratelimit.record_failure(request)
+        return _unavailable(request)
+    reading = Reading.objects.filter(round_id=link.round_id, unit=link.unit).first()
+    if reading is None or not reading.photo:
+        return _unavailable(request)
+    return _private(photos.response(reading))

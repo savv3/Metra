@@ -72,3 +72,20 @@ tekeminen mitätöi henkilön aiemman linkin, ja linkit voi mitätöidä myös
 käsin.
 
 Tekstit ovat kohdassa **Asetukset > Viestit > Viestipohjat**.
+
+## Kuva mittarista
+
+Ylläpitäjä valitsee lukematyypeittäin kohdassa **Kuva mittarista**, liittävätkö
+linkin kautta ilmoittavat jäsenet kuvan: **Ei kuvaa** (oletus), **Jäsenet
+voivat liittää kuvan** tai **Jäsenten on liitettävä kuva**. Puhelimella jäsen
+voi ottaa kuvan heti tai valita aiemmin otetun kuvan. Kun kuva vaaditaan, se
+tarvitaan uuteen lukemaan ja aina, kun jäsen muuttaa arvoa.
+
+Henkilökunta voi aina liittää, vaihtaa tai poistaa kuvan syöttäessään tai
+korjatessaan lukemaa. Lukemalla, jolla on kuva, on **Kuva**-linkki kierroksen
+sivulla, ja kuva näkyy lukeman sivulla. Vain kirjautuneet käyttäjät, jotka
+saavat nähdä lukemat, voivat avata sen, ja jäsen näkee oman kuvansa sivullaan.
+
+Kuvat pienennetään ja tallennetaan uudelleen ilman sijainti-, kamera- ja
+aikatietoja. Ne säilytetään muiden tietojen ja varmuuskopioiden mukana ja
+poistetaan lukeman mukana.

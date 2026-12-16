@@ -8,6 +8,7 @@
   <ul>
     <li>{% translate "The reading is removed and the unit counts as missing a reading in this round, so it shows up in reminders and self-service again." %}</li>
     <li>{% translate "The removed value stays visible under History on the reading's page." %}</li>
+    {% if reading.photo %}<li>{% translate "The photo of the meter is deleted with the reading and cannot be brought back." %}</li>{% endif %}
   </ul>
   <h2>{% translate "Risks" %}</h2>
   <ul>

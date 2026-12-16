@@ -8,9 +8,17 @@ from .models import ReadingRound, ReadingType
 @admin.register(ReadingType)
 class ReadingTypeAdmin(AuditlogHistoryAdminMixin, admin.ModelAdmin):
     show_auditlog_history_link = True
-    list_display = ["name", "unit_type", "unit_label", "decimals", "cumulative", "archived_at"]
+    list_display = [
+        "name",
+        "unit_type",
+        "unit_label",
+        "decimals",
+        "cumulative",
+        "photo",
+        "archived_at",
+    ]
     list_filter = ["unit_type", "cumulative"]
-    fields = ["name", "unit_type", "unit_label", "decimals", "cumulative", "description"]
+    fields = ["name", "unit_type", "unit_label", "decimals", "cumulative", "photo", "description"]
     actions = ["archive", "restore"]
 
     def has_delete_permission(self, request, obj=None):
