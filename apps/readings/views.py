@@ -2,6 +2,7 @@ from auditlog.models import LogEntry
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.contenttypes.models import ContentType
+from django.db import transaction
 from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,6 +14,7 @@ from apps.register import csv_io
 from apps.register.history import CHANGES_SHOWN, VIEWS_SHOWN, describe, log_view, object_history
 from apps.register.models import Unit
 
+from . import photos
 from .forms import MeterChangeForm, ReadingForm, RoundForm
 from .models import MeterChange, Reading, ReadingRound
 from .templatetags.readings import reading_value
@@ -208,17 +210,20 @@ def reading_entry(request, pk, unit_pk):
     if reading is None and unit.unit_type_id != round_.reading_type.unit_type_id:
         raise Http404
     inline = _is_htmx(request) and request.POST.get("inline")
-    form = ReadingForm(request.POST or None, instance=reading, round_=round_, unit=unit)
+    form = ReadingForm(
+        request.POST or None, request.FILES or None, instance=reading, round_=round_, unit=unit
+    )
     if inline:
-        del form.fields["note"]
+        form.without_photo()
     if request.method == "POST" and form.is_valid():
-        reading = form.save(commit=False)
-        if "value" in form.changed_data or reading.pk is None:
-            reading.source = Reading.Source.STAFF
-            reading.submitted_by = request.user
-            reading.submitted_by_person = None
-            reading.submitted_at = timezone.now()
-        reading.save()
+        with transaction.atomic():
+            reading = form.save(commit=False)
+            if "value" in form.changed_data or reading.pk is None:
+                reading.source = Reading.Source.STAFF
+                reading.submitted_by = request.user
+                reading.submitted_by_person = None
+                reading.submitted_at = timezone.now()
+            reading.save()
         assessment = assess(
             round_.reading_type,
             reading.value,
@@ -264,6 +269,16 @@ def reading_entry(request, pk, unit_pk):
     if request.user.has_perm("auditlog.view_logentry"):
         context["history"] = _reading_history(round_, unit)
     return render(request, "readings/reading_form.html", context)
+
+
+@login_required
+@permission_required("readings.view_reading", raise_exception=True)
+def reading_photo(request, pk, unit_pk):
+    """The photo of the meter sent with a reading."""
+    reading = get_object_or_404(Reading, round_id=pk, unit_id=unit_pk)
+    if not reading.photo:
+        raise Http404
+    return photos.response(reading)
 
 
 def _reading_history(round_, unit):

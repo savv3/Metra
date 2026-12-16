@@ -5,7 +5,9 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.register.forms import DATE_WIDGET
 
+from . import photos
 from .models import MeterChange, Reading, ReadingRound, ReadingType
+from .photos import PhotoField
 
 
 class RoundForm(forms.ModelForm):
@@ -64,6 +66,30 @@ class ReadingForm(forms.ModelForm):
         self.instance.round = round_
         self.instance.unit = unit
         self.fields["value"] = value_field(round_.reading_type)
+        has_photo = bool(self.instance.photo)
+        self.fields["photo"] = PhotoField(
+            required=False,
+            help_text=_("Adding a photo replaces the one already there.") if has_photo else "",
+        )
+        if has_photo:
+            self.fields["remove_photo"] = forms.BooleanField(
+                label=_("Remove the photo"), required=False
+            )
+
+    def without_photo(self):
+        """For the round's table, which only has the value."""
+        for name in ("note", "photo", "remove_photo"):
+            self.fields.pop(name, None)
+
+    def save(self, commit=True):
+        reading = super().save(commit=False)
+        if photo := self.cleaned_data.get("photo"):
+            photos.replace(reading, photo)
+        elif self.cleaned_data.get("remove_photo"):
+            photos.remove(reading)
+        if commit:
+            reading.save()
+        return reading
 
 
 def _meter_value_field(model_field, **kwargs):

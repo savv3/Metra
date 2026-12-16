@@ -70,3 +70,20 @@ En länk för en omgång fungerar tills omgången stänger. En ny länk stoppar
 personens tidigare länk, och länkar kan också stoppas för hand.
 
 Texterna finns under **Inställningar > Meddelanden > Meddelandemallar**.
+
+## Bild av mätaren
+
+En admin väljer per avläsningstyp under **Bild av mätaren** om medlemmar som
+rapporterar via sin länk ska bifoga en bild: **Ingen bild** (standard),
+**Medlemmar kan bifoga en bild** eller **Medlemmar måste bifoga en bild**. På
+mobilen kan medlemmen ta bilden direkt eller välja en bild som redan finns.
+När bild krävs behövs den för en ny avläsning och varje gång medlemmen ändrar
+värdet.
+
+Personalen kan alltid bifoga, byta eller ta bort en bild när de matar in
+eller rättar en avläsning. En avläsning med bild har en länk **Bild** på
+omgångens sida och visar bilden på avläsningens sida. Bara inloggade som får
+se avläsningar kan öppna den, och medlemmen ser sin egen bild på sin sida.
+
+Bilderna förminskas och sparas på nytt utan plats-, kamera- och tidsuppgifter.
+De sparas med övriga data och säkerhetskopior och raderas med avläsningen.

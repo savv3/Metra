@@ -36,6 +36,7 @@
     {% if reading %}
       <span class="nowrap">{{ reading.submitted_at|date:"SHORT_DATE_FORMAT" }}</span>
       <span class="help">{{ reading.get_source_display }}{% if reading.submitted_by %}, {{ reading.submitted_by }}{% elif reading.submitted_by_person %}, {{ reading.submitted_by_person }}{% endif %}</span>
+      {% if reading.photo %}<a class="help" href="{% url 'readings:reading_photo' round.pk unit.pk %}" target="_blank" rel="noopener">{% translate "Photo" %}<span class="visually-hidden"> {{ unit.name }}</span></a>{% endif %}
     {% else %}–{% endif %}
   </td>
 </tr>

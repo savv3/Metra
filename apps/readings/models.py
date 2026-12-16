@@ -1,11 +1,15 @@
 """Periodic readings: what is read (a reading type), when (a round) and the
 value each unit reported, such as a household's water meter once a year."""
 
+import secrets
+
 from auditlog.registry import auditlog
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
@@ -41,6 +45,22 @@ class ReadingType(Archivable):
         help_text=_(
             "The value is a meter position that only grows. Usage is the value minus "
             "the previous reading."
+        ),
+    )
+
+    class Photo(models.TextChoices):
+        OFF = "off", _("No photo")
+        OPTIONAL = "optional", _("Members may add a photo")
+        REQUIRED = "required", _("Members must add a photo")
+
+    photo = models.CharField(
+        _("photo of the meter"),
+        max_length=10,
+        choices=Photo.choices,
+        default=Photo.OFF,
+        help_text=_(
+            "Whether members reporting through their personal link add a photo of the "
+            "meter. Staff can always add one."
         ),
     )
     description = models.TextField(_("description"), blank=True)
@@ -186,6 +206,11 @@ class ReadingRound(models.Model):
         ).order_by("-opens_on", "-pk")
 
 
+def reading_photo_path(reading, filename):
+    # A random name: the file says nothing about the unit and cannot be guessed.
+    return f"readings/{timezone.now():%Y}/{secrets.token_hex(12)}.jpg"
+
+
 class Reading(models.Model):
     """The value one unit reported in one round."""
 
@@ -222,6 +247,14 @@ class Reading(models.Model):
     )
     submitted_at = models.DateTimeField(_("submitted"), default=timezone.now)
     note = models.TextField(_("note"), blank=True)
+    photo = models.FileField(
+        _("photo"),
+        upload_to=reading_photo_path,
+        max_length=200,
+        blank=True,
+        editable=False,
+        help_text=_("A photo of the meter, made smaller and without location data."),
+    )
 
     class Meta:
         ordering = ["round", "unit"]
@@ -299,6 +332,12 @@ class MeterChange(models.Model):
     def get_additional_data(self):
         """Stored with each audit entry, so a unit's history can be found."""
         return {"unit_id": self.unit_id}
+
+
+@receiver(post_delete, sender=Reading)
+def _delete_reading_photo(sender, instance, **kwargs):
+    if instance.photo:
+        instance.photo.delete(save=False)
 
 
 auditlog.register(ReadingType, exclude_fields=["created_at", "updated_at"])

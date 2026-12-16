@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 21:15+0200\n"
+"POT-Creation-Date: 2026-12-16 11:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,14 +18,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:17 apps/register/models.py:376
+#: apps/accounts/admin.py:17 apps/register/models.py:395
 msgid "role"
 msgstr ""
 
 #: apps/accounts/admin.py:32 apps/invoicing/models.py:143
-#: apps/messaging/models.py:341 apps/readings/models.py:24
+#: apps/messaging/models.py:341 apps/readings/models.py:28
 #: apps/register/models.py:57 apps/register/models.py:115
-#: apps/register/models.py:129 apps/register/models.py:333
+#: apps/register/models.py:129 apps/register/models.py:352
 msgid "name"
 msgstr ""
 
@@ -33,32 +33,39 @@ msgstr ""
 msgid "waiting for invitation"
 msgstr ""
 
-#: apps/accounts/admin.py:56
+#: apps/accounts/admin.py:61
 msgid "Send a new invitation link to the selected users"
 msgstr ""
 
-#: apps/accounts/admin.py:66
+#: apps/accounts/admin.py:71
 #, python-format
 msgid "%(user)s has already chosen a password, so no invitation was sent."
 msgstr ""
 
-#: apps/accounts/admin.py:82
+#: apps/accounts/admin.py:87
 #, python-format
 msgid ""
 "The invitation to %(email)s could not be sent (%(error)s). Send them this "
 "link yourself; it works for a few days and only once: %(link)s"
 msgstr ""
 
-#: apps/accounts/admin.py:89 apps/setup/views.py:264
+#: apps/accounts/admin.py:94 apps/setup/views.py:264
 #, python-format
 msgid "Invitation sent to %(email)s."
 msgstr ""
 
-#: apps/accounts/admin.py:94
+#: apps/accounts/admin.py:99
 #, python-format
 msgid ""
 "Email is not set up, so no invitation was sent. Send %(email)s this link "
 "yourself; it works for a few days and only once: %(link)s"
+msgstr ""
+
+#: apps/accounts/admin.py:110
+#, python-format
+msgid ""
+"No email was sent. Send %(email)s this link yourself; it works for a few "
+"days and only once: %(link)s"
 msgstr ""
 
 #: apps/accounts/apps.py:7
@@ -71,7 +78,7 @@ msgstr ""
 #: apps/messaging/templates/messaging/compose.html:21
 #: apps/register/csv_io.py:521 apps/register/models.py:274
 #: apps/register/templates/register/_person_results.html:8
-#: apps/register/templates/register/person_detail.html:20
+#: apps/register/templates/register/person_detail.html:30
 #: apps/register/templates/register/unit_detail.html:66 apps/setup/forms.py:142
 #: apps/setup/templates/setup/messaging.html:4
 msgid "Email"
@@ -87,57 +94,67 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
-#: apps/accounts/forms.py:45 apps/setup/forms.py:152
+#: apps/accounts/forms.py:33
+msgid "Email them the invitation"
+msgstr ""
+
+#: apps/accounts/forms.py:37
+msgid ""
+"A link where they choose their own password. Untick to get the link on the "
+"next page and send it yourself."
+msgstr ""
+
+#: apps/accounts/forms.py:54 apps/setup/forms.py:152
 msgid "Someone already has this email as their username."
 msgstr ""
 
-#: apps/accounts/invites.py:50
+#: apps/accounts/invites.py:52
 #: apps/selfservice/templates/selfservice/base.html:9
 #: apps/selfservice/templates/selfservice/base.html:18 templates/base.html:7
 #: templates/base.html:24
 msgid "Metra"
 msgstr ""
 
-#: apps/accounts/invites.py:55
+#: apps/accounts/invites.py:57
 #, python-format
 msgid "Your account for %(organisation)s"
 msgstr ""
 
-#: apps/accounts/invites.py:57
+#: apps/accounts/invites.py:59
 #, python-format
 msgid "%(inviter)s has made you an account for %(organisation)s in Metra."
 msgstr ""
 
-#: apps/accounts/invites.py:59
+#: apps/accounts/invites.py:61
 #, python-format
 msgid "You have an account for %(organisation)s in Metra."
 msgstr ""
 
-#: apps/accounts/invites.py:61
+#: apps/accounts/invites.py:63
 #: apps/selfservice/templates/selfservice/print.html:59
 #, python-format
 msgid "Hello %(name)s,"
 msgstr ""
 
-#: apps/accounts/invites.py:65
+#: apps/accounts/invites.py:67
 #, python-format
 msgid "Your username is %(username)s."
 msgstr ""
 
-#: apps/accounts/invites.py:67
+#: apps/accounts/invites.py:69
 #, python-format
 msgid ""
 "Choose your password here:\n"
 "%(link)s"
 msgstr ""
 
-#: apps/accounts/invites.py:70
+#: apps/accounts/invites.py:72
 msgid ""
 "The link works for a few days and only once. If it has stopped working, ask "
 "for a new one."
 msgstr ""
 
-#: apps/accounts/invites.py:76
+#: apps/accounts/invites.py:78
 msgid ""
 "After choosing your password you set up two-factor login with an "
 "authenticator app on your phone."
@@ -506,7 +523,8 @@ msgid "Where"
 msgstr ""
 
 #: apps/backups/templates/backups/backup_list.html:51
-#: apps/readings/templates/readings/_unit_readings.html:12
+#: apps/readings/templates/readings/_unit_readings.html:16
+#: apps/readings/templates/readings/_unit_readings.html:54
 #: apps/register/templates/register/unit_detail.html:68
 #: apps/selfservice/templates/selfservice/round_links.html:44
 msgid "Actions"
@@ -525,6 +543,7 @@ msgid "Restore…"
 msgstr ""
 
 #: apps/backups/templates/backups/backup_list.html:69
+#: apps/register/templates/register/person_detail.html:21
 msgid "Delete"
 msgstr ""
 
@@ -602,6 +621,7 @@ msgstr ""
 #: apps/backups/templates/backups/restore.html:33
 #: apps/core/templatetags/nav.py:21
 #: apps/register/templates/register/_person_results.html:3
+#: apps/register/templates/register/person_delete.html:5
 #: apps/register/templates/register/person_detail.html:5
 #: apps/register/templates/register/person_form.html:5
 #: apps/register/templates/register/person_list.html:3
@@ -613,7 +633,7 @@ msgstr ""
 #: apps/core/settings_page.py:194 apps/core/templatetags/nav.py:22
 #: apps/readings/apps.py:7
 #: apps/readings/templates/readings/_round_results.html:3
-#: apps/readings/templates/readings/_unit_readings.html:3
+#: apps/readings/templates/readings/_unit_readings.html:4
 #: apps/readings/templates/readings/round_detail.html:5
 #: apps/readings/templates/readings/round_detail.html:23
 #: apps/readings/templates/readings/round_form.html:5
@@ -681,9 +701,14 @@ msgstr ""
 #: apps/messaging/templates/messaging/newsletter_compose.html:37
 #: apps/plugins/templates/plugins/plugin_settings.html:31
 #: apps/plugins/templates/plugins/plugin_turn_off.html:20
-#: apps/readings/templates/readings/reading_form.html:31
+#: apps/readings/templates/readings/meter_change_delete.html:21
+#: apps/readings/templates/readings/meter_change_form.html:33
+#: apps/readings/templates/readings/reading_delete.html:26
+#: apps/readings/templates/readings/reading_form.html:52
 #: apps/readings/templates/readings/round_form.html:21
 #: apps/register/templates/register/import_upload.html:21
+#: apps/register/templates/register/person_delete.html:20
+#: apps/register/templates/register/person_delete.html:35
 #: apps/register/templates/register/person_form.html:39
 #: apps/register/templates/register/unit_form.html:30
 msgid "Cancel"
@@ -704,7 +729,7 @@ msgstr ""
 msgid "The snapshot could not be deleted: %(error)s"
 msgstr ""
 
-#: apps/backups/views.py:67
+#: apps/backups/views.py:67 apps/register/views.py:334
 #, python-format
 msgid "Deleted %(name)s."
 msgstr ""
@@ -771,8 +796,9 @@ msgstr ""
 #: apps/core/models.py:37 apps/invoicing/models.py:319
 #: apps/invoicing/models.py:423 apps/invoicing/models.py:791
 #: apps/messaging/models.py:85 apps/messaging/models.py:181
-#: apps/notifications/models.py:28 apps/readings/models.py:111
-#: apps/register/models.py:236 apps/selfservice/models.py:76
+#: apps/notifications/models.py:28 apps/readings/models.py:131
+#: apps/readings/models.py:317 apps/register/models.py:236
+#: apps/selfservice/models.py:76
 msgid "created"
 msgstr ""
 
@@ -851,7 +877,7 @@ msgstr ""
 #: apps/register/csv_io.py:528
 #: apps/register/templates/register/_person_results.html:11
 #: apps/register/templates/register/_unit_results.html:11
-#: apps/register/templates/register/person_detail.html:25
+#: apps/register/templates/register/person_detail.html:35
 #: apps/register/templates/register/unit_detail.html:29
 msgid "Tags"
 msgstr ""
@@ -981,15 +1007,15 @@ msgstr ""
 
 #: apps/core/templates/core/_contact.html:13 apps/register/csv_io.py:522
 #: apps/register/templates/register/_person_results.html:9
-#: apps/register/templates/register/person_detail.html:22
+#: apps/register/templates/register/person_detail.html:32
 #: apps/register/templates/register/unit_detail.html:67
 msgid "Phone"
 msgstr ""
 
-#: apps/core/templates/core/_contact.html:16 apps/readings/views.py:149
+#: apps/core/templates/core/_contact.html:16 apps/readings/views.py:156
 #: apps/register/templates/register/_person_results.html:10
 #: apps/register/templates/register/_unit_results.html:9
-#: apps/register/templates/register/person_detail.html:24
+#: apps/register/templates/register/person_detail.html:34
 #: apps/register/templates/register/unit_detail.html:26
 msgid "Address"
 msgstr ""
@@ -1180,7 +1206,8 @@ msgid "Reference given"
 msgstr ""
 
 #: apps/invoicing/forms.py:97 apps/invoicing/views.py:510
-#: apps/readings/views.py:158
+#: apps/readings/templates/readings/_unit_readings.html:53
+#: apps/readings/views.py:165
 msgid "Note"
 msgstr ""
 
@@ -1291,7 +1318,7 @@ msgstr ""
 msgid "Number %(number)s is already used; numbers cannot repeat."
 msgstr ""
 
-#: apps/invoicing/models.py:145 apps/readings/models.py:27
+#: apps/invoicing/models.py:145 apps/readings/models.py:31
 #: apps/register/models.py:144 apps/register/models.py:168
 msgid "unit type"
 msgstr ""
@@ -1305,7 +1332,7 @@ msgid "in use"
 msgstr ""
 
 #: apps/invoicing/models.py:156 apps/invoicing/models.py:721
-#: apps/readings/models.py:46 apps/register/models.py:139
+#: apps/readings/models.py:66 apps/register/models.py:139
 msgid "description"
 msgstr ""
 
@@ -1323,9 +1350,9 @@ msgstr ""
 
 #: apps/invoicing/models.py:177
 #: apps/readings/templates/readings/_round_results.html:10
-#: apps/readings/templates/readings/_unit_readings.html:10
-#: apps/readings/templates/readings/reading_form.html:11
-#: apps/readings/views.py:153
+#: apps/readings/templates/readings/_unit_readings.html:14
+#: apps/readings/templates/readings/reading_form.html:23
+#: apps/readings/views.py:160
 msgid "Usage"
 msgstr ""
 
@@ -1362,8 +1389,9 @@ msgstr ""
 
 #: apps/invoicing/models.py:202 apps/invoicing/models.py:377
 #: apps/invoicing/models.py:723 apps/messaging/models.py:165
-#: apps/readings/models.py:200 apps/register/models.py:348
-#: apps/register/models.py:371 apps/selfservice/models.py:58
+#: apps/readings/models.py:225 apps/readings/models.py:281
+#: apps/register/models.py:367 apps/register/models.py:390
+#: apps/selfservice/models.py:58
 msgid "unit"
 msgstr ""
 
@@ -1375,8 +1403,8 @@ msgstr ""
 msgid "VAT rate (%)"
 msgstr ""
 
-#: apps/invoicing/models.py:213 apps/readings/models.py:50
-#: apps/readings/models.py:94
+#: apps/invoicing/models.py:213 apps/readings/models.py:70
+#: apps/readings/models.py:114 apps/readings/models.py:285
 msgid "reading type"
 msgstr ""
 
@@ -1440,7 +1468,7 @@ msgid "price tier"
 msgstr ""
 
 #: apps/invoicing/models.py:286 apps/invoicing/models.py:390
-#: apps/readings/models.py:99
+#: apps/readings/models.py:119
 msgid "period"
 msgstr ""
 
@@ -1466,7 +1494,7 @@ msgid ""
 "whenever the invoices are issued."
 msgstr ""
 
-#: apps/invoicing/models.py:306 apps/readings/models.py:119
+#: apps/invoicing/models.py:306 apps/readings/models.py:139
 msgid "reading rounds"
 msgstr ""
 
@@ -1489,7 +1517,7 @@ msgstr ""
 
 #: apps/invoicing/models.py:355
 #: apps/invoicing/templates/invoicing/_invoice_results.html:19
-#: apps/readings/models.py:87
+#: apps/readings/models.py:107
 msgid "Draft"
 msgstr ""
 
@@ -1523,7 +1551,7 @@ msgid "Credit note"
 msgstr ""
 
 #: apps/invoicing/models.py:366 apps/messaging/models.py:75
-#: apps/messaging/models.py:176 apps/register/models.py:335
+#: apps/messaging/models.py:176 apps/register/models.py:354
 msgid "status"
 msgstr ""
 
@@ -1684,7 +1712,7 @@ msgid "reference given"
 msgstr ""
 
 #: apps/invoicing/models.py:830 apps/messaging/models.py:287
-#: apps/readings/models.py:224
+#: apps/readings/models.py:249 apps/readings/models.py:308
 msgid "note"
 msgstr ""
 
@@ -1747,12 +1775,12 @@ msgstr ""
 msgid "No %(type)s reading in %(round)s."
 msgstr ""
 
-#: apps/invoicing/runs.py:80
+#: apps/invoicing/runs.py:83
 #, python-format
 msgid "No earlier %(type)s reading to count usage from."
 msgstr ""
 
-#: apps/invoicing/runs.py:82
+#: apps/invoicing/runs.py:85
 #, python-format
 msgid "%(type)s is lower than the previous reading."
 msgstr ""
@@ -1772,7 +1800,7 @@ msgstr ""
 #: apps/invoicing/views.py:450
 #: apps/messaging/templates/messaging/batch_detail.html:66
 #: apps/readings/templates/readings/_round_results.html:7
-#: apps/readings/views.py:148 apps/register/models.py:155
+#: apps/readings/views.py:155 apps/register/models.py:155
 #: apps/register/unitwords.py:22
 #: apps/selfservice/templates/selfservice/print.html:26
 #: apps/selfservice/templates/selfservice/round_links.html:39
@@ -1789,7 +1817,9 @@ msgid "Recipient"
 msgstr ""
 
 #: apps/invoicing/templates/invoicing/_invoice_results.html:10
-#: apps/invoicing/views.py:505 apps/register/models.py:161
+#: apps/invoicing/views.py:505
+#: apps/readings/templates/readings/_unit_readings.html:49
+#: apps/register/models.py:161
 msgid "Date"
 msgstr ""
 
@@ -1828,8 +1858,8 @@ msgstr ""
 
 #: apps/invoicing/templates/invoicing/_invoice_results.html:25
 #: apps/invoicing/templates/invoicing/run_detail.html:59
-#: apps/readings/templates/readings/_round_row.html:32
-#: apps/readings/templates/readings/_unit_readings.html:23
+#: apps/readings/templates/readings/_round_row.html:33
+#: apps/readings/templates/readings/_unit_readings.html:28
 msgid "Check"
 msgstr ""
 
@@ -1922,7 +1952,7 @@ msgstr ""
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:74
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:141
 #: apps/invoicing/views.py:451 apps/invoicing/views.py:508
-#: apps/selfservice/templates/selfservice/member.html:54
+#: apps/selfservice/templates/selfservice/member.html:56
 msgid "Reference"
 msgstr ""
 
@@ -2203,7 +2233,7 @@ msgid "Customer"
 msgstr ""
 
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:79
-#: apps/readings/views.py:150
+#: apps/readings/views.py:157
 msgid "Period"
 msgstr ""
 
@@ -2811,7 +2841,7 @@ msgstr ""
 #: apps/messaging/forms.py:280 apps/messaging/models.py:42
 #: apps/messaging/templates/messaging/_person_newsletter.html:3
 #: apps/messaging/templates/messaging/unsubscribe.html:3
-#: apps/selfservice/templates/selfservice/member.html:62
+#: apps/selfservice/templates/selfservice/member.html:64
 msgid "Newsletter"
 msgstr ""
 
@@ -2898,7 +2928,7 @@ msgstr ""
 msgid "to"
 msgstr ""
 
-#: apps/messaging/models.py:68 apps/readings/models.py:118
+#: apps/messaging/models.py:68 apps/readings/models.py:138
 #: apps/selfservice/models.py:68
 msgid "reading round"
 msgstr ""
@@ -2961,7 +2991,7 @@ msgid "To print"
 msgstr ""
 
 #: apps/messaging/models.py:157 apps/messaging/models.py:273
-#: apps/register/models.py:295 apps/register/models.py:374
+#: apps/register/models.py:295 apps/register/models.py:393
 #: apps/selfservice/models.py:62
 msgid "person"
 msgstr ""
@@ -3035,7 +3065,7 @@ msgstr ""
 msgid "wants the newsletter"
 msgstr ""
 
-#: apps/messaging/models.py:276 apps/readings/models.py:204
+#: apps/messaging/models.py:276 apps/readings/models.py:229
 msgid "source"
 msgstr ""
 
@@ -3069,7 +3099,7 @@ msgstr ""
 msgid "size"
 msgstr ""
 
-#: apps/messaging/models.py:343 apps/register/models.py:331
+#: apps/messaging/models.py:343 apps/register/models.py:350
 msgid "type"
 msgstr ""
 
@@ -3487,7 +3517,8 @@ msgstr ""
 #: apps/notifications/templates/notifications/settings.html:19
 #: apps/plugins/templates/plugins/plugin_settings.html:30
 #: apps/readings/templates/readings/_round_row.html:20
-#: apps/readings/templates/readings/reading_form.html:30
+#: apps/readings/templates/readings/meter_change_form.html:32
+#: apps/readings/templates/readings/reading_form.html:51
 #: apps/readings/templates/readings/round_form.html:20
 #: apps/register/templates/register/person_form.html:38
 #: apps/register/templates/register/unit_form.html:29
@@ -3768,7 +3799,7 @@ msgstr ""
 msgid "group"
 msgstr ""
 
-#: apps/notifications/models.py:29 apps/readings/models.py:112
+#: apps/notifications/models.py:29 apps/readings/models.py:132
 #: apps/register/models.py:237
 msgid "updated"
 msgstr ""
@@ -3910,7 +3941,7 @@ msgstr ""
 msgid "setting"
 msgstr ""
 
-#: apps/plugins/models.py:38 apps/readings/models.py:202
+#: apps/plugins/models.py:38 apps/readings/models.py:227
 msgid "value"
 msgstr ""
 
@@ -4084,154 +4115,245 @@ msgstr ""
 msgid "Saved the settings."
 msgstr ""
 
-#: apps/readings/admin.py:20
+#: apps/readings/admin.py:28
 msgid "Archive selected reading types"
 msgstr ""
 
-#: apps/readings/admin.py:24
+#: apps/readings/admin.py:32
 msgid "Archived."
 msgstr ""
 
-#: apps/readings/admin.py:26
+#: apps/readings/admin.py:34
 msgid "Restore selected reading types"
 msgstr ""
 
-#: apps/readings/admin.py:30
+#: apps/readings/admin.py:38
 msgid "Restored."
 msgstr ""
 
-#: apps/readings/forms.py:40
+#: apps/readings/forms.py:42
 #: apps/readings/templates/readings/_round_results.html:9
-#: apps/readings/templates/readings/_unit_readings.html:9
-#: apps/readings/views.py:152
+#: apps/readings/templates/readings/_unit_readings.html:13
+#: apps/readings/views.py:159
 msgid "Reading"
 msgstr ""
 
-#: apps/readings/models.py:30
+#: apps/readings/forms.py:72
+msgid "Adding a photo replaces the one already there."
+msgstr ""
+
+#: apps/readings/forms.py:76
+msgid "Remove the photo"
+msgstr ""
+
+#: apps/readings/forms.py:142
+msgid "There is already a meter change on this day for this unit."
+msgstr ""
+
+#: apps/readings/models.py:34
 msgid "The kind of unit that reports this reading."
 msgstr ""
 
-#: apps/readings/models.py:33
+#: apps/readings/models.py:37
 msgid "unit of measure"
 msgstr ""
 
-#: apps/readings/models.py:33
+#: apps/readings/models.py:37
 msgid "For example m³ or kWh."
 msgstr ""
 
-#: apps/readings/models.py:36
+#: apps/readings/models.py:40
 msgid "decimals"
 msgstr ""
 
-#: apps/readings/models.py:39
+#: apps/readings/models.py:43
 msgid "cumulative meter"
 msgstr ""
 
-#: apps/readings/models.py:42
+#: apps/readings/models.py:46
 msgid ""
 "The value is a meter position that only grows. Usage is the value minus the "
 "previous reading."
 msgstr ""
 
-#: apps/readings/models.py:51
+#: apps/readings/models.py:52
+msgid "No photo"
+msgstr ""
+
+#: apps/readings/models.py:53
+msgid "Members may add a photo"
+msgstr ""
+
+#: apps/readings/models.py:54
+msgid "Members must add a photo"
+msgstr ""
+
+#: apps/readings/models.py:57
+msgid "photo of the meter"
+msgstr ""
+
+#: apps/readings/models.py:62
+msgid ""
+"Whether members reporting through their personal link add a photo of the "
+"meter. Staff can always add one."
+msgstr ""
+
+#: apps/readings/models.py:71
 msgid "reading types"
 msgstr ""
 
-#: apps/readings/models.py:88
+#: apps/readings/models.py:108
 msgid "Not yet open"
 msgstr ""
 
-#: apps/readings/models.py:89
+#: apps/readings/models.py:109
 msgid "Open"
 msgstr ""
 
-#: apps/readings/models.py:90
+#: apps/readings/models.py:110
 msgid "Closed"
 msgstr ""
 
-#: apps/readings/models.py:99
+#: apps/readings/models.py:119
 msgid "Shown to members, for example 2026."
 msgstr ""
 
-#: apps/readings/models.py:101
+#: apps/readings/models.py:121
 msgid "opens"
 msgstr ""
 
-#: apps/readings/models.py:102
+#: apps/readings/models.py:122
 msgid "closes"
 msgstr ""
 
-#: apps/readings/models.py:104
+#: apps/readings/models.py:124
 msgid "draft"
 msgstr ""
 
-#: apps/readings/models.py:107
+#: apps/readings/models.py:127
 msgid ""
 "A draft is never open. Clear this to publish the round: it then opens and "
 "closes on its dates."
 msgstr ""
 
-#: apps/readings/models.py:134
+#: apps/readings/models.py:154
 msgid "The round closes before it opens."
 msgstr ""
 
-#: apps/readings/models.py:158
+#: apps/readings/models.py:178
 #, python-format
 msgid "Opens %(date)s"
 msgstr ""
 
-#: apps/readings/models.py:160
+#: apps/readings/models.py:180
 #, python-format
 msgid "Open until %(date)s"
 msgstr ""
 
-#: apps/readings/models.py:193
+#: apps/readings/models.py:218
 msgid "Staff"
 msgstr ""
 
-#: apps/readings/models.py:194
+#: apps/readings/models.py:219
 msgid "Member"
 msgstr ""
 
-#: apps/readings/models.py:197
+#: apps/readings/models.py:222
 msgid "round"
 msgstr ""
 
-#: apps/readings/models.py:208
+#: apps/readings/models.py:233 apps/readings/models.py:311
 msgid "entered by"
 msgstr ""
 
-#: apps/readings/models.py:216
+#: apps/readings/models.py:241
 msgid "reported by"
 msgstr ""
 
-#: apps/readings/models.py:221
+#: apps/readings/models.py:246
 msgid "The member who reported it through a self-service link."
 msgstr ""
 
-#: apps/readings/models.py:223
+#: apps/readings/models.py:248
 msgid "submitted"
 msgstr ""
 
-#: apps/readings/models.py:228
+#: apps/readings/models.py:251
+msgid "photo"
+msgstr ""
+
+#: apps/readings/models.py:256
+msgid "A photo of the meter, made smaller and without location data."
+msgstr ""
+
+#: apps/readings/models.py:261
 msgid "reading"
 msgstr ""
 
-#: apps/readings/models.py:229
+#: apps/readings/models.py:262
 msgid "readings"
 msgstr ""
 
+#: apps/readings/models.py:290
+msgid "date"
+msgstr ""
+
+#: apps/readings/models.py:291
+msgid ""
+"Counts before the reading of the round that closes on or after this date."
+msgstr ""
+
+#: apps/readings/models.py:294
+msgid "final reading of the old meter"
+msgstr ""
+
+#: apps/readings/models.py:299
+msgid ""
+"Leave empty when the unit has no earlier reading, such as when setting up."
+msgstr ""
+
+#: apps/readings/models.py:302
+msgid "start reading of the new meter"
+msgstr ""
+
+#: apps/readings/models.py:306
+msgid ""
+"Usually 0 for a new meter, or what the meter shows today when setting up."
+msgstr ""
+
+#: apps/readings/models.py:321
+msgid "meter change"
+msgstr ""
+
+#: apps/readings/models.py:322
+msgid "meter changes"
+msgstr ""
+
+#: apps/readings/photos.py:35
+#, python-format
+msgid "The photo is too large. The largest allowed is %(size)s."
+msgstr ""
+
+#: apps/readings/photos.py:38
+msgid "This is not a photo we can read. Take a JPEG or PNG photo."
+msgstr ""
+
+#: apps/readings/photos.py:63
+#: apps/readings/templates/readings/reading_form.html:39
+msgid "Photo of the meter"
+msgstr ""
+
 #: apps/readings/templates/readings/_round_results.html:8
-#: apps/readings/templates/readings/reading_form.html:9
-#: apps/readings/views.py:151
+#: apps/readings/templates/readings/reading_form.html:21
+#: apps/readings/views.py:158
 msgid "Previous reading"
 msgstr ""
 
 #: apps/readings/templates/readings/_round_results.html:11
-#: apps/readings/templates/readings/_unit_readings.html:11
-#: apps/readings/templates/readings/reading_form.html:12
+#: apps/readings/templates/readings/_unit_readings.html:15
+#: apps/readings/templates/readings/reading_form.html:24
 #: apps/readings/templates/readings/round_list.html:23
-#: apps/readings/views.py:157
+#: apps/readings/views.py:164
 msgid "Submitted"
 msgstr ""
 
@@ -4242,7 +4364,7 @@ msgstr ""
 
 #: apps/readings/templates/readings/_round_row.html:15
 #: apps/readings/templates/readings/reading_form.html:3
-#: apps/readings/templates/readings/reading_form.html:5
+#: apps/readings/templates/readings/reading_form.html:6
 #, python-format
 msgid "Reading for %(name)s"
 msgstr ""
@@ -4253,29 +4375,190 @@ msgid "Saved"
 msgstr ""
 
 #: apps/readings/templates/readings/_round_row.html:26
-#: apps/readings/templates/readings/_unit_readings.html:20
+#: apps/readings/templates/readings/_unit_readings.html:24
 msgid "Missing"
 msgstr ""
 
 #: apps/readings/templates/readings/_round_row.html:27
-#: apps/readings/templates/readings/_unit_readings.html:27
+#: apps/readings/templates/readings/_unit_readings.html:32
 msgid "Correct"
 msgstr ""
 
 #: apps/readings/templates/readings/_round_row.html:27
-#: apps/readings/templates/readings/_unit_readings.html:27
+#: apps/readings/templates/readings/_unit_readings.html:32
 msgid "Enter"
 msgstr ""
 
-#: apps/readings/templates/readings/_unit_readings.html:8
+#: apps/readings/templates/readings/_round_row.html:32
+#: apps/readings/templates/readings/_unit_readings.html:27
+msgid "Includes a meter change"
+msgstr ""
+
+#: apps/readings/templates/readings/_round_row.html:39
+msgid "Photo"
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:5
+msgid "Meter change"
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:12
 #: apps/readings/templates/readings/round_list.html:19
 msgid "Round"
 msgstr ""
 
+#: apps/readings/templates/readings/_unit_readings.html:41
+#: apps/readings/templates/readings/round_list.html:40
+msgid "No reading rounds yet."
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:44
+msgid "Meter changes"
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:50
+msgid "Reading type"
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:51
+msgid "Old meter's final reading"
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:52
+msgid "New meter's start reading"
+msgstr ""
+
+#: apps/readings/templates/readings/_unit_readings.html:65
 #: apps/readings/templates/readings/round_detail.html:11
 #: apps/register/templates/register/person_detail.html:10
 #: apps/register/templates/register/unit_detail.html:10
 msgid "Edit"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:3
+#: apps/readings/templates/readings/meter_change_delete.html:5
+#, python-format
+msgid "Remove the meter change for %(name)s?"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:7
+#: apps/readings/templates/readings/reading_delete.html:7
+msgid "What happens"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:9
+msgid ""
+"The meter change is removed. Usage is again counted straight from the "
+"previous reading."
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:10
+msgid "The removed values are kept in the audit log."
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:12
+#: apps/readings/templates/readings/reading_delete.html:13
+msgid "Risks"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:14
+msgid ""
+"If the meter really was replaced, the next reading will look lower than the "
+"previous one and invoicing stops for the unit until it is fixed."
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:15
+msgid ""
+"Invoices already sent keep the usage they were sent with. Draft invoices "
+"change only when rebuilt."
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:16
+msgid ""
+"This cannot be undone. To get the values back, enter the meter change again."
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_delete.html:20
+#: apps/readings/templates/readings/meter_change_form.html:13
+msgid "Remove meter change"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_form.html:3
+#: apps/readings/templates/readings/meter_change_form.html:7
+#, python-format
+msgid "Meter change for %(name)s"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_form.html:11
+#: apps/readings/templates/readings/reading_form.html:10
+#: apps/register/templates/register/person_detail.html:12
+#: apps/register/templates/register/unit_detail.html:12
+msgid "More"
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_form.html:19
+msgid ""
+"When a meter is replaced, enter the old meter's final reading and the new "
+"meter's start reading. The next usage is then what both meters counted. When "
+"setting up a unit whose meter is already running, leave the final reading "
+"empty and enter what the meter shows as the start reading."
+msgstr ""
+
+#: apps/readings/templates/readings/meter_change_form.html:21
+msgid ""
+"This unit's type has no meter reading type. An admin adds one under Settings "
+"> Reading types, with Cumulative meter ticked."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:3
+#: apps/readings/templates/readings/reading_delete.html:5
+#, python-format
+msgid "Remove the reading for %(name)s?"
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:9
+msgid ""
+"The reading is removed and the unit counts as missing a reading in this "
+"round, so it shows up in reminders and self-service again."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:10
+msgid "The removed value stays visible under History on the reading's page."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:11
+msgid ""
+"The photo of the meter is deleted with the reading and cannot be brought "
+"back."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:15
+msgid ""
+"The unit's next reading counts its usage from the reading before this one, "
+"so its usage may look high."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:17
+msgid ""
+"Invoices are made from this round. Invoices already sent keep the usage they "
+"were sent with. Draft invoices change only when rebuilt, and then show the "
+"reading as missing."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:20
+msgid "This cannot be undone. To get the value back, enter it again."
+msgstr ""
+
+#: apps/readings/templates/readings/reading_delete.html:25
+#: apps/readings/templates/readings/reading_form.html:12
+msgid "Remove reading"
+msgstr ""
+
+#: apps/readings/templates/readings/reading_form.html:31
+#, python-format
+msgid ""
+"Meter changed on %(date)s: the old meter ended at %(old)s, the new one "
+"started at %(new)s."
 msgstr ""
 
 #: apps/readings/templates/readings/round_detail.html:17
@@ -4347,46 +4630,68 @@ msgstr ""
 msgid "%(submitted)s of %(expected)s"
 msgstr ""
 
-#: apps/readings/templates/readings/round_list.html:40
-msgid "No reading rounds yet."
-msgstr ""
-
-#: apps/readings/usage.py:55
+#: apps/readings/usage.py:109
 #, python-format
 msgid "Lower than the previous reading (%(previous)s). Was the meter replaced?"
 msgstr ""
 
-#: apps/readings/usage.py:68
+#: apps/readings/usage.py:122
 #, python-format
 msgid "Much higher than usual (about %(usual)s %(unit)s)."
 msgstr ""
 
-#: apps/readings/views.py:47 apps/readings/views.py:59
+#: apps/readings/usage.py:137
+#, python-format
+msgid "The meter change on %(date)s has no final reading for the old meter."
+msgstr ""
+
+#: apps/readings/usage.py:147
+msgid ""
+"Lower than the new meter's start reading or the previous reading. Check the "
+"meter change."
+msgstr ""
+
+#: apps/readings/views.py:52 apps/readings/views.py:64
 #: apps/register/views.py:122 apps/register/views.py:154
 #: apps/register/views.py:264 apps/register/views.py:302
 #, python-format
 msgid "Saved %(name)s."
 msgstr ""
 
-#: apps/readings/views.py:154
+#: apps/readings/views.py:161
 msgid "Unit of measure"
 msgstr ""
 
-#: apps/readings/views.py:155
+#: apps/readings/views.py:162
 msgid "Source"
 msgstr ""
 
-#: apps/readings/views.py:156
+#: apps/readings/views.py:163
 msgid "Entered by"
 msgstr ""
 
-#: apps/readings/views.py:159
+#: apps/readings/views.py:166
 msgid "Warnings"
 msgstr ""
 
-#: apps/readings/views.py:227
+#: apps/readings/views.py:240
 #, python-format
 msgid "Saved the reading for %(name)s."
+msgstr ""
+
+#: apps/readings/views.py:327
+#, python-format
+msgid "Removed the reading for %(name)s."
+msgstr ""
+
+#: apps/readings/views.py:361
+#, python-format
+msgid "Saved the meter change for %(name)s."
+msgstr ""
+
+#: apps/readings/views.py:382
+#, python-format
+msgid "Removed the meter change for %(name)s."
 msgstr ""
 
 #: apps/register/admin.py:46
@@ -4421,7 +4726,7 @@ msgstr ""
 msgid "The file has more than %(max)s rows."
 msgstr ""
 
-#: apps/register/csv_io.py:94 apps/register/models.py:368
+#: apps/register/csv_io.py:94 apps/register/models.py:387
 #: apps/register/templates/register/import_preview.html:38
 msgid "Contact"
 msgstr ""
@@ -4502,7 +4807,7 @@ msgid "End date"
 msgstr ""
 
 #: apps/register/csv_io.py:476 apps/register/csv_io.py:529
-#: apps/register/templates/register/person_detail.html:27
+#: apps/register/templates/register/person_detail.html:37
 #: apps/register/templates/register/unit_detail.html:30
 msgid "Notes"
 msgstr ""
@@ -4531,7 +4836,7 @@ msgid "Last name"
 msgstr ""
 
 #: apps/register/csv_io.py:523
-#: apps/register/templates/register/person_detail.html:23
+#: apps/register/templates/register/person_detail.html:33
 msgid "Preferred channel"
 msgstr ""
 
@@ -4748,7 +5053,7 @@ msgid "tag"
 msgstr ""
 
 #: apps/register/models.py:120 apps/register/models.py:287
-#: apps/register/models.py:341
+#: apps/register/models.py:360
 msgid "tags"
 msgstr ""
 
@@ -4815,7 +5120,7 @@ msgid "custom field"
 msgstr ""
 
 #: apps/register/models.py:193 apps/register/models.py:286
-#: apps/register/models.py:340
+#: apps/register/models.py:359
 msgid "custom fields"
 msgstr ""
 
@@ -4851,7 +5156,7 @@ msgstr ""
 msgid "preferred channel"
 msgstr ""
 
-#: apps/register/models.py:285 apps/register/models.py:339
+#: apps/register/models.py:285 apps/register/models.py:358
 msgid "notes"
 msgstr ""
 
@@ -4867,44 +5172,44 @@ msgstr ""
 msgid "people"
 msgstr ""
 
-#: apps/register/models.py:327
+#: apps/register/models.py:346
 #: apps/register/templates/register/_show_select.html:5
 msgid "Active"
 msgstr ""
 
-#: apps/register/models.py:328
+#: apps/register/models.py:347
 msgid "Inactive"
 msgstr ""
 
-#: apps/register/models.py:337
+#: apps/register/models.py:356
 msgid "start date"
 msgstr ""
 
-#: apps/register/models.py:338
+#: apps/register/models.py:357
 msgid "end date"
 msgstr ""
 
-#: apps/register/models.py:343 apps/register/models.py:381
+#: apps/register/models.py:362 apps/register/models.py:400
 msgid "contacts"
 msgstr ""
 
-#: apps/register/models.py:349
+#: apps/register/models.py:368
 msgid "units"
 msgstr ""
 
-#: apps/register/models.py:359
+#: apps/register/models.py:378
 msgid "The end date is before the start date."
 msgstr ""
 
-#: apps/register/models.py:366
+#: apps/register/models.py:385
 msgid "Owner"
 msgstr ""
 
-#: apps/register/models.py:367
+#: apps/register/models.py:386
 msgid "Billing contact"
 msgstr ""
 
-#: apps/register/models.py:380
+#: apps/register/models.py:399
 msgid "contact"
 msgstr ""
 
@@ -5121,28 +5426,71 @@ msgid ""
 "first."
 msgstr ""
 
-#: apps/register/templates/register/person_detail.html:13
-#: apps/register/templates/register/unit_detail.html:16
-msgid "Restore"
+#: apps/register/templates/register/person_delete.html:3
+#: apps/register/templates/register/person_delete.html:23
+#, python-format
+msgid "Delete %(name)s?"
 msgstr ""
 
-#: apps/register/templates/register/person_detail.html:13
+#: apps/register/templates/register/person_delete.html:7
+#, python-format
+msgid "%(name)s cannot be deleted"
+msgstr ""
+
+#: apps/register/templates/register/person_delete.html:8
+msgid ""
+"Only someone entered by mistake can be deleted. This person already has "
+"history in Metra:"
+msgstr ""
+
+#: apps/register/templates/register/person_delete.html:12
+msgid ""
+"Archive the person instead: they leave the lists and mailings, and invoices "
+"and other records keep their name."
+msgstr ""
+
+#: apps/register/templates/register/person_delete.html:17
+#: apps/register/templates/register/person_detail.html:17
 #: apps/register/templates/register/unit_detail.html:16
 msgid "Archive"
 msgstr ""
 
-#: apps/register/templates/register/person_detail.html:21
+#: apps/register/templates/register/person_delete.html:25
+msgid ""
+"The person and their details are removed from the register. This cannot be "
+"undone."
+msgstr ""
+
+#: apps/register/templates/register/person_delete.html:27
+msgid "They are removed as a contact of:"
+msgstr ""
+
+#: apps/register/templates/register/person_delete.html:30
+msgid "The history keeps a record that the person was deleted."
+msgstr ""
+
+#: apps/register/templates/register/person_delete.html:34
+#, python-format
+msgid "Delete %(name)s"
+msgstr ""
+
+#: apps/register/templates/register/person_detail.html:17
+#: apps/register/templates/register/unit_detail.html:16
+msgid "Restore"
+msgstr ""
+
+#: apps/register/templates/register/person_detail.html:31
 #, python-format
 msgid "Bounced %(date)s"
 msgstr ""
 
-#: apps/register/templates/register/person_detail.html:21
+#: apps/register/templates/register/person_detail.html:31
 msgid ""
 "Email to this address could not be delivered. Check the address with the "
 "person and correct it."
 msgstr ""
 
-#: apps/register/templates/register/person_detail.html:41
+#: apps/register/templates/register/person_detail.html:51
 msgid "Not linked to any unit."
 msgstr ""
 
@@ -5169,10 +5517,6 @@ msgstr ""
 #: apps/register/templates/register/person_list.html:19
 #: apps/register/templates/register/unit_list.html:36
 msgid "All tags"
-msgstr ""
-
-#: apps/register/templates/register/unit_detail.html:12
-msgid "More"
 msgstr ""
 
 #: apps/register/templates/register/unit_detail.html:40
@@ -5267,11 +5611,23 @@ msgstr ""
 msgid "Member self-service"
 msgstr ""
 
-#: apps/selfservice/forms.py:33
+#: apps/selfservice/forms.py:9
+msgid "Add a photo of the meter with the reading."
+msgstr ""
+
+#: apps/selfservice/forms.py:29
+msgid "Take a photo where the numbers can be read."
+msgstr ""
+
+#: apps/selfservice/forms.py:31
+msgid "You have sent a photo. Add a new one only to replace it."
+msgstr ""
+
+#: apps/selfservice/forms.py:64
 msgid "We send you messages by email, so it cannot be empty."
 msgstr ""
 
-#: apps/selfservice/forms.py:35
+#: apps/selfservice/forms.py:66
 msgid "We send you messages by SMS, so it cannot be empty."
 msgstr ""
 
@@ -5295,23 +5651,23 @@ msgstr ""
 msgid "self-service links"
 msgstr ""
 
-#: apps/selfservice/public.py:179
+#: apps/selfservice/public.py:187
 msgid "Thank you. Your reading is saved."
 msgstr ""
 
-#: apps/selfservice/public.py:187
+#: apps/selfservice/public.py:195
 msgid "Thank you. You will get the newsletter."
 msgstr ""
 
-#: apps/selfservice/public.py:189
+#: apps/selfservice/public.py:197
 msgid "You will not get the newsletter."
 msgstr ""
 
-#: apps/selfservice/public.py:196
+#: apps/selfservice/public.py:204
 msgid "Thank you. Your contact details are updated."
 msgstr ""
 
-#: apps/selfservice/public.py:198
+#: apps/selfservice/public.py:206
 msgid "Nothing was changed."
 msgstr ""
 
@@ -5370,88 +5726,98 @@ msgstr ""
 msgid "Enter the number on the meter by %(closes)s."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:24
+#: apps/selfservice/templates/selfservice/member.html:19
+#: apps/selfservice/templates/selfservice/member.html:30
+msgid "Your photo of the meter"
+msgstr ""
+
+#: apps/selfservice/templates/selfservice/member.html:19
+#: apps/selfservice/templates/selfservice/member.html:30
+msgid "The photo you sent"
+msgstr ""
+
+#: apps/selfservice/templates/selfservice/member.html:25
 msgid "Change reading"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:24
+#: apps/selfservice/templates/selfservice/member.html:25
 msgid "Save reading"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:27
+#: apps/selfservice/templates/selfservice/member.html:28
 #, python-format
 msgid "The reading %(value)s was registered on %(date)s."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:28
+#: apps/selfservice/templates/selfservice/member.html:29
 msgid "The reading round is closed, so it can no longer be changed here."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:30
+#: apps/selfservice/templates/selfservice/member.html:32
 msgid "The reading round is not open, so no reading can be entered here."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:36
+#: apps/selfservice/templates/selfservice/member.html:38
 msgid "Your contact details"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:37
+#: apps/selfservice/templates/selfservice/member.html:39
 msgid "Correct anything that is wrong or missing and save."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:43
+#: apps/selfservice/templates/selfservice/member.html:45
 msgid "Save contact details"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:49
+#: apps/selfservice/templates/selfservice/member.html:51
 msgid "Your invoices"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:54
+#: apps/selfservice/templates/selfservice/member.html:56
 #, python-format
 msgid "due %(date)s"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:63
+#: apps/selfservice/templates/selfservice/member.html:65
 msgid ""
 "We sometimes send a newsletter by email about what is going on. Messages "
 "about the service itself, such as disruptions, reach you either way."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:68
+#: apps/selfservice/templates/selfservice/member.html:70
 msgid "Do you want the newsletter?"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:70
+#: apps/selfservice/templates/selfservice/member.html:72
 msgid "Yes, send me the newsletter by email"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:71
+#: apps/selfservice/templates/selfservice/member.html:73
 msgid "No, thank you"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:74
+#: apps/selfservice/templates/selfservice/member.html:76
 msgid "Add your email address above to get it."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:75
+#: apps/selfservice/templates/selfservice/member.html:77
 msgid "Save my choice"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:81
+#: apps/selfservice/templates/selfservice/member.html:83
 msgid "Others in your household"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:87
+#: apps/selfservice/templates/selfservice/member.html:89
 msgid "To change their details, use their own link or contact us."
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:95
+#: apps/selfservice/templates/selfservice/member.html:97
 #, python-format
 msgid "Contact %(name)s"
 msgstr ""
 
-#: apps/selfservice/templates/selfservice/member.html:100
+#: apps/selfservice/templates/selfservice/member.html:102
 msgid "This page is personal. Do not share the link."
 msgstr ""
 
@@ -5733,6 +6099,81 @@ msgstr ""
 msgid "Can run the setup wizard"
 msgstr ""
 
+#: apps/setup/setup_template.py:49
+#, python-format
+msgid "%(key)s must be a list."
+msgstr ""
+
+#: apps/setup/setup_template.py:62
+msgid "A setup template is a JSON object."
+msgstr ""
+
+#: apps/setup/setup_template.py:65
+#, python-format
+msgid "This Metra reads setup templates of version %(version)s."
+msgstr ""
+
+#: apps/setup/setup_template.py:73
+msgid "Every unit type needs a name."
+msgstr ""
+
+#: apps/setup/setup_template.py:76
+#, python-format
+msgid "The unit type %(name)s is there twice."
+msgstr ""
+
+#: apps/setup/setup_template.py:90
+#, python-format
+msgid "%(what)s: there is no unit type %(name)s in the template."
+msgstr ""
+
+#: apps/setup/setup_template.py:99
+msgid "Every field needs a label."
+msgstr ""
+
+#: apps/setup/setup_template.py:106
+#, python-format
+msgid "%(label)s: unknown field type."
+msgstr ""
+
+#: apps/setup/setup_template.py:110
+#, python-format
+msgid "%(label)s: a choice field needs options."
+msgstr ""
+
+#: apps/setup/setup_template.py:115
+#, python-format
+msgid "%(label)s: two fields have the key %(key)s."
+msgstr ""
+
+#: apps/setup/setup_template.py:133
+msgid "Every reading type needs a name."
+msgstr ""
+
+#: apps/setup/setup_template.py:143
+#, python-format
+msgid "%(name)s: decimals must be 0 to 3."
+msgstr ""
+
+#: apps/setup/setup_template.py:166
+msgid "Every fee plan needs a name."
+msgstr ""
+
+#: apps/setup/setup_template.py:179
+#, python-format
+msgid "%(name)s: every line needs a text and a kind."
+msgstr ""
+
+#: apps/setup/setup_template.py:185
+#, python-format
+msgid "%(name)s: %(line)s has no valid price."
+msgstr ""
+
+#: apps/setup/setup_template.py:192
+#, python-format
+msgid "%(name)s: %(line)s needs one of the template's reading types."
+msgstr ""
+
 #: apps/setup/templates/setup/_form.html:7
 msgid "Save and continue"
 msgstr ""
@@ -5965,15 +6406,15 @@ msgstr ""
 msgid "Setup is done. You can run it again from Settings."
 msgstr ""
 
-#: config/settings.py:195
+#: config/settings.py:203
 msgid "Swedish"
 msgstr ""
 
-#: config/settings.py:196
+#: config/settings.py:204
 msgid "English"
 msgstr ""
 
-#: config/settings.py:197
+#: config/settings.py:205
 msgid "Finnish (machine translated)"
 msgstr ""
 

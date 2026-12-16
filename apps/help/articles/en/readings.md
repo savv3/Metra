@@ -66,3 +66,20 @@ A link for a round works until the round closes. Making a new link stops the
 person's earlier one, and links can be stopped by hand.
 
 The texts are under **Settings > Messages > Message templates**.
+
+## Photo of the meter
+
+An admin chooses, per reading type, under **Photo of the meter** whether
+members reporting through their link add a photo: **No photo** (the
+default), **Members may add a photo** or **Members must add a photo**. On a
+phone the member can take the photo there and then or pick one already
+taken. When a photo is required, it is needed for a new reading and whenever
+the member changes the value.
+
+Staff can always add, replace or remove a photo when entering or correcting a
+reading. A reading with a photo shows a **Photo** link on the round page and
+the photo on the reading's page; only signed-in users who may see readings
+can open it, and the member sees their own photo on their page.
+
+Photos are made smaller and saved again without location, camera or time
+data. They are kept with the data and backups and deleted with the reading.

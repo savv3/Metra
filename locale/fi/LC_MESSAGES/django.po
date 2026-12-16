@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 21:15+0200\n"
+"POT-Creation-Date: 2026-12-16 11:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,14 +18,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:17 apps/register/models.py:376
+#: apps/accounts/admin.py:17 apps/register/models.py:395
 msgid "role"
 msgstr "rooli"
 
 #: apps/accounts/admin.py:32 apps/invoicing/models.py:143
-#: apps/messaging/models.py:341 apps/readings/models.py:24
+#: apps/messaging/models.py:341 apps/readings/models.py:28
 #: apps/register/models.py:57 apps/register/models.py:115
-#: apps/register/models.py:129 apps/register/models.py:333
+#: apps/register/models.py:129 apps/register/models.py:352
 msgid "name"
 msgstr "nimi"
 
@@ -33,16 +33,16 @@ msgstr "nimi"
 msgid "waiting for invitation"
 msgstr "odottaa kutsua"
 
-#: apps/accounts/admin.py:56
+#: apps/accounts/admin.py:61
 msgid "Send a new invitation link to the selected users"
 msgstr "Lähetä uusi kutsulinkki valituille käyttäjille"
 
-#: apps/accounts/admin.py:66
+#: apps/accounts/admin.py:71
 #, python-format
 msgid "%(user)s has already chosen a password, so no invitation was sent."
 msgstr "%(user)s on jo valinnut salasanan, joten kutsua ei lähetetty."
 
-#: apps/accounts/admin.py:82
+#: apps/accounts/admin.py:87
 #, python-format
 msgid ""
 "The invitation to %(email)s could not be sent (%(error)s). Send them this "
@@ -51,20 +51,29 @@ msgstr ""
 "Kutsua osoitteeseen %(email)s ei voitu lähettää (%(error)s). Lähetä tämä "
 "linkki itse; se toimii muutaman päivän ja vain kerran: %(link)s"
 
-#: apps/accounts/admin.py:89 apps/setup/views.py:264
+#: apps/accounts/admin.py:94 apps/setup/views.py:264
 #, python-format
 msgid "Invitation sent to %(email)s."
 msgstr "Kutsu lähetetty osoitteeseen %(email)s."
 
-#: apps/accounts/admin.py:94
+#: apps/accounts/admin.py:99
 #, python-format
 msgid ""
 "Email is not set up, so no invitation was sent. Send %(email)s this link "
 "yourself; it works for a few days and only once: %(link)s"
 msgstr ""
-"Sähköpostia ei ole määritetty, joten kutsua ei lähetetty. Lähetä tämä linkki"
-" itse osoitteeseen %(email)s; se toimii muutaman päivän ja vain kerran: "
+"Sähköpostia ei ole määritetty, joten kutsua ei lähetetty. Lähetä tämä linkki "
+"itse osoitteeseen %(email)s; se toimii muutaman päivän ja vain kerran: "
 "%(link)s"
+
+#: apps/accounts/admin.py:110
+#, python-format
+msgid ""
+"No email was sent. Send %(email)s this link yourself; it works for a few "
+"days and only once: %(link)s"
+msgstr ""
+"Sähköpostia ei lähetetty. Lähetä tämä linkki itse osoitteeseen %(email)s; se "
+"toimii muutaman päivän ja vain kerran: %(link)s"
 
 #: apps/accounts/apps.py:7
 msgid "Access"
@@ -76,9 +85,9 @@ msgstr "Käyttöoikeudet"
 #: apps/messaging/templates/messaging/compose.html:21
 #: apps/register/csv_io.py:521 apps/register/models.py:274
 #: apps/register/templates/register/_person_results.html:8
-#: apps/register/templates/register/person_detail.html:20
-#: apps/register/templates/register/unit_detail.html:66
-#: apps/setup/forms.py:142 apps/setup/templates/setup/messaging.html:4
+#: apps/register/templates/register/person_detail.html:30
+#: apps/register/templates/register/unit_detail.html:66 apps/setup/forms.py:142
+#: apps/setup/templates/setup/messaging.html:4
 msgid "Email"
 msgstr "Sähköposti"
 
@@ -88,51 +97,62 @@ msgstr "Toimii myös käyttäjätunnuksena."
 
 #: apps/accounts/forms.py:31
 #: apps/register/templates/register/person_form.html:13
-#: apps/register/templates/register/unit_detail.html:65
-#: apps/setup/forms.py:143
+#: apps/register/templates/register/unit_detail.html:65 apps/setup/forms.py:143
 msgid "Role"
 msgstr "Rooli"
 
-#: apps/accounts/forms.py:45 apps/setup/forms.py:152
+#: apps/accounts/forms.py:33
+msgid "Email them the invitation"
+msgstr "Lähetä kutsu sähköpostilla"
+
+#: apps/accounts/forms.py:37
+msgid ""
+"A link where they choose their own password. Untick to get the link on the "
+"next page and send it yourself."
+msgstr ""
+"Linkki, jossa käyttäjä valitsee oman salasanansa. Poista valinta, niin saat "
+"linkin seuraavalle sivulle ja voit lähettää sen itse."
+
+#: apps/accounts/forms.py:54 apps/setup/forms.py:152
 msgid "Someone already has this email as their username."
 msgstr "Tämä sähköpostiosoite on jo jonkun käyttäjätunnus."
 
-#: apps/accounts/invites.py:50
+#: apps/accounts/invites.py:52
 #: apps/selfservice/templates/selfservice/base.html:9
 #: apps/selfservice/templates/selfservice/base.html:18 templates/base.html:7
 #: templates/base.html:24
 msgid "Metra"
 msgstr "Metra"
 
-#: apps/accounts/invites.py:55
+#: apps/accounts/invites.py:57
 #, python-format
 msgid "Your account for %(organisation)s"
 msgstr "Käyttäjätilisi: %(organisation)s"
 
-#: apps/accounts/invites.py:57
+#: apps/accounts/invites.py:59
 #, python-format
 msgid "%(inviter)s has made you an account for %(organisation)s in Metra."
 msgstr ""
-"%(inviter)s on luonut sinulle käyttäjätilin organisaatiolle %(organisation)s"
-" Metrassa."
+"%(inviter)s on luonut sinulle käyttäjätilin organisaatiolle %(organisation)s "
+"Metrassa."
 
-#: apps/accounts/invites.py:59
+#: apps/accounts/invites.py:61
 #, python-format
 msgid "You have an account for %(organisation)s in Metra."
 msgstr "Sinulla on käyttäjätili organisaatiolle %(organisation)s Metrassa."
 
-#: apps/accounts/invites.py:61
+#: apps/accounts/invites.py:63
 #: apps/selfservice/templates/selfservice/print.html:59
 #, python-format
 msgid "Hello %(name)s,"
 msgstr "Hei %(name)s,"
 
-#: apps/accounts/invites.py:65
+#: apps/accounts/invites.py:67
 #, python-format
 msgid "Your username is %(username)s."
 msgstr "Käyttäjätunnuksesi on %(username)s."
 
-#: apps/accounts/invites.py:67
+#: apps/accounts/invites.py:69
 #, python-format
 msgid ""
 "Choose your password here:\n"
@@ -141,15 +161,15 @@ msgstr ""
 "Valitse salasanasi täällä:\n"
 "%(link)s"
 
-#: apps/accounts/invites.py:70
+#: apps/accounts/invites.py:72
 msgid ""
 "The link works for a few days and only once. If it has stopped working, ask "
 "for a new one."
 msgstr ""
-"Linkki toimii muutaman päivän ja vain kerran. Jos se on lakannut toimimasta,"
-" pyydä uusi."
+"Linkki toimii muutaman päivän ja vain kerran. Jos se on lakannut toimimasta, "
+"pyydä uusi."
 
-#: apps/accounts/invites.py:76
+#: apps/accounts/invites.py:78
 msgid ""
 "After choosing your password you set up two-factor login with an "
 "authenticator app on your phone."
@@ -200,8 +220,7 @@ msgstr "Tiedot"
 msgid "Username"
 msgstr "Käyttäjätunnus"
 
-#: apps/accounts/templates/accounts/profile.html:15
-#: apps/register/csv_io.py:466
+#: apps/accounts/templates/accounts/profile.html:15 apps/register/csv_io.py:466
 #: apps/register/templates/register/_person_results.html:7
 #: apps/register/templates/register/_unit_results.html:7
 #: apps/register/templates/register/import_preview.html:36
@@ -238,10 +257,8 @@ msgstr "Kirjaudut sisään salasanalla ja todennussovelluksen koodilla."
 
 #: apps/accounts/templates/accounts/profile.html:34
 msgid ""
-"Required for your account. Set it up with an authenticator app on your "
-"phone."
-msgstr ""
-"Pakollinen tilillesi. Ota se käyttöön puhelimen todennussovelluksella."
+"Required for your account. Set it up with an authenticator app on your phone."
+msgstr "Pakollinen tilillesi. Ota se käyttöön puhelimen todennussovelluksella."
 
 #: apps/accounts/templates/accounts/profile.html:36
 msgid ""
@@ -299,19 +316,19 @@ msgstr "Vaihda salasana"
 
 #: apps/accounts/templates/admin/accounts/invite_user_form.html:6
 msgid ""
-"The new user gets an email with a link where they choose their own password."
-" Admins then set up two-factor login. The link works for a few days and only"
-" once; you can send a new one from the list of users."
+"The new user gets an email with a link where they choose their own password. "
+"Admins then set up two-factor login. The link works for a few days and only "
+"once; you can send a new one from the list of users."
 msgstr ""
-"Uusi käyttäjä saa sähköpostin, jossa on linkki oman salasanan valitsemiseen."
-" Ylläpitäjät ottavat sen jälkeen käyttöön kaksivaiheisen tunnistautumisen. "
+"Uusi käyttäjä saa sähköpostin, jossa on linkki oman salasanan valitsemiseen. "
+"Ylläpitäjät ottavat sen jälkeen käyttöön kaksivaiheisen tunnistautumisen. "
 "Linkki toimii muutaman päivän ja vain kerran; voit lähettää uuden "
 "käyttäjäluettelosta."
 
 #: apps/backups/apps.py:7 apps/backups/templates/backups/backup_list.html:3
 #: apps/backups/templates/backups/backup_list.html:7
-#: apps/backups/templates/backups/restore.html:5
-#: apps/core/settings_page.py:297 apps/core/settings_page.py:300
+#: apps/backups/templates/backups/restore.html:5 apps/core/settings_page.py:297
+#: apps/core/settings_page.py:300
 msgid "Backups"
 msgstr "Varmuuskopiot"
 
@@ -479,10 +496,10 @@ msgid ""
 "taken every night at %(time)s, before every upgrade, before a CSV import, "
 "before deleting a unit type or field, and whenever you take one here."
 msgstr ""
-"Tilannevedos on kopio koko rekisteristä ja kaikista ladatuista tiedostoista."
-" Sellainen otetaan joka yö klo %(time)s, ennen jokaista päivitystä, ennen "
-"CSV-tuontia, ennen yksikkötyypin tai kentän poistoa ja aina kun otat "
-"sellaisen täällä."
+"Tilannevedos on kopio koko rekisteristä ja kaikista ladatuista tiedostoista. "
+"Sellainen otetaan joka yö klo %(time)s, ennen jokaista päivitystä, ennen CSV-"
+"tuontia, ennen yksikkötyypin tai kentän poistoa ja aina kun otat sellaisen "
+"täällä."
 
 #: apps/backups/templates/backups/backup_list.html:19
 #, python-format
@@ -491,8 +508,8 @@ msgid ""
 "%(weeks)s weeks and the newest of each month for %(months)s months. "
 "Snapshots taken by hand stay until you delete them."
 msgstr ""
-"Jokainen tilannevedos säilytetään %(days)s päivää, sen jälkeen kunkin viikon"
-" uusin %(weeks)s viikkoa ja kunkin kuukauden uusin %(months)s kuukautta. "
+"Jokainen tilannevedos säilytetään %(days)s päivää, sen jälkeen kunkin viikon "
+"uusin %(weeks)s viikkoa ja kunkin kuukauden uusin %(months)s kuukautta. "
 "Käsin otetut tilannevedokset säilyvät, kunnes poistat ne."
 
 #: apps/backups/templates/backups/backup_list.html:24
@@ -544,7 +561,8 @@ msgid "Where"
 msgstr "Sijainti"
 
 #: apps/backups/templates/backups/backup_list.html:51
-#: apps/readings/templates/readings/_unit_readings.html:12
+#: apps/readings/templates/readings/_unit_readings.html:16
+#: apps/readings/templates/readings/_unit_readings.html:54
 #: apps/register/templates/register/unit_detail.html:68
 #: apps/selfservice/templates/selfservice/round_links.html:44
 msgid "Actions"
@@ -563,6 +581,7 @@ msgid "Restore…"
 msgstr "Palauta…"
 
 #: apps/backups/templates/backups/backup_list.html:69
+#: apps/register/templates/register/person_detail.html:21
 msgid "Delete"
 msgstr "Poista"
 
@@ -623,11 +642,11 @@ msgstr ""
 
 #: apps/backups/templates/backups/restore.html:17
 msgid ""
-"A snapshot of the data as it is now is taken first, so this can be undone by"
-" restoring that one."
+"A snapshot of the data as it is now is taken first, so this can be undone by "
+"restoring that one."
 msgstr ""
-"Ensin otetaan tilannevedos nykyisistä tiedoista, joten palautuksen voi perua"
-" palauttamalla sen."
+"Ensin otetaan tilannevedos nykyisistä tiedoista, joten palautuksen voi perua "
+"palauttamalla sen."
 
 #: apps/backups/templates/backups/restore.html:20
 msgid "What changes"
@@ -641,14 +660,14 @@ msgstr "Nyt"
 msgid "In the snapshot"
 msgstr "Tilannevedoksessa"
 
-#: apps/backups/templates/backups/restore.html:33
-#: apps/register/unitwords.py:23
+#: apps/backups/templates/backups/restore.html:33 apps/register/unitwords.py:23
 msgid "Units"
 msgstr "Yksiköt"
 
 #: apps/backups/templates/backups/restore.html:33
 #: apps/core/templatetags/nav.py:21
 #: apps/register/templates/register/_person_results.html:3
+#: apps/register/templates/register/person_delete.html:5
 #: apps/register/templates/register/person_detail.html:5
 #: apps/register/templates/register/person_form.html:5
 #: apps/register/templates/register/person_list.html:3
@@ -660,7 +679,7 @@ msgstr "Henkilöt"
 #: apps/core/settings_page.py:194 apps/core/templatetags/nav.py:22
 #: apps/readings/apps.py:7
 #: apps/readings/templates/readings/_round_results.html:3
-#: apps/readings/templates/readings/_unit_readings.html:3
+#: apps/readings/templates/readings/_unit_readings.html:4
 #: apps/readings/templates/readings/round_detail.html:5
 #: apps/readings/templates/readings/round_detail.html:23
 #: apps/readings/templates/readings/round_form.html:5
@@ -696,10 +715,10 @@ msgstr "Poistettavat laaditut laskut:"
 msgid "Payments that would be removed:"
 msgstr "Poistettavat maksut:"
 
-#: apps/backups/templates/backups/restore.html:50
-#: apps/invoicing/delivery.py:59 apps/invoicing/models.py:429
-#: apps/invoicing/models.py:719 apps/invoicing/models.py:780
-#: apps/invoicing/models.py:820 apps/invoicing/models.py:860
+#: apps/backups/templates/backups/restore.html:50 apps/invoicing/delivery.py:59
+#: apps/invoicing/models.py:429 apps/invoicing/models.py:719
+#: apps/invoicing/models.py:780 apps/invoicing/models.py:820
+#: apps/invoicing/models.py:860
 msgid "invoice"
 msgstr "lasku"
 
@@ -730,9 +749,14 @@ msgstr "Palauta tämä tilannevedos"
 #: apps/messaging/templates/messaging/newsletter_compose.html:37
 #: apps/plugins/templates/plugins/plugin_settings.html:31
 #: apps/plugins/templates/plugins/plugin_turn_off.html:20
-#: apps/readings/templates/readings/reading_form.html:31
+#: apps/readings/templates/readings/meter_change_delete.html:21
+#: apps/readings/templates/readings/meter_change_form.html:33
+#: apps/readings/templates/readings/reading_delete.html:26
+#: apps/readings/templates/readings/reading_form.html:52
 #: apps/readings/templates/readings/round_form.html:21
 #: apps/register/templates/register/import_upload.html:21
+#: apps/register/templates/register/person_delete.html:20
+#: apps/register/templates/register/person_delete.html:35
 #: apps/register/templates/register/person_form.html:39
 #: apps/register/templates/register/unit_form.html:30
 msgid "Cancel"
@@ -753,7 +777,7 @@ msgstr "Tilannevedos otettu: %(name)s"
 msgid "The snapshot could not be deleted: %(error)s"
 msgstr "Tilannevedosta ei voitu poistaa: %(error)s"
 
-#: apps/backups/views.py:67
+#: apps/backups/views.py:67 apps/register/views.py:334
 #, python-format
 msgid "Deleted %(name)s."
 msgstr "Poistettu: %(name)s."
@@ -823,8 +847,9 @@ msgstr "luonut"
 #: apps/core/models.py:37 apps/invoicing/models.py:319
 #: apps/invoicing/models.py:423 apps/invoicing/models.py:791
 #: apps/messaging/models.py:85 apps/messaging/models.py:181
-#: apps/notifications/models.py:28 apps/readings/models.py:111
-#: apps/register/models.py:236 apps/selfservice/models.py:76
+#: apps/notifications/models.py:28 apps/readings/models.py:131
+#: apps/readings/models.py:317 apps/register/models.py:236
+#: apps/selfservice/models.py:76
 msgid "created"
 msgstr "luotu"
 
@@ -903,7 +928,7 @@ msgstr "Lisäkentät jokaiselle henkilölle nimen ja yhteystietojen lisäksi."
 #: apps/register/csv_io.py:528
 #: apps/register/templates/register/_person_results.html:11
 #: apps/register/templates/register/_unit_results.html:11
-#: apps/register/templates/register/person_detail.html:25
+#: apps/register/templates/register/person_detail.html:35
 #: apps/register/templates/register/unit_detail.html:29
 msgid "Tags"
 msgstr "Tunnisteet"
@@ -1040,15 +1065,15 @@ msgstr "Hätätilanteet"
 
 #: apps/core/templates/core/_contact.html:13 apps/register/csv_io.py:522
 #: apps/register/templates/register/_person_results.html:9
-#: apps/register/templates/register/person_detail.html:22
+#: apps/register/templates/register/person_detail.html:32
 #: apps/register/templates/register/unit_detail.html:67
 msgid "Phone"
 msgstr "Puhelin"
 
-#: apps/core/templates/core/_contact.html:16 apps/readings/views.py:149
+#: apps/core/templates/core/_contact.html:16 apps/readings/views.py:156
 #: apps/register/templates/register/_person_results.html:10
 #: apps/register/templates/register/_unit_results.html:9
-#: apps/register/templates/register/person_detail.html:24
+#: apps/register/templates/register/person_detail.html:34
 #: apps/register/templates/register/unit_detail.html:26
 msgid "Address"
 msgstr "Osoite"
@@ -1247,7 +1272,8 @@ msgid "Reference given"
 msgstr "Annettu viite"
 
 #: apps/invoicing/forms.py:97 apps/invoicing/views.py:510
-#: apps/readings/views.py:158
+#: apps/readings/templates/readings/_unit_readings.html:53
+#: apps/readings/views.py:165
 msgid "Note"
 msgstr "Huomautus"
 
@@ -1363,7 +1389,7 @@ msgstr "laskutusasetukset"
 msgid "Number %(number)s is already used; numbers cannot repeat."
 msgstr "Numero %(number)s on jo käytössä; numerot eivät voi toistua."
 
-#: apps/invoicing/models.py:145 apps/readings/models.py:27
+#: apps/invoicing/models.py:145 apps/readings/models.py:31
 #: apps/register/models.py:144 apps/register/models.py:168
 msgid "unit type"
 msgstr "yksikkötyyppi"
@@ -1377,7 +1403,7 @@ msgid "in use"
 msgstr "käytössä"
 
 #: apps/invoicing/models.py:156 apps/invoicing/models.py:721
-#: apps/readings/models.py:46 apps/register/models.py:139
+#: apps/readings/models.py:66 apps/register/models.py:139
 msgid "description"
 msgstr "kuvaus"
 
@@ -1395,9 +1421,9 @@ msgstr "Kiinteä maksu"
 
 #: apps/invoicing/models.py:177
 #: apps/readings/templates/readings/_round_results.html:10
-#: apps/readings/templates/readings/_unit_readings.html:10
-#: apps/readings/templates/readings/reading_form.html:11
-#: apps/readings/views.py:153
+#: apps/readings/templates/readings/_unit_readings.html:14
+#: apps/readings/templates/readings/reading_form.html:23
+#: apps/readings/views.py:160
 msgid "Usage"
 msgstr "Kulutus"
 
@@ -1434,8 +1460,9 @@ msgstr "Vain kiinteille maksuille."
 
 #: apps/invoicing/models.py:202 apps/invoicing/models.py:377
 #: apps/invoicing/models.py:723 apps/messaging/models.py:165
-#: apps/readings/models.py:200 apps/register/models.py:348
-#: apps/register/models.py:371 apps/selfservice/models.py:58
+#: apps/readings/models.py:225 apps/readings/models.py:281
+#: apps/register/models.py:367 apps/register/models.py:390
+#: apps/selfservice/models.py:58
 msgid "unit"
 msgstr "yksikkö"
 
@@ -1447,8 +1474,8 @@ msgstr "Esimerkiksi kpl."
 msgid "VAT rate (%)"
 msgstr "ALV-prosentti (%)"
 
-#: apps/invoicing/models.py:213 apps/readings/models.py:50
-#: apps/readings/models.py:94
+#: apps/invoicing/models.py:213 apps/readings/models.py:70
+#: apps/readings/models.py:114 apps/readings/models.py:285
 msgid "reading type"
 msgstr "lukematyyppi"
 
@@ -1514,7 +1541,7 @@ msgid "price tier"
 msgstr "hintaporras"
 
 #: apps/invoicing/models.py:286 apps/invoicing/models.py:390
-#: apps/readings/models.py:99
+#: apps/readings/models.py:119
 msgid "period"
 msgstr "jakso"
 
@@ -1542,7 +1569,7 @@ msgstr ""
 "Jakson viimeinen päivä. Arvonlisävero kohdistuu kuukaudelle, jolloin jakso "
 "päättyy, laskujen päivämäärästä riippumatta."
 
-#: apps/invoicing/models.py:306 apps/readings/models.py:119
+#: apps/invoicing/models.py:306 apps/readings/models.py:139
 msgid "reading rounds"
 msgstr "lukemakierrokset"
 
@@ -1565,7 +1592,7 @@ msgstr "Laskut %(period)s"
 
 #: apps/invoicing/models.py:355
 #: apps/invoicing/templates/invoicing/_invoice_results.html:19
-#: apps/readings/models.py:87
+#: apps/readings/models.py:107
 msgid "Draft"
 msgstr "Luonnos"
 
@@ -1599,7 +1626,7 @@ msgid "Credit note"
 msgstr "Hyvityslasku"
 
 #: apps/invoicing/models.py:366 apps/messaging/models.py:75
-#: apps/messaging/models.py:176 apps/register/models.py:335
+#: apps/messaging/models.py:176 apps/register/models.py:354
 msgid "status"
 msgstr "tila"
 
@@ -1761,7 +1788,7 @@ msgid "reference given"
 msgstr "annettu viite"
 
 #: apps/invoicing/models.py:830 apps/messaging/models.py:287
-#: apps/readings/models.py:224
+#: apps/readings/models.py:249 apps/readings/models.py:308
 msgid "note"
 msgstr "huomautus"
 
@@ -1824,12 +1851,12 @@ msgstr "Lajille %(type)s ei ole valittu lukemakierrosta."
 msgid "No %(type)s reading in %(round)s."
 msgstr "Ei lajin %(type)s lukemaa kierroksella %(round)s."
 
-#: apps/invoicing/runs.py:80
+#: apps/invoicing/runs.py:83
 #, python-format
 msgid "No earlier %(type)s reading to count usage from."
 msgstr "Ei aiempaa lajin %(type)s lukemaa, josta kulutus voitaisiin laskea."
 
-#: apps/invoicing/runs.py:82
+#: apps/invoicing/runs.py:85
 #, python-format
 msgid "%(type)s is lower than the previous reading."
 msgstr "%(type)s on pienempi kuin edellinen lukema."
@@ -1849,7 +1876,7 @@ msgstr "Numero"
 #: apps/invoicing/views.py:450
 #: apps/messaging/templates/messaging/batch_detail.html:66
 #: apps/readings/templates/readings/_round_results.html:7
-#: apps/readings/views.py:148 apps/register/models.py:155
+#: apps/readings/views.py:155 apps/register/models.py:155
 #: apps/register/unitwords.py:22
 #: apps/selfservice/templates/selfservice/print.html:26
 #: apps/selfservice/templates/selfservice/round_links.html:39
@@ -1866,7 +1893,9 @@ msgid "Recipient"
 msgstr "Vastaanottaja"
 
 #: apps/invoicing/templates/invoicing/_invoice_results.html:10
-#: apps/invoicing/views.py:505 apps/register/models.py:161
+#: apps/invoicing/views.py:505
+#: apps/readings/templates/readings/_unit_readings.html:49
+#: apps/register/models.py:161
 msgid "Date"
 msgstr "Päivämäärä"
 
@@ -1905,8 +1934,8 @@ msgstr "Erääntynyt"
 
 #: apps/invoicing/templates/invoicing/_invoice_results.html:25
 #: apps/invoicing/templates/invoicing/run_detail.html:59
-#: apps/readings/templates/readings/_round_row.html:32
-#: apps/readings/templates/readings/_unit_readings.html:23
+#: apps/readings/templates/readings/_round_row.html:33
+#: apps/readings/templates/readings/_unit_readings.html:28
 msgid "Check"
 msgstr "Tarkista"
 
@@ -1958,8 +1987,8 @@ msgid ""
 "Payments and reminder fees as a CSV file for the bookkeeping. Leave a date "
 "empty for no limit."
 msgstr ""
-"Maksut ja muistutusmaksut CSV-tiedostona kirjanpitoa varten. Jätä päivämäärä"
-" tyhjäksi, jos et halua rajata."
+"Maksut ja muistutusmaksut CSV-tiedostona kirjanpitoa varten. Jätä päivämäärä "
+"tyhjäksi, jos et halua rajata."
 
 #: apps/invoicing/templates/invoicing/export_payments.html:10
 msgid "Download CSV"
@@ -2001,7 +2030,7 @@ msgstr "Tarkista ennen laatimista"
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:74
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:141
 #: apps/invoicing/views.py:451 apps/invoicing/views.py:508
-#: apps/selfservice/templates/selfservice/member.html:54
+#: apps/selfservice/templates/selfservice/member.html:56
 msgid "Reference"
 msgstr "Viite"
 
@@ -2222,8 +2251,8 @@ msgstr ""
 #: apps/invoicing/templates/invoicing/overdue_list.html:36
 #, python-format
 msgid ""
-"Reminders have no fee (see <a href=\"%(billing_url)s\">invoice settings</a>)"
-" and give %(days)s days to pay."
+"Reminders have no fee (see <a href=\"%(billing_url)s\">invoice settings</a>) "
+"and give %(days)s days to pay."
 msgstr ""
 "Muistutuksista ei peritä maksua (katso <a "
 "href=\"%(billing_url)s\">laskutusasetukset</a>), ja maksuaikaa annetaan "
@@ -2292,7 +2321,7 @@ msgid "Customer"
 msgstr "Asiakas"
 
 #: apps/invoicing/templates/invoicing/pdf/invoices.html:79
-#: apps/readings/views.py:150
+#: apps/readings/views.py:157
 msgid "Period"
 msgstr "Ajanjakso"
 
@@ -2359,8 +2388,8 @@ msgid_plural ""
 "%(count)s drafts to check. Enter the missing reading or fix the lines, then "
 "rebuild:"
 msgstr[0] ""
-"%(count)s luonnos tarkistettavana. Syötä puuttuva lukema tai korjaa rivit ja"
-" muodosta sitten uudelleen:"
+"%(count)s luonnos tarkistettavana. Syötä puuttuva lukema tai korjaa rivit ja "
+"muodosta sitten uudelleen:"
 msgstr[1] ""
 "%(count)s luonnosta tarkistettavana. Syötä puuttuvat lukemat tai korjaa "
 "rivit ja muodosta sitten uudelleen:"
@@ -2384,8 +2413,8 @@ msgstr "2 · Laadi"
 #: apps/invoicing/templates/invoicing/run_detail.html:33
 #, python-format
 msgid ""
-"%(count)s draft is ready. Issuing gives it a number, and it can then only be"
-" corrected with a credit note."
+"%(count)s draft is ready. Issuing gives it a number, and it can then only be "
+"corrected with a credit note."
 msgid_plural ""
 "%(count)s drafts are ready. Issuing gives them numbers, and they can then "
 "only be corrected with credit notes."
@@ -2413,8 +2442,8 @@ msgstr "3 · Lähetä"
 
 #: apps/invoicing/templates/invoicing/run_detail.html:44
 msgid ""
-"Issued invoices go by email with the PDF attached. Recipients without email,"
-" or who prefer post, are listed for printing."
+"Issued invoices go by email with the PDF attached. Recipients without email, "
+"or who prefer post, are listed for printing."
 msgstr ""
 "Laaditut laskut lähetetään sähköpostilla PDF-liitteenä. Vastaanottajat, "
 "joilla ei ole sähköpostia tai jotka haluavat paperilaskun, listataan "
@@ -2709,8 +2738,8 @@ msgstr "Lähettäjän osoite"
 
 #: apps/messaging/email_forms.py:130
 msgid ""
-"What members see the email come from: an address such as noreply@example.fi,"
-" or a name and an address such as Kasvikens vatten <noreply@example.fi>."
+"What members see the email come from: an address such as noreply@example.fi, "
+"or a name and an address such as Kasvikens vatten <noreply@example.fi>."
 msgstr ""
 "Tämä on lähettäjä, jona jäsenet näkevät viestin: osoite, kuten "
 "noreply@example.fi, tai nimi ja osoite, kuten Kasvikens vatten "
@@ -2808,8 +2837,7 @@ msgstr "Liitä tiedostoja"
 #, python-format
 msgid ""
 "PDF, images or office documents, up to %(file)s MB each and %(total)s MB "
-"together. Email recipients get the files attached; SMS recipients get a "
-"link."
+"together. Email recipients get the files attached; SMS recipients get a link."
 msgstr ""
 "PDF-tiedostoja, kuvia tai toimisto-asiakirjoja, enintään %(file)s Mt kukin "
 "ja %(total)s Mt yhteensä. Sähköpostin vastaanottajat saavat tiedostot "
@@ -2857,8 +2885,8 @@ msgid ""
 "other one when they lack an address for it. Those who prefer post get an "
 "SMS, or else an email."
 msgstr ""
-"Sähköposti niille, jotka toivovat sähköpostia, ja tekstiviesti niille, jotka"
-" toivovat tekstiviestiä, tai toinen, jos siihen ei ole osoitetta. Postia "
+"Sähköposti niille, jotka toivovat sähköpostia, ja tekstiviesti niille, jotka "
+"toivovat tekstiviestiä, tai toinen, jos siihen ei ole osoitetta. Postia "
 "toivovat saavat tekstiviestin tai muuten sähköpostin."
 
 #: apps/messaging/forms.py:133 apps/messaging/models.py:40
@@ -2959,7 +2987,7 @@ msgstr ""
 #: apps/messaging/forms.py:280 apps/messaging/models.py:42
 #: apps/messaging/templates/messaging/_person_newsletter.html:3
 #: apps/messaging/templates/messaging/unsubscribe.html:3
-#: apps/selfservice/templates/selfservice/member.html:62
+#: apps/selfservice/templates/selfservice/member.html:64
 msgid "Newsletter"
 msgstr "Uutiskirje"
 
@@ -3046,7 +3074,7 @@ msgstr "Valmis"
 msgid "to"
 msgstr "vastaanottaja"
 
-#: apps/messaging/models.py:68 apps/readings/models.py:118
+#: apps/messaging/models.py:68 apps/readings/models.py:138
 #: apps/selfservice/models.py:68
 msgid "reading round"
 msgstr "lukemakierros"
@@ -3109,7 +3137,7 @@ msgid "To print"
 msgstr "Tulostettava"
 
 #: apps/messaging/models.py:157 apps/messaging/models.py:273
-#: apps/register/models.py:295 apps/register/models.py:374
+#: apps/register/models.py:295 apps/register/models.py:393
 #: apps/selfservice/models.py:62
 msgid "person"
 msgstr "henkilö"
@@ -3155,8 +3183,8 @@ msgstr "Vain sähköposti."
 msgid ""
 "Placeholders: {name}, {first_name}, {link}, {closes}, {period}, "
 "{reading_type}, {unit}, {organisation}, {organisation_phone}, "
-"{organisation_email}, {organisation_website} and {emergency_phone}. Keep SMS"
-" short: about 160 characters is one message."
+"{organisation_email}, {organisation_website} and {emergency_phone}. Keep SMS "
+"short: about 160 characters is one message."
 msgstr ""
 "Paikkamerkit: {name}, {first_name}, {link}, {closes}, {period}, "
 "{reading_type}, {unit}, {organisation}, {organisation_phone}, "
@@ -3187,7 +3215,7 @@ msgstr "Peruutuslinkki"
 msgid "wants the newsletter"
 msgstr "haluaa uutiskirjeen"
 
-#: apps/messaging/models.py:276 apps/readings/models.py:204
+#: apps/messaging/models.py:276 apps/readings/models.py:229
 msgid "source"
 msgstr "lähde"
 
@@ -3221,7 +3249,7 @@ msgstr "tiedosto"
 msgid "size"
 msgstr "koko"
 
-#: apps/messaging/models.py:343 apps/register/models.py:331
+#: apps/messaging/models.py:343 apps/register/models.py:350
 msgid "type"
 msgstr "tyyppi"
 
@@ -3538,8 +3566,7 @@ msgstr "Aloitettu"
 msgid "Sent by"
 msgstr "Lähettäjä"
 
-#: apps/messaging/templates/messaging/batch_list.html:33
-#: templates/base.html:43
+#: apps/messaging/templates/messaging/batch_list.html:33 templates/base.html:43
 msgid "Automatic"
 msgstr "Automaattinen"
 
@@ -3656,7 +3683,8 @@ msgstr ""
 #: apps/notifications/templates/notifications/settings.html:19
 #: apps/plugins/templates/plugins/plugin_settings.html:30
 #: apps/readings/templates/readings/_round_row.html:20
-#: apps/readings/templates/readings/reading_form.html:30
+#: apps/readings/templates/readings/meter_change_form.html:32
+#: apps/readings/templates/readings/reading_form.html:51
 #: apps/readings/templates/readings/round_form.html:20
 #: apps/register/templates/register/person_form.html:38
 #: apps/register/templates/register/unit_form.html:29
@@ -3771,8 +3799,8 @@ msgstr "Tilauksesi on peruutettu"
 
 #: apps/messaging/templates/messaging/unsubscribe.html:10
 msgid ""
-"You will not get the newsletter any more. Messages about the service itself,"
-" such as disruptions, still reach you."
+"You will not get the newsletter any more. Messages about the service itself, "
+"such as disruptions, still reach you."
 msgstr ""
 "Et saa enää uutiskirjettä. Palvelua koskevat viestit, kuten "
 "häiriötiedotteet, tavoittavat sinut edelleen."
@@ -3952,7 +3980,7 @@ msgstr "linkki"
 msgid "group"
 msgstr "ryhmä"
 
-#: apps/notifications/models.py:29 apps/readings/models.py:112
+#: apps/notifications/models.py:29 apps/readings/models.py:132
 #: apps/register/models.py:237
 msgid "updated"
 msgstr "päivitetty"
@@ -4096,7 +4124,7 @@ msgstr "lisäosat"
 msgid "setting"
 msgstr "asetus"
 
-#: apps/plugins/models.py:38 apps/readings/models.py:202
+#: apps/plugins/models.py:38 apps/readings/models.py:227
 msgid "value"
 msgstr "arvo"
 
@@ -4138,11 +4166,11 @@ msgstr "Lisäosia ei ole asennettu."
 
 #: apps/plugins/templates/plugins/plugin_list.html:51
 msgid ""
-"This list shows the add-ons installed on this server. Installing another one"
-" is done on the server, with METRA_PLUGINS."
+"This list shows the add-ons installed on this server. Installing another one "
+"is done on the server, with METRA_PLUGINS."
 msgstr ""
-"Luettelossa näkyvät palvelimelle asennetut lisäosat. Uusi lisäosa asennetaan"
-" palvelimella METRA_PLUGINS-asetuksella."
+"Luettelossa näkyvät palvelimelle asennetut lisäosat. Uusi lisäosa asennetaan "
+"palvelimella METRA_PLUGINS-asetuksella."
 
 #: apps/plugins/templates/plugins/plugin_settings.html:3
 #: apps/plugins/templates/plugins/plugin_settings.html:7
@@ -4212,8 +4240,8 @@ msgstr "Sen sivut poistuvat valikosta:"
 
 #: apps/plugins/templates/plugins/plugin_turn_off.html:10
 msgid ""
-"Metra sends its email through this add-on now. Choose another way of sending"
-" under Settings > Email, or email stops."
+"Metra sends its email through this add-on now. Choose another way of sending "
+"under Settings > Email, or email stops."
 msgstr ""
 "Metra lähettää sähköpostinsa nyt tämän lisäosan kautta. Valitse toinen "
 "lähetystapa kohdassa Asetukset > Sähköposti, muuten sähköposti lakkaa "
@@ -4290,50 +4318,62 @@ msgstr "Arvo on tallennettu. Jätä kenttä tyhjäksi, jos haluat säilyttää s
 msgid "Saved the settings."
 msgstr "Asetukset tallennettu."
 
-#: apps/readings/admin.py:20
+#: apps/readings/admin.py:28
 msgid "Archive selected reading types"
 msgstr "Arkistoi valitut lukematyypit"
 
-#: apps/readings/admin.py:24
+#: apps/readings/admin.py:32
 msgid "Archived."
 msgstr "Arkistoitu."
 
-#: apps/readings/admin.py:26
+#: apps/readings/admin.py:34
 msgid "Restore selected reading types"
 msgstr "Palauta valitut lukematyypit"
 
-#: apps/readings/admin.py:30
+#: apps/readings/admin.py:38
 msgid "Restored."
 msgstr "Palautettu."
 
-#: apps/readings/forms.py:40
+#: apps/readings/forms.py:42
 #: apps/readings/templates/readings/_round_results.html:9
-#: apps/readings/templates/readings/_unit_readings.html:9
-#: apps/readings/views.py:152
+#: apps/readings/templates/readings/_unit_readings.html:13
+#: apps/readings/views.py:159
 msgid "Reading"
 msgstr "Lukema"
 
-#: apps/readings/models.py:30
+#: apps/readings/forms.py:72
+msgid "Adding a photo replaces the one already there."
+msgstr "Uusi kuva korvaa nykyisen kuvan."
+
+#: apps/readings/forms.py:76
+msgid "Remove the photo"
+msgstr "Poista kuva"
+
+#: apps/readings/forms.py:142
+msgid "There is already a meter change on this day for this unit."
+msgstr "Yksiköllä on jo mittarinvaihto tänä päivänä."
+
+#: apps/readings/models.py:34
 msgid "The kind of unit that reports this reading."
 msgstr "Yksikön tyyppi, joka ilmoittaa tämän lukeman."
 
-#: apps/readings/models.py:33
+#: apps/readings/models.py:37
 msgid "unit of measure"
 msgstr "mittayksikkö"
 
-#: apps/readings/models.py:33
+#: apps/readings/models.py:37
 msgid "For example m³ or kWh."
 msgstr "Esimerkiksi m³ tai kWh."
 
-#: apps/readings/models.py:36
+#: apps/readings/models.py:40
 msgid "decimals"
 msgstr "desimaalit"
 
-#: apps/readings/models.py:39
+#: apps/readings/models.py:43
 msgid "cumulative meter"
 msgstr "kumulatiivinen mittari"
 
-#: apps/readings/models.py:42
+#: apps/readings/models.py:46
 msgid ""
 "The value is a meter position that only grows. Usage is the value minus the "
 "previous reading."
@@ -4341,39 +4381,63 @@ msgstr ""
 "Arvo on mittarilukema, joka vain kasvaa. Kulutus on arvo miinus edellinen "
 "lukema."
 
-#: apps/readings/models.py:51
+#: apps/readings/models.py:52
+msgid "No photo"
+msgstr "Ei kuvaa"
+
+#: apps/readings/models.py:53
+msgid "Members may add a photo"
+msgstr "Jäsenet voivat liittää kuvan"
+
+#: apps/readings/models.py:54
+msgid "Members must add a photo"
+msgstr "Jäsenten on liitettävä kuva"
+
+#: apps/readings/models.py:57
+msgid "photo of the meter"
+msgstr "kuva mittarista"
+
+#: apps/readings/models.py:62
+msgid ""
+"Whether members reporting through their personal link add a photo of the "
+"meter. Staff can always add one."
+msgstr ""
+"Liittävätkö henkilökohtaisen linkin kautta ilmoittavat jäsenet kuvan "
+"mittarista. Henkilökunta voi aina liittää kuvan."
+
+#: apps/readings/models.py:71
 msgid "reading types"
 msgstr "lukematyypit"
 
-#: apps/readings/models.py:88
+#: apps/readings/models.py:108
 msgid "Not yet open"
 msgstr "Ei vielä avoinna"
 
-#: apps/readings/models.py:89
+#: apps/readings/models.py:109
 msgid "Open"
 msgstr "Avoin"
 
-#: apps/readings/models.py:90
+#: apps/readings/models.py:110
 msgid "Closed"
 msgstr "Suljettu"
 
-#: apps/readings/models.py:99
+#: apps/readings/models.py:119
 msgid "Shown to members, for example 2026."
 msgstr "Näytetään jäsenille, esimerkiksi 2026."
 
-#: apps/readings/models.py:101
+#: apps/readings/models.py:121
 msgid "opens"
 msgstr "aukeaa"
 
-#: apps/readings/models.py:102
+#: apps/readings/models.py:122
 msgid "closes"
 msgstr "sulkeutuu"
 
-#: apps/readings/models.py:104
+#: apps/readings/models.py:124
 msgid "draft"
 msgstr "luonnos"
 
-#: apps/readings/models.py:107
+#: apps/readings/models.py:127
 msgid ""
 "A draft is never open. Clear this to publish the round: it then opens and "
 "closes on its dates."
@@ -4381,67 +4445,130 @@ msgstr ""
 "Luonnos ei ole koskaan avoin. Poista valinta julkaistaksesi kierroksen: se "
 "avautuu ja sulkeutuu silloin päivämäärien mukaan."
 
-#: apps/readings/models.py:134
+#: apps/readings/models.py:154
 msgid "The round closes before it opens."
 msgstr "Kierros sulkeutuu ennen kuin se aukeaa."
 
-#: apps/readings/models.py:158
+#: apps/readings/models.py:178
 #, python-format
 msgid "Opens %(date)s"
 msgstr "Avautuu %(date)s"
 
-#: apps/readings/models.py:160
+#: apps/readings/models.py:180
 #, python-format
 msgid "Open until %(date)s"
 msgstr "Avoinna %(date)s asti"
 
-#: apps/readings/models.py:193
+#: apps/readings/models.py:218
 msgid "Staff"
 msgstr "Henkilökunta"
 
-#: apps/readings/models.py:194
+#: apps/readings/models.py:219
 msgid "Member"
 msgstr "Jäsen"
 
-#: apps/readings/models.py:197
+#: apps/readings/models.py:222
 msgid "round"
 msgstr "kierros"
 
-#: apps/readings/models.py:208
+#: apps/readings/models.py:233 apps/readings/models.py:311
 msgid "entered by"
 msgstr "syöttänyt"
 
-#: apps/readings/models.py:216
+#: apps/readings/models.py:241
 msgid "reported by"
 msgstr "ilmoittanut"
 
-#: apps/readings/models.py:221
+#: apps/readings/models.py:246
 msgid "The member who reported it through a self-service link."
 msgstr "Jäsen, joka ilmoitti lukeman itsepalvelulinkin kautta."
 
-#: apps/readings/models.py:223
+#: apps/readings/models.py:248
 msgid "submitted"
 msgstr "lähetetty"
 
-#: apps/readings/models.py:228
+#: apps/readings/models.py:251
+msgid "photo"
+msgstr "kuva"
+
+#: apps/readings/models.py:256
+msgid "A photo of the meter, made smaller and without location data."
+msgstr "Kuva mittarista, pienennetty ja ilman sijaintitietoja."
+
+#: apps/readings/models.py:261
 msgid "reading"
 msgstr "lukema"
 
-#: apps/readings/models.py:229
+#: apps/readings/models.py:262
 msgid "readings"
 msgstr "lukemat"
 
+#: apps/readings/models.py:290
+msgid "date"
+msgstr "päivämäärä"
+
+#: apps/readings/models.py:291
+msgid ""
+"Counts before the reading of the round that closes on or after this date."
+msgstr ""
+"Lasketaan ennen sen kierroksen lukemaa, joka sulkeutuu tänä päivänä tai "
+"myöhemmin."
+
+#: apps/readings/models.py:294
+msgid "final reading of the old meter"
+msgstr "vanhan mittarin loppulukema"
+
+#: apps/readings/models.py:299
+msgid ""
+"Leave empty when the unit has no earlier reading, such as when setting up."
+msgstr ""
+"Jätä tyhjäksi, kun yksiköllä ei ole aiempaa lukemaa, esimerkiksi "
+"käyttöönoton yhteydessä."
+
+#: apps/readings/models.py:302
+msgid "start reading of the new meter"
+msgstr "uuden mittarin alkulukema"
+
+#: apps/readings/models.py:306
+msgid ""
+"Usually 0 for a new meter, or what the meter shows today when setting up."
+msgstr ""
+"Yleensä 0 uudelle mittarille, tai mittarin nykyinen lukema käyttöönoton "
+"yhteydessä."
+
+#: apps/readings/models.py:321
+msgid "meter change"
+msgstr "mittarinvaihto"
+
+#: apps/readings/models.py:322
+msgid "meter changes"
+msgstr "mittarinvaihdot"
+
+#: apps/readings/photos.py:35
+#, python-format
+msgid "The photo is too large. The largest allowed is %(size)s."
+msgstr "Kuva on liian suuri. Suurin sallittu koko on %(size)s."
+
+#: apps/readings/photos.py:38
+msgid "This is not a photo we can read. Take a JPEG or PNG photo."
+msgstr "Kuvaa ei voi lukea. Ota kuva JPEG- tai PNG-muodossa."
+
+#: apps/readings/photos.py:63
+#: apps/readings/templates/readings/reading_form.html:39
+msgid "Photo of the meter"
+msgstr "Kuva mittarista"
+
 #: apps/readings/templates/readings/_round_results.html:8
-#: apps/readings/templates/readings/reading_form.html:9
-#: apps/readings/views.py:151
+#: apps/readings/templates/readings/reading_form.html:21
+#: apps/readings/views.py:158
 msgid "Previous reading"
 msgstr "Edellinen lukema"
 
 #: apps/readings/templates/readings/_round_results.html:11
-#: apps/readings/templates/readings/_unit_readings.html:11
-#: apps/readings/templates/readings/reading_form.html:12
+#: apps/readings/templates/readings/_unit_readings.html:15
+#: apps/readings/templates/readings/reading_form.html:24
 #: apps/readings/templates/readings/round_list.html:23
-#: apps/readings/views.py:157
+#: apps/readings/views.py:164
 msgid "Submitted"
 msgstr "Lähetetty"
 
@@ -4452,7 +4579,7 @@ msgstr "Yksiköitä ei löytynyt."
 
 #: apps/readings/templates/readings/_round_row.html:15
 #: apps/readings/templates/readings/reading_form.html:3
-#: apps/readings/templates/readings/reading_form.html:5
+#: apps/readings/templates/readings/reading_form.html:6
 #, python-format
 msgid "Reading for %(name)s"
 msgstr "Lukema: %(name)s"
@@ -4463,30 +4590,213 @@ msgid "Saved"
 msgstr "Tallennettu"
 
 #: apps/readings/templates/readings/_round_row.html:26
-#: apps/readings/templates/readings/_unit_readings.html:20
+#: apps/readings/templates/readings/_unit_readings.html:24
 msgid "Missing"
 msgstr "Puuttuu"
 
 #: apps/readings/templates/readings/_round_row.html:27
-#: apps/readings/templates/readings/_unit_readings.html:27
+#: apps/readings/templates/readings/_unit_readings.html:32
 msgid "Correct"
 msgstr "Korjaa"
 
 #: apps/readings/templates/readings/_round_row.html:27
-#: apps/readings/templates/readings/_unit_readings.html:27
+#: apps/readings/templates/readings/_unit_readings.html:32
 msgid "Enter"
 msgstr "Syötä"
 
-#: apps/readings/templates/readings/_unit_readings.html:8
+#: apps/readings/templates/readings/_round_row.html:32
+#: apps/readings/templates/readings/_unit_readings.html:27
+msgid "Includes a meter change"
+msgstr "Sisältää mittarinvaihdon"
+
+#: apps/readings/templates/readings/_round_row.html:39
+msgid "Photo"
+msgstr "Kuva"
+
+#: apps/readings/templates/readings/_unit_readings.html:5
+msgid "Meter change"
+msgstr "Mittarinvaihto"
+
+#: apps/readings/templates/readings/_unit_readings.html:12
 #: apps/readings/templates/readings/round_list.html:19
 msgid "Round"
 msgstr "Kierros"
 
+#: apps/readings/templates/readings/_unit_readings.html:41
+#: apps/readings/templates/readings/round_list.html:40
+msgid "No reading rounds yet."
+msgstr "Ei vielä lukemakierroksia."
+
+#: apps/readings/templates/readings/_unit_readings.html:44
+msgid "Meter changes"
+msgstr "Mittarinvaihdot"
+
+#: apps/readings/templates/readings/_unit_readings.html:50
+msgid "Reading type"
+msgstr "Lukematyyppi"
+
+#: apps/readings/templates/readings/_unit_readings.html:51
+msgid "Old meter's final reading"
+msgstr "Vanhan mittarin loppulukema"
+
+#: apps/readings/templates/readings/_unit_readings.html:52
+msgid "New meter's start reading"
+msgstr "Uuden mittarin alkulukema"
+
+#: apps/readings/templates/readings/_unit_readings.html:65
 #: apps/readings/templates/readings/round_detail.html:11
 #: apps/register/templates/register/person_detail.html:10
 #: apps/register/templates/register/unit_detail.html:10
 msgid "Edit"
 msgstr "Muokkaa"
+
+#: apps/readings/templates/readings/meter_change_delete.html:3
+#: apps/readings/templates/readings/meter_change_delete.html:5
+#, python-format
+msgid "Remove the meter change for %(name)s?"
+msgstr "Poistetaanko mittarinvaihto: %(name)s?"
+
+#: apps/readings/templates/readings/meter_change_delete.html:7
+#: apps/readings/templates/readings/reading_delete.html:7
+msgid "What happens"
+msgstr "Mitä tapahtuu"
+
+#: apps/readings/templates/readings/meter_change_delete.html:9
+msgid ""
+"The meter change is removed. Usage is again counted straight from the "
+"previous reading."
+msgstr ""
+"Mittarinvaihto poistetaan. Kulutus lasketaan taas suoraan edellisestä "
+"lukemasta."
+
+#: apps/readings/templates/readings/meter_change_delete.html:10
+msgid "The removed values are kept in the audit log."
+msgstr "Poistetut arvot säilyvät tarkastuslokissa."
+
+#: apps/readings/templates/readings/meter_change_delete.html:12
+#: apps/readings/templates/readings/reading_delete.html:13
+msgid "Risks"
+msgstr "Riskit"
+
+#: apps/readings/templates/readings/meter_change_delete.html:14
+msgid ""
+"If the meter really was replaced, the next reading will look lower than the "
+"previous one and invoicing stops for the unit until it is fixed."
+msgstr ""
+"Jos mittari todella vaihdettiin, seuraava lukema näyttää edellistä "
+"pienemmältä ja laskutus pysähtyy yksikön osalta, kunnes asia korjataan."
+
+#: apps/readings/templates/readings/meter_change_delete.html:15
+msgid ""
+"Invoices already sent keep the usage they were sent with. Draft invoices "
+"change only when rebuilt."
+msgstr ""
+"Jo lähetetyt laskut säilyttävät kulutuksen, jolla ne lähetettiin. "
+"Laskuluonnokset muuttuvat vasta, kun ne muodostetaan uudelleen."
+
+#: apps/readings/templates/readings/meter_change_delete.html:16
+msgid ""
+"This cannot be undone. To get the values back, enter the meter change again."
+msgstr ""
+"Tätä ei voi perua. Saat arvot takaisin syöttämällä mittarinvaihdon uudelleen."
+
+#: apps/readings/templates/readings/meter_change_delete.html:20
+#: apps/readings/templates/readings/meter_change_form.html:13
+msgid "Remove meter change"
+msgstr "Poista mittarinvaihto"
+
+#: apps/readings/templates/readings/meter_change_form.html:3
+#: apps/readings/templates/readings/meter_change_form.html:7
+#, python-format
+msgid "Meter change for %(name)s"
+msgstr "Mittarinvaihto: %(name)s"
+
+#: apps/readings/templates/readings/meter_change_form.html:11
+#: apps/readings/templates/readings/reading_form.html:10
+#: apps/register/templates/register/person_detail.html:12
+#: apps/register/templates/register/unit_detail.html:12
+msgid "More"
+msgstr "Lisää"
+
+#: apps/readings/templates/readings/meter_change_form.html:19
+msgid ""
+"When a meter is replaced, enter the old meter's final reading and the new "
+"meter's start reading. The next usage is then what both meters counted. When "
+"setting up a unit whose meter is already running, leave the final reading "
+"empty and enter what the meter shows as the start reading."
+msgstr ""
+"Kun mittari vaihdetaan, syötä vanhan mittarin loppulukema ja uuden mittarin "
+"alkulukema. Seuraava kulutus on silloin se, minkä molemmat mittarit "
+"laskivat. Kun lisäät yksikön, jonka mittari on jo käytössä, jätä loppulukema "
+"tyhjäksi ja syötä mittarin nykyinen lukema alkulukemaksi."
+
+#: apps/readings/templates/readings/meter_change_form.html:21
+msgid ""
+"This unit's type has no meter reading type. An admin adds one under Settings "
+"> Reading types, with Cumulative meter ticked."
+msgstr ""
+"Yksikön tyypillä ei ole mittarin lukematyyppiä. Ylläpitäjä lisää sen "
+"kohdassa Asetukset > Lukematyypit, kun Kumulatiivinen mittari on valittuna."
+
+#: apps/readings/templates/readings/reading_delete.html:3
+#: apps/readings/templates/readings/reading_delete.html:5
+#, python-format
+msgid "Remove the reading for %(name)s?"
+msgstr "Poistetaanko kohteen %(name)s lukema?"
+
+#: apps/readings/templates/readings/reading_delete.html:9
+msgid ""
+"The reading is removed and the unit counts as missing a reading in this "
+"round, so it shows up in reminders and self-service again."
+msgstr ""
+"Lukema poistetaan ja yksiköltä katsotaan puuttuvan lukema tällä "
+"kierroksella, joten se tulee taas mukaan muistutuksiin ja itsepalveluun."
+
+#: apps/readings/templates/readings/reading_delete.html:10
+msgid "The removed value stays visible under History on the reading's page."
+msgstr "Poistettu arvo näkyy edelleen lukeman sivulla kohdassa Historia."
+
+#: apps/readings/templates/readings/reading_delete.html:11
+msgid ""
+"The photo of the meter is deleted with the reading and cannot be brought "
+"back."
+msgstr "Mittarin kuva poistetaan lukeman mukana, eikä sitä voi palauttaa."
+
+#: apps/readings/templates/readings/reading_delete.html:15
+msgid ""
+"The unit's next reading counts its usage from the reading before this one, "
+"so its usage may look high."
+msgstr ""
+"Yksikön seuraava lukema laskee kulutuksen tätä edeltävästä lukemasta, joten "
+"kulutus voi näyttää suurelta."
+
+#: apps/readings/templates/readings/reading_delete.html:17
+msgid ""
+"Invoices are made from this round. Invoices already sent keep the usage they "
+"were sent with. Draft invoices change only when rebuilt, and then show the "
+"reading as missing."
+msgstr ""
+"Tältä kierrokselta tehdään laskuja. Jo lähetetyt laskut säilyttävät "
+"kulutuksen, jolla ne lähetettiin. Laskuluonnokset muuttuvat vasta, kun ne "
+"luodaan uudelleen, ja näyttävät silloin lukeman puuttuvan."
+
+#: apps/readings/templates/readings/reading_delete.html:20
+msgid "This cannot be undone. To get the value back, enter it again."
+msgstr "Tätä ei voi perua. Saat arvon takaisin syöttämällä sen uudelleen."
+
+#: apps/readings/templates/readings/reading_delete.html:25
+#: apps/readings/templates/readings/reading_form.html:12
+msgid "Remove reading"
+msgstr "Poista lukema"
+
+#: apps/readings/templates/readings/reading_form.html:31
+#, python-format
+msgid ""
+"Meter changed on %(date)s: the old meter ended at %(old)s, the new one "
+"started at %(new)s."
+msgstr ""
+"Mittari vaihdettiin %(date)s: vanha päättyi lukemaan %(old)s ja uusi alkoi "
+"lukemasta %(new)s."
 
 #: apps/readings/templates/readings/round_detail.html:17
 #, python-format
@@ -4563,57 +4873,71 @@ msgstr "Sulkeutuu"
 msgid "%(submitted)s of %(expected)s"
 msgstr "%(submitted)s / %(expected)s"
 
-#: apps/readings/templates/readings/round_list.html:40
-msgid "No reading rounds yet."
-msgstr "Ei vielä lukemakierroksia."
-
-#: apps/readings/usage.py:55
+#: apps/readings/usage.py:109
 #, python-format
-msgid ""
-"Lower than the previous reading (%(previous)s). Was the meter replaced?"
+msgid "Lower than the previous reading (%(previous)s). Was the meter replaced?"
 msgstr "Pienempi kuin edellinen lukema (%(previous)s). Vaihdettiinko mittari?"
 
-#: apps/readings/usage.py:68
+#: apps/readings/usage.py:122
 #, python-format
 msgid "Much higher than usual (about %(usual)s %(unit)s)."
 msgstr "Paljon tavallista suurempi (noin %(usual)s %(unit)s)."
 
-#: apps/readings/views.py:47 apps/readings/views.py:59
+#: apps/readings/usage.py:137
+#, python-format
+msgid "The meter change on %(date)s has no final reading for the old meter."
+msgstr "Mittarinvaihdosta %(date)s puuttuu vanhan mittarin loppulukema."
+
+#: apps/readings/usage.py:147
+msgid ""
+"Lower than the new meter's start reading or the previous reading. Check the "
+"meter change."
+msgstr ""
+"Pienempi kuin uuden mittarin alkulukema tai edellinen lukema. Tarkista "
+"mittarinvaihto."
+
+#: apps/readings/views.py:52 apps/readings/views.py:64
 #: apps/register/views.py:122 apps/register/views.py:154
 #: apps/register/views.py:264 apps/register/views.py:302
 #, python-format
 msgid "Saved %(name)s."
 msgstr "Tallennettu: %(name)s."
 
-#: apps/readings/views.py:154
+#: apps/readings/views.py:161
 msgid "Unit of measure"
 msgstr "Mittayksikkö"
 
-#: apps/readings/views.py:155
+#: apps/readings/views.py:162
 msgid "Source"
 msgstr "Lähde"
 
-#: apps/readings/views.py:156
+#: apps/readings/views.py:163
 msgid "Entered by"
 msgstr "Syöttänyt"
 
-#: apps/readings/views.py:159
+#: apps/readings/views.py:166
 msgid "Warnings"
 msgstr "Varoitukset"
 
-#: apps/readings/views.py:227
+#: apps/readings/views.py:240
 #, python-format
 msgid "Saved the reading for %(name)s."
 msgstr "Lukema tallennettu: %(name)s."
 
-#: apps/readings/views.py
+#: apps/readings/views.py:327
 #, python-format
 msgid "Removed the reading for %(name)s."
 msgstr "Lukema poistettu: %(name)s."
 
-#: apps/readings/templates/readings/reading_form.html
-msgid "Remove reading"
-msgstr "Poista lukema"
+#: apps/readings/views.py:361
+#, python-format
+msgid "Saved the meter change for %(name)s."
+msgstr "Mittarinvaihto tallennettu: %(name)s."
+
+#: apps/readings/views.py:382
+#, python-format
+msgid "Removed the meter change for %(name)s."
+msgstr "Mittarinvaihto poistettu: %(name)s."
 
 #: apps/register/admin.py:46
 msgid "Public page and contact details"
@@ -4650,7 +4974,7 @@ msgstr "Tiedostossa on oltava otsikkorivi ja vähintään yksi tietorivi."
 msgid "The file has more than %(max)s rows."
 msgstr "Tiedostossa on yli %(max)s riviä."
 
-#: apps/register/csv_io.py:94 apps/register/models.py:368
+#: apps/register/csv_io.py:94 apps/register/models.py:387
 #: apps/register/templates/register/import_preview.html:38
 msgid "Contact"
 msgstr "Yhteyshenkilö"
@@ -4732,7 +5056,7 @@ msgid "End date"
 msgstr "Päättymispäivä"
 
 #: apps/register/csv_io.py:476 apps/register/csv_io.py:529
-#: apps/register/templates/register/person_detail.html:27
+#: apps/register/templates/register/person_detail.html:37
 #: apps/register/templates/register/unit_detail.html:30
 msgid "Notes"
 msgstr "Muistiinpanot"
@@ -4761,7 +5085,7 @@ msgid "Last name"
 msgstr "Sukunimi"
 
 #: apps/register/csv_io.py:523
-#: apps/register/templates/register/person_detail.html:23
+#: apps/register/templates/register/person_detail.html:33
 msgid "Preferred channel"
 msgstr "Ensisijainen kanava"
 
@@ -4925,8 +5249,7 @@ msgid "show the public page"
 msgstr "näytä julkinen sivu"
 
 #: apps/register/models.py:70
-msgid ""
-"A page at the site's address with the details below, for anyone to see."
+msgid "A page at the site's address with the details below, for anyone to see."
 msgstr ""
 "Sivu sivuston osoitteessa, jossa alla olevat tiedot ovat kenen tahansa "
 "nähtävillä."
@@ -4985,7 +5308,7 @@ msgid "tag"
 msgstr "tunniste"
 
 #: apps/register/models.py:120 apps/register/models.py:287
-#: apps/register/models.py:341
+#: apps/register/models.py:360
 msgid "tags"
 msgstr "tunnisteet"
 
@@ -5057,7 +5380,7 @@ msgid "custom field"
 msgstr "oma kenttä"
 
 #: apps/register/models.py:193 apps/register/models.py:286
-#: apps/register/models.py:340
+#: apps/register/models.py:359
 msgid "custom fields"
 msgstr "omat kentät"
 
@@ -5093,7 +5416,7 @@ msgstr "sukunimi"
 msgid "preferred channel"
 msgstr "ensisijainen kanava"
 
-#: apps/register/models.py:285 apps/register/models.py:339
+#: apps/register/models.py:285 apps/register/models.py:358
 msgid "notes"
 msgstr "muistiinpanot"
 
@@ -5109,44 +5432,44 @@ msgstr "palautumisen syy"
 msgid "people"
 msgstr "henkilöt"
 
-#: apps/register/models.py:327
+#: apps/register/models.py:346
 #: apps/register/templates/register/_show_select.html:5
 msgid "Active"
 msgstr "Aktiivinen"
 
-#: apps/register/models.py:328
+#: apps/register/models.py:347
 msgid "Inactive"
 msgstr "Ei aktiivinen"
 
-#: apps/register/models.py:337
+#: apps/register/models.py:356
 msgid "start date"
 msgstr "alkamispäivä"
 
-#: apps/register/models.py:338
+#: apps/register/models.py:357
 msgid "end date"
 msgstr "päättymispäivä"
 
-#: apps/register/models.py:343 apps/register/models.py:381
+#: apps/register/models.py:362 apps/register/models.py:400
 msgid "contacts"
 msgstr "yhteyshenkilöt"
 
-#: apps/register/models.py:349
+#: apps/register/models.py:368
 msgid "units"
 msgstr "yksiköt"
 
-#: apps/register/models.py:359
+#: apps/register/models.py:378
 msgid "The end date is before the start date."
 msgstr "Päättymispäivä on ennen alkamispäivää."
 
-#: apps/register/models.py:366
+#: apps/register/models.py:385
 msgid "Owner"
 msgstr "Omistaja"
 
-#: apps/register/models.py:367
+#: apps/register/models.py:386
 msgid "Billing contact"
 msgstr "Laskutusyhteyshenkilö"
 
-#: apps/register/models.py:380
+#: apps/register/models.py:399
 msgid "contact"
 msgstr "yhteyshenkilö"
 
@@ -5297,11 +5620,11 @@ msgstr[1] "%(count)s rivillä on virheitä"
 
 #: apps/register/templates/register/import_preview.html:15
 msgid ""
-"Nothing is imported while any row has errors. Correct the file and upload it"
-" again, or choose other columns."
+"Nothing is imported while any row has errors. Correct the file and upload it "
+"again, or choose other columns."
 msgstr ""
-"Mitään ei tuoda, jos jollakin rivillä on virheitä. Korjaa tiedosto ja lähetä"
-" se uudelleen tai valitse muut sarakkeet."
+"Mitään ei tuoda, jos jollakin rivillä on virheitä. Korjaa tiedosto ja lähetä "
+"se uudelleen tai valitse muut sarakkeet."
 
 #: apps/register/templates/register/import_preview.html:23
 #, python-format
@@ -5366,28 +5689,75 @@ msgstr "Esimerkki vesiosuuskunnan asetuksista:"
 
 #: apps/register/templates/register/import_upload.html:25
 msgid ""
-"There are no unit types yet. An administrator must create one under Settings"
-" first."
+"There are no unit types yet. An administrator must create one under Settings "
+"first."
 msgstr ""
 "Yksikkötyyppejä ei ole vielä. Ylläpitäjän on ensin luotava sellainen "
 "kohdassa Asetukset."
 
-#: apps/register/templates/register/person_detail.html:13
-#: apps/register/templates/register/unit_detail.html:16
-msgid "Restore"
-msgstr "Palauta"
+#: apps/register/templates/register/person_delete.html:3
+#: apps/register/templates/register/person_delete.html:23
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "Poistetaanko %(name)s?"
 
-#: apps/register/templates/register/person_detail.html:13
+#: apps/register/templates/register/person_delete.html:7
+#, python-format
+msgid "%(name)s cannot be deleted"
+msgstr "Henkilöä %(name)s ei voi poistaa"
+
+#: apps/register/templates/register/person_delete.html:8
+msgid ""
+"Only someone entered by mistake can be deleted. This person already has "
+"history in Metra:"
+msgstr ""
+"Vain vahingossa lisätyn henkilön voi poistaa. Tällä henkilöllä on jo "
+"historiaa Metrassa:"
+
+#: apps/register/templates/register/person_delete.html:12
+msgid ""
+"Archive the person instead: they leave the lists and mailings, and invoices "
+"and other records keep their name."
+msgstr ""
+"Arkistoi henkilö sen sijaan: hän poistuu listoilta ja lähetyksistä, ja "
+"laskut ja muut tiedot säilyttävät hänen nimensä."
+
+#: apps/register/templates/register/person_delete.html:17
+#: apps/register/templates/register/person_detail.html:17
 #: apps/register/templates/register/unit_detail.html:16
 msgid "Archive"
 msgstr "Arkistoi"
 
-#: apps/register/templates/register/person_detail.html:21
+#: apps/register/templates/register/person_delete.html:25
+msgid ""
+"The person and their details are removed from the register. This cannot be "
+"undone."
+msgstr "Henkilö ja hänen tietonsa poistetaan rekisteristä. Tätä ei voi perua."
+
+#: apps/register/templates/register/person_delete.html:27
+msgid "They are removed as a contact of:"
+msgstr "Hänet poistetaan yhteyshenkilönä kohteista:"
+
+#: apps/register/templates/register/person_delete.html:30
+msgid "The history keeps a record that the person was deleted."
+msgstr "Historiaan jää merkintä siitä, että henkilö poistettiin."
+
+#: apps/register/templates/register/person_delete.html:34
+#, python-format
+msgid "Delete %(name)s"
+msgstr "Poista %(name)s"
+
+#: apps/register/templates/register/person_detail.html:17
+#: apps/register/templates/register/unit_detail.html:16
+msgid "Restore"
+msgstr "Palauta"
+
+#: apps/register/templates/register/person_detail.html:31
 #, python-format
 msgid "Bounced %(date)s"
 msgstr "Palautui %(date)s"
 
-#: apps/register/templates/register/person_detail.html:21
+#: apps/register/templates/register/person_detail.html:31
 msgid ""
 "Email to this address could not be delivered. Check the address with the "
 "person and correct it."
@@ -5395,7 +5765,7 @@ msgstr ""
 "Sähköpostia tähän osoitteeseen ei voitu toimittaa. Tarkista osoite "
 "henkilöltä ja korjaa se."
 
-#: apps/register/templates/register/person_detail.html:41
+#: apps/register/templates/register/person_detail.html:51
 msgid "Not linked to any unit."
 msgstr "Ei liitetty mihinkään yksikköön."
 
@@ -5423,10 +5793,6 @@ msgstr "Lisää henkilö"
 #: apps/register/templates/register/unit_list.html:36
 msgid "All tags"
 msgstr "Kaikki tunnisteet"
-
-#: apps/register/templates/register/unit_detail.html:12
-msgid "More"
-msgstr "Lisää"
 
 #: apps/register/templates/register/unit_detail.html:40
 msgid "Add contact"
@@ -5522,12 +5888,24 @@ msgstr "Poistettu: %(name)s."
 msgid "Member self-service"
 msgstr "Jäsenen itsepalvelu"
 
-#: apps/selfservice/forms.py:33
+#: apps/selfservice/forms.py:9
+msgid "Add a photo of the meter with the reading."
+msgstr "Liitä lukemaan kuva mittarista."
+
+#: apps/selfservice/forms.py:29
+msgid "Take a photo where the numbers can be read."
+msgstr "Ota kuva, jossa numerot näkyvät selvästi."
+
+#: apps/selfservice/forms.py:31
+msgid "You have sent a photo. Add a new one only to replace it."
+msgstr "Olet lähettänyt kuvan. Lisää uusi vain, jos haluat vaihtaa sen."
+
+#: apps/selfservice/forms.py:64
 msgid "We send you messages by email, so it cannot be empty."
 msgstr ""
 "Lähetämme sinulle viestit sähköpostitse, joten kenttä ei voi olla tyhjä."
 
-#: apps/selfservice/forms.py:35
+#: apps/selfservice/forms.py:66
 msgid "We send you messages by SMS, so it cannot be empty."
 msgstr ""
 "Lähetämme sinulle viestit tekstiviestillä, joten kenttä ei voi olla tyhjä."
@@ -5552,23 +5930,23 @@ msgstr "itsepalvelulinkki"
 msgid "self-service links"
 msgstr "itsepalvelulinkit"
 
-#: apps/selfservice/public.py:179
+#: apps/selfservice/public.py:187
 msgid "Thank you. Your reading is saved."
 msgstr "Kiitos. Lukemasi on tallennettu."
 
-#: apps/selfservice/public.py:187
+#: apps/selfservice/public.py:195
 msgid "Thank you. You will get the newsletter."
 msgstr "Kiitos. Saat uutiskirjeen."
 
-#: apps/selfservice/public.py:189
+#: apps/selfservice/public.py:197
 msgid "You will not get the newsletter."
 msgstr "Et saa uutiskirjettä."
 
-#: apps/selfservice/public.py:196
+#: apps/selfservice/public.py:204
 msgid "Thank you. Your contact details are updated."
 msgstr "Kiitos. Yhteystietosi on päivitetty."
 
-#: apps/selfservice/public.py:198
+#: apps/selfservice/public.py:206
 msgid "Nothing was changed."
 msgstr "Mitään ei muutettu."
 
@@ -5620,57 +5998,66 @@ msgstr "Edellinen lukema oli %(value)s."
 #: apps/selfservice/templates/selfservice/member.html:16
 #, python-format
 msgid "You have reported %(value)s. You can change it until %(closes)s."
-msgstr ""
-"Olet ilmoittanut lukeman %(value)s. Voit muuttaa sitä %(closes)s asti."
+msgstr "Olet ilmoittanut lukeman %(value)s. Voit muuttaa sitä %(closes)s asti."
 
 #: apps/selfservice/templates/selfservice/member.html:16
 #, python-format
 msgid "Enter the number on the meter by %(closes)s."
 msgstr "Syötä mittarin lukema %(closes)s mennessä."
 
-#: apps/selfservice/templates/selfservice/member.html:24
+#: apps/selfservice/templates/selfservice/member.html:19
+#: apps/selfservice/templates/selfservice/member.html:30
+msgid "Your photo of the meter"
+msgstr "Kuvasi mittarista"
+
+#: apps/selfservice/templates/selfservice/member.html:19
+#: apps/selfservice/templates/selfservice/member.html:30
+msgid "The photo you sent"
+msgstr "Lähettämäsi kuva"
+
+#: apps/selfservice/templates/selfservice/member.html:25
 msgid "Change reading"
 msgstr "Muuta lukemaa"
 
-#: apps/selfservice/templates/selfservice/member.html:24
+#: apps/selfservice/templates/selfservice/member.html:25
 msgid "Save reading"
 msgstr "Tallenna lukema"
 
-#: apps/selfservice/templates/selfservice/member.html:27
+#: apps/selfservice/templates/selfservice/member.html:28
 #, python-format
 msgid "The reading %(value)s was registered on %(date)s."
 msgstr "Lukema %(value)s kirjattiin %(date)s."
 
-#: apps/selfservice/templates/selfservice/member.html:28
+#: apps/selfservice/templates/selfservice/member.html:29
 msgid "The reading round is closed, so it can no longer be changed here."
 msgstr "Lukemakierros on päättynyt, joten lukemaa ei voi enää muuttaa täällä."
 
-#: apps/selfservice/templates/selfservice/member.html:30
+#: apps/selfservice/templates/selfservice/member.html:32
 msgid "The reading round is not open, so no reading can be entered here."
 msgstr "Lukemakierros ei ole auki, joten lukemaa ei voi syöttää täällä."
 
-#: apps/selfservice/templates/selfservice/member.html:36
+#: apps/selfservice/templates/selfservice/member.html:38
 msgid "Your contact details"
 msgstr "Yhteystietosi"
 
-#: apps/selfservice/templates/selfservice/member.html:37
+#: apps/selfservice/templates/selfservice/member.html:39
 msgid "Correct anything that is wrong or missing and save."
 msgstr "Korjaa virheelliset tai puuttuvat tiedot ja tallenna."
 
-#: apps/selfservice/templates/selfservice/member.html:43
+#: apps/selfservice/templates/selfservice/member.html:45
 msgid "Save contact details"
 msgstr "Tallenna yhteystiedot"
 
-#: apps/selfservice/templates/selfservice/member.html:49
+#: apps/selfservice/templates/selfservice/member.html:51
 msgid "Your invoices"
 msgstr "Laskusi"
 
-#: apps/selfservice/templates/selfservice/member.html:54
+#: apps/selfservice/templates/selfservice/member.html:56
 #, python-format
 msgid "due %(date)s"
 msgstr "eräpäivä %(date)s"
 
-#: apps/selfservice/templates/selfservice/member.html:63
+#: apps/selfservice/templates/selfservice/member.html:65
 msgid ""
 "We sometimes send a newsletter by email about what is going on. Messages "
 "about the service itself, such as disruptions, reach you either way."
@@ -5679,40 +6066,40 @@ msgstr ""
 "Palvelua koskevat viestit, kuten häiriötiedotteet, tavoittavat sinut joka "
 "tapauksessa."
 
-#: apps/selfservice/templates/selfservice/member.html:68
+#: apps/selfservice/templates/selfservice/member.html:70
 msgid "Do you want the newsletter?"
 msgstr "Haluatko uutiskirjeen?"
 
-#: apps/selfservice/templates/selfservice/member.html:70
+#: apps/selfservice/templates/selfservice/member.html:72
 msgid "Yes, send me the newsletter by email"
 msgstr "Kyllä, lähettäkää minulle uutiskirje sähköpostitse"
 
-#: apps/selfservice/templates/selfservice/member.html:71
+#: apps/selfservice/templates/selfservice/member.html:73
 msgid "No, thank you"
 msgstr "Ei kiitos"
 
-#: apps/selfservice/templates/selfservice/member.html:74
+#: apps/selfservice/templates/selfservice/member.html:76
 msgid "Add your email address above to get it."
 msgstr "Lisää sähköpostiosoitteesi yllä saadaksesi sen."
 
-#: apps/selfservice/templates/selfservice/member.html:75
+#: apps/selfservice/templates/selfservice/member.html:77
 msgid "Save my choice"
 msgstr "Tallenna valintani"
 
-#: apps/selfservice/templates/selfservice/member.html:81
+#: apps/selfservice/templates/selfservice/member.html:83
 msgid "Others in your household"
 msgstr "Muut taloudessasi"
 
-#: apps/selfservice/templates/selfservice/member.html:87
+#: apps/selfservice/templates/selfservice/member.html:89
 msgid "To change their details, use their own link or contact us."
 msgstr "Käytä muutoksiin heidän omaa linkkiään tai ota meihin yhteyttä."
 
-#: apps/selfservice/templates/selfservice/member.html:95
+#: apps/selfservice/templates/selfservice/member.html:97
 #, python-format
 msgid "Contact %(name)s"
 msgstr "Ota yhteyttä: %(name)s"
 
-#: apps/selfservice/templates/selfservice/member.html:100
+#: apps/selfservice/templates/selfservice/member.html:102
 msgid "This page is personal. Do not share the link."
 msgstr "Tämä sivu on henkilökohtainen. Älä jaa linkkiä."
 
@@ -5760,8 +6147,8 @@ msgstr "Tarkista yhteystietosi"
 #: apps/selfservice/templates/selfservice/print.html:61
 #, python-format
 msgid ""
-"Please read the meter at %(unit)s and report the number by %(date)s. You can"
-" also check that we have your correct contact details."
+"Please read the meter at %(unit)s and report the number by %(date)s. You can "
+"also check that we have your correct contact details."
 msgstr ""
 "Lue mittari kohteessa %(unit)s ja ilmoita lukema %(date)s mennessä. Voit "
 "samalla tarkistaa, että meillä on oikeat yhteystietosi."
@@ -5884,8 +6271,7 @@ msgstr "Odota hetki"
 
 #: apps/selfservice/templates/selfservice/too_many.html:6
 msgid ""
-"There have been too many attempts from your connection. Try again in an "
-"hour."
+"There have been too many attempts from your connection. Try again in an hour."
 msgstr ""
 "Yhteydestäsi on tehty liian monta yritystä. Yritä uudelleen tunnin kuluttua."
 
@@ -6013,6 +6399,81 @@ msgstr "käyttöönotto"
 msgid "Can run the setup wizard"
 msgstr "Voi käyttää käyttöönoton ohjattua toimintoa"
 
+#: apps/setup/setup_template.py:49
+#, python-format
+msgid "%(key)s must be a list."
+msgstr "%(key)s on oltava luettelo."
+
+#: apps/setup/setup_template.py:62
+msgid "A setup template is a JSON object."
+msgstr "Pohja on JSON-objekti."
+
+#: apps/setup/setup_template.py:65
+#, python-format
+msgid "This Metra reads setup templates of version %(version)s."
+msgstr "Tämä Metra lukee version %(version)s pohjia."
+
+#: apps/setup/setup_template.py:73
+msgid "Every unit type needs a name."
+msgstr "Jokainen yksikkötyyppi tarvitsee nimen."
+
+#: apps/setup/setup_template.py:76
+#, python-format
+msgid "The unit type %(name)s is there twice."
+msgstr "Yksikkötyyppi %(name)s on kahdesti."
+
+#: apps/setup/setup_template.py:90
+#, python-format
+msgid "%(what)s: there is no unit type %(name)s in the template."
+msgstr "%(what)s: pohjassa ei ole yksikkötyyppiä %(name)s."
+
+#: apps/setup/setup_template.py:99
+msgid "Every field needs a label."
+msgstr "Jokainen kenttä tarvitsee otsikon."
+
+#: apps/setup/setup_template.py:106
+#, python-format
+msgid "%(label)s: unknown field type."
+msgstr "%(label)s: tuntematon kenttätyyppi."
+
+#: apps/setup/setup_template.py:110
+#, python-format
+msgid "%(label)s: a choice field needs options."
+msgstr "%(label)s: valintakenttä tarvitsee vaihtoehtoja."
+
+#: apps/setup/setup_template.py:115
+#, python-format
+msgid "%(label)s: two fields have the key %(key)s."
+msgstr "%(label)s: kahdella kentällä on avain %(key)s."
+
+#: apps/setup/setup_template.py:133
+msgid "Every reading type needs a name."
+msgstr "Jokainen lukematyyppi tarvitsee nimen."
+
+#: apps/setup/setup_template.py:143
+#, python-format
+msgid "%(name)s: decimals must be 0 to 3."
+msgstr "%(name)s: desimaaleja on oltava 0–3."
+
+#: apps/setup/setup_template.py:166
+msgid "Every fee plan needs a name."
+msgstr "Jokainen maksusuunnitelma tarvitsee nimen."
+
+#: apps/setup/setup_template.py:179
+#, python-format
+msgid "%(name)s: every line needs a text and a kind."
+msgstr "%(name)s: jokainen rivi tarvitsee tekstin ja lajin."
+
+#: apps/setup/setup_template.py:185
+#, python-format
+msgid "%(name)s: %(line)s has no valid price."
+msgstr "%(name)s: rivillä %(line)s ei ole kelvollista hintaa."
+
+#: apps/setup/setup_template.py:192
+#, python-format
+msgid "%(name)s: %(line)s needs one of the template's reading types."
+msgstr "%(name)s: %(line)s tarvitsee jonkin pohjan lukematyypeistä."
+
 #: apps/setup/templates/setup/_form.html:7
 msgid "Save and continue"
 msgstr "Tallenna ja jatka"
@@ -6078,8 +6539,8 @@ msgid ""
 "Email is not set up, so invitations cannot be sent. Add people under "
 "Settings instead."
 msgstr ""
-"Sähköpostia ei ole määritetty, joten kutsuja ei voi lähettää. Lisää henkilöt"
-" sen sijaan kohdassa Asetukset."
+"Sähköpostia ei ole määritetty, joten kutsuja ei voi lähettää. Lisää henkilöt "
+"sen sijaan kohdassa Asetukset."
 
 #: apps/setup/templates/setup/board.html:21
 #: apps/setup/templates/setup/messaging.html:33
@@ -6170,8 +6631,8 @@ msgstr ""
 #: apps/setup/templates/setup/organisation.html:4
 msgid ""
 "Who runs this installation. The contact details appear on the public page, "
-"on members' pages and in letters, so use the organisation's own details, not"
-" a person's."
+"on members' pages and in letters, so use the organisation's own details, not "
+"a person's."
 msgstr ""
 "Kuka ylläpitää tätä asennusta. Yhteystiedot näkyvät julkisella sivulla, "
 "jäsenten sivuilla ja kirjeissä, joten käytä organisaation omia tietoja, älä "
@@ -6183,8 +6644,8 @@ msgid ""
 "or a member. Each unit type has its own fields; people can have fields too."
 msgstr ""
 "Yksikkö on se, mistä pidätte rekisteriä: talous, kiinteistö, venepaikka tai "
-"jäsen. Jokaisella yksikkötyypillä on omat kenttänsä, ja myös henkilöillä voi"
-" olla kenttiä."
+"jäsen. Jokaisella yksikkötyypillä on omat kenttänsä, ja myös henkilöillä voi "
+"olla kenttiä."
 
 #: apps/setup/templates/setup/types.html:8
 msgid "Start from an example"
@@ -6193,8 +6654,8 @@ msgstr "Aloita esimerkistä"
 #: apps/setup/templates/setup/types.html:9
 msgid ""
 "A water association: households with property ID, meter number, year "
-"connected, connection and number of residents, and a water meter read once a"
-" year. You can change or remove any of it afterwards."
+"connected, connection and number of residents, and a water meter read once a "
+"year. You can change or remove any of it afterwards."
 msgstr ""
 "Vesiosuuskunta: taloudet, joilla on kiinteistötunnus, mittarin numero, "
 "liittymisvuosi, liittymä ja asukasmäärä, sekä kerran vuodessa luettava "
@@ -6275,15 +6736,15 @@ msgid "Setup is done. You can run it again from Settings."
 msgstr ""
 "Käyttöönotto on valmis. Voit käynnistää sen uudelleen kohdasta Asetukset."
 
-#: config/settings.py:195
+#: config/settings.py:203
 msgid "Swedish"
 msgstr "Ruotsi"
 
-#: config/settings.py:196
+#: config/settings.py:204
 msgid "English"
 msgstr "Englanti"
 
-#: config/settings.py:197
+#: config/settings.py:205
 msgid "Finnish (machine translated)"
 msgstr "Suomi (konekäännös)"
 
@@ -6313,8 +6774,8 @@ msgstr "Muuta"
 
 #: templates/_machine_translation_notice.html:2
 msgid ""
-"This translation was generated automatically and has not been reviewed. Some"
-" wording may be wrong."
+"This translation was generated automatically and has not been reviewed. Some "
+"wording may be wrong."
 msgstr ""
 "Tämä käännös on luotu automaattisesti, eikä sitä ole tarkistettu. Joissakin "
 "sanamuodoissa voi olla virheitä."
@@ -6379,8 +6840,8 @@ msgid ""
 "off). Turn it on before real data goes in."
 msgstr ""
 "Kaksivaiheista tunnistautumista ei vaadita tässä asennuksessa "
-"(METRA_REQUIRE_MFA on pois päältä). Ota se käyttöön ennen kuin järjestelmään"
-" syötetään oikeita tietoja."
+"(METRA_REQUIRE_MFA on pois päältä). Ota se käyttöön ennen kuin järjestelmään "
+"syötetään oikeita tietoja."
 
 #: templates/base.html:77
 msgid ""
@@ -6413,7 +6874,8 @@ msgstr ""
 #~ msgid ""
 #~ "Hello %(name)s,\n"
 #~ "\n"
-#~ "%(inviter)s has made you an account for %(organisation)s in Metra. Your username is %(username)s.\n"
+#~ "%(inviter)s has made you an account for %(organisation)s in Metra. Your "
+#~ "username is %(username)s.\n"
 #~ "\n"
 #~ "Choose your password here:\n"
 #~ "%(link)s\n"
@@ -6422,7 +6884,8 @@ msgstr ""
 #~ msgstr ""
 #~ "Hei %(name)s,\n"
 #~ "\n"
-#~ "%(inviter)s on luonut sinulle käyttäjätilin Metraan (%(organisation)s). Käyttäjätunnuksesi on %(username)s.\n"
+#~ "%(inviter)s on luonut sinulle käyttäjätilin Metraan (%(organisation)s). "
+#~ "Käyttäjätunnuksesi on %(username)s.\n"
 #~ "\n"
 #~ "Valitse salasanasi täällä:\n"
 #~ "%(link)s\n"
@@ -6458,23 +6921,21 @@ msgstr ""
 
 #~ msgid "SMS settings are described in INSTALL.md, under Email and SMS."
 #~ msgstr ""
-#~ "Tekstiviestiasetukset on kuvattu tiedostossa INSTALL.md, kohdassa Email and "
-#~ "SMS."
+#~ "Tekstiviestiasetukset on kuvattu tiedostossa INSTALL.md, kohdassa Email "
+#~ "and SMS."
 
 #~ msgid ""
-#~ "Email and SMS are set by whoever installed Metra, in the server's settings "
-#~ "file (.env). Here you can see what is set up and send yourself a test."
+#~ "Email and SMS are set by whoever installed Metra, in the server's "
+#~ "settings file (.env). Here you can see what is set up and send yourself a "
+#~ "test."
 #~ msgstr ""
 #~ "Sähköpostin ja tekstiviestit määrittää Metran asentaja palvelimen "
-#~ "asetustiedostossa (.env). Tässä näet, mitä on määritetty, ja voit lähettää "
-#~ "itsellesi testin."
+#~ "asetustiedostossa (.env). Tässä näet, mitä on määritetty, ja voit "
+#~ "lähettää itsellesi testin."
 
 #, python-format
 #~ msgid "Sent from %(sender)s"
 #~ msgstr "Lähettäjäosoite %(sender)s"
-
-#~ msgid "Snapshots of the register, here and offsite."
-#~ msgstr "Rekisterin tilannevedokset, täällä ja ulkoisessa säilössä."
 
 #~ msgid "Snapshots and backups"
 #~ msgstr "Tilannevedokset ja varmuuskopiot"
@@ -6493,7 +6954,8 @@ msgstr ""
 #, python-format
 #~ msgid "Last successful backup %(when)s (%(size)s) to %(target)s."
 #~ msgstr ""
-#~ "Viimeisin onnistunut varmuuskopio %(when)s (%(size)s) kohteeseen %(target)s."
+#~ "Viimeisin onnistunut varmuuskopio %(when)s (%(size)s) kohteeseen "
+#~ "%(target)s."
 
 #, python-format
 #~ msgid "The last backup failed %(when)s:"
@@ -6523,238 +6985,3 @@ msgstr ""
 #, fuzzy, python-format
 #~ msgid "Add: %(type)s"
 #~ msgstr "Kaikki tyypit"
-
-#: apps/accounts/admin.py apps/accounts/forms.py
-msgid "Email them the invitation"
-msgstr "Lähetä kutsu sähköpostilla"
-
-#: apps/accounts/admin.py apps/accounts/forms.py
-msgid "A link where they choose their own password. Untick to get the link on the next page and send it yourself."
-msgstr "Linkki, jossa käyttäjä valitsee oman salasanansa. Poista valinta, niin saat linkin seuraavalle sivulle ja voit lähettää sen itse."
-
-#: apps/accounts/admin.py apps/accounts/forms.py
-#, python-format
-msgid "No email was sent. Send %(email)s this link yourself; it works for a few days and only once: %(link)s"
-msgstr "Sähköpostia ei lähetetty. Lähetä tämä linkki itse osoitteeseen %(email)s; se toimii muutaman päivän ja vain kerran: %(link)s"
-
-msgid "%(key)s must be a list."
-msgstr "%(key)s on oltava luettelo."
-
-msgid "A setup template is a JSON object."
-msgstr "Pohja on JSON-objekti."
-
-msgid "This Metra reads setup templates of version %(version)s."
-msgstr "Tämä Metra lukee version %(version)s pohjia."
-
-msgid "Every unit type needs a name."
-msgstr "Jokainen yksikkötyyppi tarvitsee nimen."
-
-msgid "The unit type %(name)s is there twice."
-msgstr "Yksikkötyyppi %(name)s on kahdesti."
-
-msgid "%(what)s: there is no unit type %(name)s in the template."
-msgstr "%(what)s: pohjassa ei ole yksikkötyyppiä %(name)s."
-
-msgid "Every field needs a label."
-msgstr "Jokainen kenttä tarvitsee otsikon."
-
-msgid "%(label)s: unknown field type."
-msgstr "%(label)s: tuntematon kenttätyyppi."
-
-msgid "%(label)s: a choice field needs options."
-msgstr "%(label)s: valintakenttä tarvitsee vaihtoehtoja."
-
-msgid "%(label)s: two fields have the key %(key)s."
-msgstr "%(label)s: kahdella kentällä on avain %(key)s."
-
-msgid "Every reading type needs a name."
-msgstr "Jokainen lukematyyppi tarvitsee nimen."
-
-msgid "%(name)s: decimals must be 0 to 3."
-msgstr "%(name)s: desimaaleja on oltava 0–3."
-
-msgid "Every fee plan needs a name."
-msgstr "Jokainen maksusuunnitelma tarvitsee nimen."
-
-msgid "%(name)s: every line needs a text and a kind."
-msgstr "%(name)s: jokainen rivi tarvitsee tekstin ja lajin."
-
-msgid "%(name)s: %(line)s has no valid price."
-msgstr "%(name)s: rivillä %(line)s ei ole kelvollista hintaa."
-
-msgid "%(name)s: %(line)s needs one of the template's reading types."
-msgstr "%(name)s: %(line)s tarvitsee jonkin pohjan lukematyypeistä."
-
-msgid "Remove the reading for %(name)s?"
-msgstr "Poistetaanko kohteen %(name)s lukema?"
-
-msgid "What happens"
-msgstr "Mitä tapahtuu"
-
-msgid "The reading is removed and the unit counts as missing a reading in this round, so it shows up in reminders and self-service again."
-msgstr "Lukema poistetaan ja yksiköltä katsotaan puuttuvan lukema tällä kierroksella, joten se tulee taas mukaan muistutuksiin ja itsepalveluun."
-
-msgid "The removed value stays visible under History on the reading's page."
-msgstr "Poistettu arvo näkyy edelleen lukeman sivulla kohdassa Historia."
-
-msgid "Risks"
-msgstr "Riskit"
-
-msgid "The unit's next reading counts its usage from the reading before this one, so its usage may look high."
-msgstr "Yksikön seuraava lukema laskee kulutuksen tätä edeltävästä lukemasta, joten kulutus voi näyttää suurelta."
-
-msgid "Invoices are made from this round. Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt, and then show the reading as missing."
-msgstr "Tältä kierrokselta tehdään laskuja. Jo lähetetyt laskut säilyttävät kulutuksen, jolla ne lähetettiin. Laskuluonnokset muuttuvat vasta, kun ne luodaan uudelleen, ja näyttävät silloin lukeman puuttuvan."
-
-msgid "This cannot be undone. To get the value back, enter it again."
-msgstr "Tätä ei voi perua. Saat arvon takaisin syöttämällä sen uudelleen."
-
-msgid "Delete %(name)s?"
-msgstr "Poistetaanko %(name)s?"
-
-msgid "%(name)s cannot be deleted"
-msgstr "Henkilöä %(name)s ei voi poistaa"
-
-msgid "Only someone entered by mistake can be deleted. This person already has history in Metra:"
-msgstr "Vain vahingossa lisätyn henkilön voi poistaa. Tällä henkilöllä on jo historiaa Metrassa:"
-
-msgid "Archive the person instead: they leave the lists and mailings, and invoices and other records keep their name."
-msgstr "Arkistoi henkilö sen sijaan: hän poistuu listoilta ja lähetyksistä, ja laskut ja muut tiedot säilyttävät hänen nimensä."
-
-msgid "The person and their details are removed from the register. This cannot be undone."
-msgstr "Henkilö ja hänen tietonsa poistetaan rekisteristä. Tätä ei voi perua."
-
-msgid "They are removed as a contact of:"
-msgstr "Hänet poistetaan yhteyshenkilönä kohteista:"
-
-msgid "The history keeps a record that the person was deleted."
-msgstr "Historiaan jää merkintä siitä, että henkilö poistettiin."
-
-msgid "Delete %(name)s"
-msgstr "Poista %(name)s"
-
-#: apps/readings
-msgid "meter change"
-msgstr "mittarinvaihto"
-
-#: apps/readings
-msgid "meter changes"
-msgstr "mittarinvaihdot"
-
-#: apps/readings
-msgid "date"
-msgstr "päivämäärä"
-
-#: apps/readings
-msgid "final reading of the old meter"
-msgstr "vanhan mittarin loppulukema"
-
-#: apps/readings
-msgid "start reading of the new meter"
-msgstr "uuden mittarin alkulukema"
-
-#: apps/readings
-msgid "Counts before the reading of the round that closes on or after this date."
-msgstr "Lasketaan ennen sen kierroksen lukemaa, joka sulkeutuu tänä päivänä tai myöhemmin."
-
-#: apps/readings
-msgid "Leave empty when the unit has no earlier reading, such as when setting up."
-msgstr "Jätä tyhjäksi, kun yksiköllä ei ole aiempaa lukemaa, esimerkiksi käyttöönoton yhteydessä."
-
-#: apps/readings
-msgid "Usually 0 for a new meter, or what the meter shows today when setting up."
-msgstr "Yleensä 0 uudelle mittarille, tai mittarin nykyinen lukema käyttöönoton yhteydessä."
-
-#: apps/readings
-msgid "There is already a meter change on this day for this unit."
-msgstr "Yksiköllä on jo mittarinvaihto tänä päivänä."
-
-#: apps/readings
-#, python-format
-msgid "The meter change on %(date)s has no final reading for the old meter."
-msgstr "Mittarinvaihdosta %(date)s puuttuu vanhan mittarin loppulukema."
-
-#: apps/readings
-msgid "Lower than the new meter's start reading or the previous reading. Check the meter change."
-msgstr "Pienempi kuin uuden mittarin alkulukema tai edellinen lukema. Tarkista mittarinvaihto."
-
-#: apps/readings
-#, python-format
-msgid "Saved the meter change for %(name)s."
-msgstr "Mittarinvaihto tallennettu: %(name)s."
-
-#: apps/readings
-#, python-format
-msgid "Removed the meter change for %(name)s."
-msgstr "Mittarinvaihto poistettu: %(name)s."
-
-#: apps/readings
-msgid "Meter change"
-msgstr "Mittarinvaihto"
-
-#: apps/readings
-msgid "Includes a meter change"
-msgstr "Sisältää mittarinvaihdon"
-
-#: apps/readings
-msgid "Meter changes"
-msgstr "Mittarinvaihdot"
-
-#: apps/readings
-msgid "Reading type"
-msgstr "Lukematyyppi"
-
-#: apps/readings
-msgid "Old meter's final reading"
-msgstr "Vanhan mittarin loppulukema"
-
-#: apps/readings
-msgid "New meter's start reading"
-msgstr "Uuden mittarin alkulukema"
-
-#: apps/readings
-#, python-format
-msgid "Meter changed on %(date)s: the old meter ended at %(old)s, the new one started at %(new)s."
-msgstr "Mittari vaihdettiin %(date)s: vanha päättyi lukemaan %(old)s ja uusi alkoi lukemasta %(new)s."
-
-#: apps/readings
-#, python-format
-msgid "Meter change for %(name)s"
-msgstr "Mittarinvaihto: %(name)s"
-
-#: apps/readings
-msgid "Remove meter change"
-msgstr "Poista mittarinvaihto"
-
-#: apps/readings
-msgid "When a meter is replaced, enter the old meter's final reading and the new meter's start reading. The next usage is then what both meters counted. When setting up a unit whose meter is already running, leave the final reading empty and enter what the meter shows as the start reading."
-msgstr "Kun mittari vaihdetaan, syötä vanhan mittarin loppulukema ja uuden mittarin alkulukema. Seuraava kulutus on silloin se, minkä molemmat mittarit laskivat. Kun lisäät yksikön, jonka mittari on jo käytössä, jätä loppulukema tyhjäksi ja syötä mittarin nykyinen lukema alkulukemaksi."
-
-#: apps/readings
-msgid "This unit's type has no meter reading type. An admin adds one under Settings > Reading types, with Cumulative meter ticked."
-msgstr "Yksikön tyypillä ei ole mittarin lukematyyppiä. Ylläpitäjä lisää sen kohdassa Asetukset > Lukematyypit, kun Kumulatiivinen mittari on valittuna."
-
-#: apps/readings
-#, python-format
-msgid "Remove the meter change for %(name)s?"
-msgstr "Poistetaanko mittarinvaihto: %(name)s?"
-
-#: apps/readings
-msgid "The meter change is removed. Usage is again counted straight from the previous reading."
-msgstr "Mittarinvaihto poistetaan. Kulutus lasketaan taas suoraan edellisestä lukemasta."
-
-#: apps/readings
-msgid "The removed values are kept in the audit log."
-msgstr "Poistetut arvot säilyvät tarkastuslokissa."
-
-#: apps/readings
-msgid "If the meter really was replaced, the next reading will look lower than the previous one and invoicing stops for the unit until it is fixed."
-msgstr "Jos mittari todella vaihdettiin, seuraava lukema näyttää edellistä pienemmältä ja laskutus pysähtyy yksikön osalta, kunnes asia korjataan."
-
-#: apps/readings
-msgid "Invoices already sent keep the usage they were sent with. Draft invoices change only when rebuilt."
-msgstr "Jo lähetetyt laskut säilyttävät kulutuksen, jolla ne lähetettiin. Laskuluonnokset muuttuvat vasta, kun ne muodostetaan uudelleen."
-
-#: apps/readings
-msgid "This cannot be undone. To get the values back, enter the meter change again."
-msgstr "Tätä ei voi perua. Saat arvot takaisin syöttämällä mittarinvaihdon uudelleen."

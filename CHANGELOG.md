@@ -12,6 +12,15 @@ and date. **Upgrade notes** says what an admin must do when upgrading
 
 ## [Unreleased]
 
+### Added
+
+- Photo of the meter: a reading type can let members add a photo of the meter
+  when they report through their link, or require one (Settings > Readings >
+  Reading types, off by default). Staff can always add, replace or remove a
+  photo. Photos are made smaller, stripped of location and camera data, shown
+  only to users who may see readings and to the member's own link, and
+  deleted with the reading.
+
 ## [0.13.0] - 2026-12-15
 
 ### Added

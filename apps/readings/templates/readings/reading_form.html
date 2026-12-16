@@ -36,7 +36,9 @@
     <p class="message warning">{{ warning }}</p>
   {% endfor %}
 
-  <form method="post" class="form form--narrow" novalidate>
+  {% if reading.photo %}{% translate "Photo of the meter" as alt %}{% url 'readings:reading_photo' round.pk unit.pk as photo_url %}{% include "readings/_photo.html" with src=photo_url caption="" %}{% endif %}
+
+  <form method="post" class="form form--narrow" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% if form.non_field_errors %}
