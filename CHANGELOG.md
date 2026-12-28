@@ -21,6 +21,13 @@ and date. **Upgrade notes** says what an admin must do when upgrading
   only to users who may see readings and to the member's own link, and
   deleted with the reading.
 
+### Security
+
+- sqlparse 0.6.1 (CVE-2026-112307, PHP code injection in the `php` output
+  format). Metra was not affected: Django uses sqlparse only to split and
+  format SQL, never with `output_format='php'`. Bumped so scanners reading
+  `uv.lock` see no known vulnerability.
+
 ## [0.13.0] - 2026-12-15
 
 ### Added
